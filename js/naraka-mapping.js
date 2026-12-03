@@ -1,10 +1,7 @@
 /**
  * naraka-mapping.js
- * Structured exhibition & mapping data for the Seven Narakas supported by this tribute.
- * Clearly separates:
- *   1. Verified Puranic tradition (general themes without invented citations)
- *   2. Film interpretation (Aparichit / Anniyan 2005)
- *   3. Original creative synthesis for this website
+ * Seven Narakas exhibition & mapping data in clear, natural Hindi, Hinglish, and English.
+ * Maintains an in-universe judicial tone without movie-wiki exposition.
  */
 
 export const SEVEN_NARAKAS = [
@@ -14,35 +11,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'अन्धकूपम्',
     name: { hi: 'अन्धकूपम्', hinglish: 'Andhakupam', en: 'Andhakupam' },
     meaning: {
-      hi: 'अंधकारमय कूप (अँधेरा कुआँ)',
-      hinglish: 'Andhere ka Kuan (Well of Darkness)',
+      hi: 'अँधेरा कुआँ',
+      hinglish: 'Andhere ka Kuan',
       en: 'The Well of Darkness'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="4" fill="#991B1B" stroke="none"/></svg>',
     wrongdoing: {
-      hi: 'रिश्वतखोरी, गबन, भ्रष्टाचार, अवैध वसूली और सार्वजनिक धन की लूट',
-      hinglish: 'Rishwatkhori, gaban, bhrashtachar, avaidh vasooli aur public fund ki loot',
-      en: 'Bribery, embezzlement, corruption, extortion, and misappropriation of public funds'
+      hi: 'रिश्वतखोरी, घोटाला, गबन, अवैध वसूली और जनता का पैसा खाना',
+      hinglish: 'Rishwatkhori, ghotala, gaban, avaidh vasooli aur janta ka paisa khana',
+      en: 'Bribery, scams, embezzlement, extortion, and looting public funds'
     },
     depiction: {
-      hi: 'एक गहरे अंधकारमय कूप में एकाकी पतन का प्रतीक, जहाँ छिपाए गए लोभ और अंधे न्याय का सामना करना पड़ता है।',
-      hinglish: 'Ek gehre andhere kuan mein girne ka prateek, jahan chhupaye gaye lalach aur andhe nyaay ka hisab hota hai.',
-      en: 'Symbolised as descent into a lightless well—reflecting the moral blindness of greed conducted in secrecy.'
+      hi: 'एक गहरे अँधेरे कुएँ में गिरने का दण्ड, जहाँ छिपाकर की गई बेईमानी और लालच का हिसाब होता है।',
+      hinglish: 'Ek gehre andhere kuan mein girne ka dand, jahan chhupakar ki gayi beimaani aur lalach ka hisab hota hai.',
+      en: 'Descent into a lightless well, reflecting the moral blindness of greed conducted in secrecy.'
     },
     mythContext: {
-      hi: 'पारंपरिक गरुड़ पुराण की सूची में अन्धकूप का उल्लेख उन व्यक्तियों के संदर्भ में मिलता है जो सामर्थ्य होते हुए भी दूसरों को अनदेखा कर कष्ट देते हैं या क्रूर आचरण करते हैं।',
-      hinglish: 'Paramparik Garuda Puranam mein Andhakupam ka ullekh un logon ke sandarbh mein milta hai jo samarthya hote hue bhi dusron ko kasht dete hain.',
-      en: 'In traditional Puranic lists, Andhakupa is associated with those who inflict suffering despite having the means to act justly.'
+      hi: 'गरुड़ पुराण में अन्धकूप उन लोगों के लिए बताया गया है जो ताकत और पद होने के बावजूद दूसरों को जानबूझकर कष्ट देते हैं।',
+      hinglish: 'Garuda Puranam mein Andhakupam un logon ke liye bataya gaya hai jo taqat aur pad hone ke bawajood dusron ko jaanbujhkar kasht dete hain.',
+      en: 'In Garuda Puranam, Andhakupa is associated with those who hold power yet deliberately inflict suffering on others.'
     },
     filmContext: {
-      hi: 'फ़िल्म अपरिचित (2005) के संदर्भ और इस प्रदर्शनी की रचनात्मक व्याख्या में इसे रिश्वतखोरी, भ्रष्टाचार और सार्वजनिक धन के गबन के प्रतीक से जोड़ा गया है।',
-      hinglish: 'Film Aparichit (2005) aur is website ki creative vyakhya mein ise rishwatkhori, bhrashtachar aur public fund ke gaban se joda gaya hai.',
-      en: 'In the Anniyan-inspired framework of this tribute, it represents systemic bribery, corruption, and economic exploitation.'
+      hi: 'जो लोग कुर्सी या ताकत के दम पर रिश्वत लेते हैं और गरीबों या जनता के हिस्से का धन निगल जाते हैं, उन पर यह दण्ड लागू होता है।',
+      hinglish: 'Jo log kursi ya taqat ke dum par rishwat lete hain aur gareebon ya janta ke hisse ka dhan nigal jaate hain, un par yeh dand laagu hota hai.',
+      en: 'Applied to those who abuse office to demand bribes or swallow funds meant for the public.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक नाम (गरुड़ पुराण) + आधुनिक आर्थिक व्यंग्य (वेबसाइट व्याख्या)',
-      hinglish: 'Source Layer: Traditional Name (Garuda Puranam) + Modern Satirical Mapping',
-      en: 'Source Layer: Traditional Puranic Name + Modern Tribute Mapping'
+      hi: 'दण्ड श्रेणी • आर्थिक भ्रष्टाचार एवं रिश्वतखोरी',
+      hinglish: 'Dand Shreni • Aarthik Bhrashtachar aur Rishwatkhori',
+      en: 'Classification • Economic Corruption & Bribery'
     }
   },
   {
@@ -51,35 +48,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'असिपत्रवनम्',
     name: { hi: 'असिपत्रवनम्', hinglish: 'Asipatravanam', en: 'Asipatravanam' },
     meaning: {
-      hi: 'तलवार जैसे पत्तों का वन',
-      hinglish: 'Talwar-Patton ka Van (Forest of Sword-Leaves)',
+      hi: 'तलवार जैसे धारदार पत्तों का जंगल',
+      hinglish: 'Talwar-Patton ka Jungle',
       en: 'The Forest of Sword-Bladed Leaves'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><path d="M32 8L40 32L32 56L24 32Z"/><line x1="32" y1="8" x2="32" y2="56"/><path d="M16 20L24 32L16 44M48 20L40 32L48 44" stroke="#991B1B"/></svg>',
     wrongdoing: {
-      hi: 'विश्वासघात, झूठे वादे, धोखाधड़ी, पाखंड और कर्तव्य से विमुख होना',
-      hinglish: 'Vishwasghat, jhoothe vaade, dhokhadhadi, pakhand aur bharosa todna',
-      en: 'Betrayal, broken public or personal promises, deceit, hypocrisy, and breach of trust'
+      hi: 'विश्वासघात, झूठे वादे, धोखा, पाखंड और पीठ में छुरा घोंपना',
+      hinglish: 'Vishwasghat, jhoothe vaade, dhokha, pakhand aur peeth mein chura ghonpna',
+      en: 'Betrayal, false promises, deceit, hypocrisy, and breach of trust'
     },
     depiction: {
-      hi: 'धारदार पत्तों वाले सघन वन का प्रतीक, जहाँ हर टूटा हुआ वचन और छल स्वयं अपने ही मार्ग में बाधा बन जाता है।',
-      hinglish: 'Tez patton wale van ka prateek, jahan har toota vaada aur chhal khud ke hi raaste mein dhaar ban kar lauta hai.',
-      en: 'Imagined as a thicket of razor-edged palm leaves, symbolising how deceit and broken obligations cut back upon their author.'
+      hi: 'धारदार पत्तों वाले घने जंगल का दण्ड, जहाँ हर टूटा हुआ वादा और झूठ तलवार की धार बनकर लौटता है।',
+      hinglish: 'Dhaardar patton wale ghane jungle ka dand, jahan har toota hua vaada aur jhooth talwar ki dhaar bankar lauta hai.',
+      en: 'A dense forest of razor-edged leaves where every broken promise and lie cuts back upon its maker.'
     },
     mythContext: {
-      hi: 'पौराणिक परंपरा में असिपत्रवन का संबंध धर्म, कर्तव्य और मर्यादा का जानबूझकर त्याग करने तथा असत्य मार्ग अपनाने से बताया गया है।',
-      hinglish: 'Pauranik parampara mein Asipatravanam ka sambandh kartavya aur maryada ka jaanbujhkar tyag karne se bataya gaya hai.',
-      en: 'Traditional Puranic accounts link Asipatravana with deliberately abandoning one’s ethical duty and righteous conduct.'
+      hi: 'गरुड़ पुराण के अनुसार जो व्यक्ति अपने कर्तव्य और सच्चाई का रास्ता जानबूझकर छोड़कर छल करता है, उसे असिपत्रवन भोगना पड़ता है।',
+      hinglish: 'Garuda Puranam ke anusaar jo vyakti apne kartavya aur sachhai ka raasta jaanbujhkar chhodkar chhal karta hai, use Asipatravanam bhogna padta hai.',
+      en: 'According to Garuda Puranam, those who deliberately abandon duty and truthfulness for deceit face Asipatravana.'
     },
     filmContext: {
-      hi: 'इस श्रद्धांजलि में यह विश्वासघात, चुनावी जुमलों, धोखाधड़ी और मानहानि जैसे आचरण का प्रतीकात्मक दण्ड है।',
-      hinglish: 'Is tribute mein yeh vishwasghat, jhoothe chunaavi vaadon aur dhokhadhadi ka prateekatmak dand hai.',
-      en: 'Within this tribute, it symbolises betrayal of trust, deceitful promises, and deliberate falsehood.'
+      hi: 'चुनाव या निजी जीवन में झूठे वादे करने वालों, भरोसा तोड़ने वालों और किसी को झूठे इल्ज़ाम में फँसाने वालों के लिए यह विधान है।',
+      hinglish: 'Chunav ya niji jeevan mein jhoothe vaade karne walon, bharosa todne walon aur kisi ko jhoothe ilzaam mein fasane walon ke liye yeh vidhan hai.',
+      en: 'Prescribed for broken public or personal promises, treachery, and framing the innocent.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक नाम (गरुड़ पुराण) + आधुनिक नैतिक व्याख्या',
-      hinglish: 'Source Layer: Traditional Name (Garuda Puranam) + Modern Ethical Mapping',
-      en: 'Source Layer: Traditional Puranic Name + Modern Ethical Mapping'
+      hi: 'दण्ड श्रेणी • विश्वासघात एवं झूठे वादे',
+      hinglish: 'Dand Shreni • Vishwasghat aur Jhoothe Vaade',
+      en: 'Classification • Betrayal & False Promises'
     }
   },
   {
@@ -88,35 +85,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'कुम्भीपाकम्',
     name: { hi: 'कुम्भीपाकम्', hinglish: 'Kumbhipakam', en: 'Kumbhipakam' },
     meaning: {
-      hi: 'खौलते पात्र का दण्ड',
-      hinglish: 'Khaulte Patra ka Dand (Boiling Cauldron)',
+      hi: 'खौलते तेल का कड़ाह',
+      hinglish: 'Khaulte Tel ka Kadah',
       en: 'The Boiling Cauldron'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><path d="M16 26H48L44 50H20Z"/><path d="M22 18C22 14 26 14 26 18M32 16C32 12 36 12 36 16M42 18C42 14 46 14 46 18" stroke="#991B1B"/></svg>',
     wrongdoing: {
-      hi: 'खाद्य एवं औषधि मिलावट, नकली सामान, पशु क्रूरता और निर्दोष जीवन से खिलवाड़',
-      hinglish: 'Khane-dawai mein milawat, nakli maal, pashu krurta aur masoom zindagi se khilwad',
-      en: 'Food and medicine adulteration, counterfeit consumables, animal cruelty, and reckless endangerment of life'
+      hi: 'खाने-पीने और दवाइयों में मिलावट, नकली सामान बेचना और बेजुबान पशुओं पर क्रूरता',
+      hinglish: 'Khane-peene aur dawaiyon mein milawat, nakli samaan bechna aur pashuon par krurta',
+      en: 'Food and medicine adulteration, counterfeit goods, and cruelty toward animals'
     },
     depiction: {
-      hi: 'उबलते कड़ाह का प्रसिद्ध पौराणिक प्रतीक—लाभ के लिए निर्दोष जीवों या उपभोक्ताओं को पीड़ा देने की तीव्र नैतिक निंदा।',
-      hinglish: 'Ubalte patra ka prasiddh prateek—munafe ke liye nirdosh logon ya jeevon ko peeda dene ki sakht naitik ninda.',
-      en: 'A well-known Puranic symbol of intense reckoning for inflicting cruelty or poison upon innocent beings for selfish gain.'
+      hi: 'खौलते हुए पात्र का कठोर दण्ड—थोड़े से मुनाफे के लिए मासूम लोगों की सेहत और जान से खिलवाड़ करने की सज़ा।',
+      hinglish: 'Khaulte hue patra ka kathor dand—thode se munafe ke liye masoom logon ki sehat aur jaan se khilwad karne ki saza.',
+      en: 'The severe reckoning of the boiling cauldron for endangering innocent lives for petty profit.'
     },
     mythContext: {
-      hi: 'गरुड़ पुराण और अन्य पुराणों में कुम्भीपाक का उल्लेख मुख्यतः निर्दोष प्राणियों के प्रति क्रूरता और हिंसा के संदर्भ में मिलता है।',
-      hinglish: 'Garuda Puranam mein Kumbhipakam ka ullekh mukhyatah nirdosh praniyon ke prati krurta ke sandarbh mein milta hai.',
-      en: 'Across Puranic texts, Kumbhipaka is classically linked to cruelty toward living creatures.'
+      hi: 'गरुड़ पुराण में निर्दोष प्राणियों को पीड़ा पहुँचाने और क्रूरता करने वालों के लिए कुम्भीपाक नरक का वर्णन मिलता है।',
+      hinglish: 'Garuda Puranam mein nirdosh praniyon ko peeda pahunchane aur krurta karne walon ke liye Kumbhipakam narak ka varnan milta hai.',
+      en: 'Garuda Puranam prescribes Kumbhipaka for those who inflict cruelty upon innocent living beings.'
     },
     filmContext: {
-      hi: 'फ़िल्म अपरिचित (2005) में कुम्भीपाकम् सबसे चर्चित प्रतीकों में से एक रहा है, जहाँ इसे खाद्य मिलावट और स्वास्थ्य से खिलवाड़ के विरुद्ध दिखाया गया।',
-      hinglish: 'Film Aparichit (2005) mein Kumbhipakam sabse charchit prateek raha hai, jahan ise milawat aur sehat se khilwad ke khilaaf dikhaya gaya.',
-      en: 'Iconic in Aparichit / Anniyan (2005), where it was dramatised against food adulteration and reckless disregard for human life.'
+      hi: 'नकली दवा, जहरीला या मिलावटी खाना बेचने वालों और बेजुबान जानवरों को सताने वालों को इस श्रेणी में रखा जाता है।',
+      hinglish: 'Nakli dawa, zehreela ya milawati khana bechne walon aur bezubaan janwaron ko satane walon ko is shreni mein rakha jata hai.',
+      en: 'Enforced against adulterators of food and medicine and those guilty of animal cruelty.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक नाम + फ़िल्म अपरिचित (2005) की प्रसिद्ध व्याख्या',
-      hinglish: 'Source Layer: Traditional Name + Iconic Aparichit (2005) Motif',
-      en: 'Source Layer: Traditional Puranic Name + Iconic Film Motif'
+      hi: 'दण्ड श्रेणी • मिलावट एवं जीवन से खिलवाड़',
+      hinglish: 'Dand Shreni • Milawat aur Jeevan se Khilwad',
+      en: 'Classification • Adulteration & Endangerment of Life'
     }
   },
   {
@@ -125,35 +122,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'वैतरणी',
     name: { hi: 'वैतरणी', hinglish: 'Vaitarani', en: 'Vaitarani' },
     meaning: {
-      hi: 'दुर्गम और अशुद्ध नदी',
-      hinglish: 'Durgam Nadi (The Perilous River)',
-      en: 'The Perilous River of Reckoning'
+      hi: 'अशुद्ध और भयानक नदी',
+      hinglish: 'Bhayanak aur Ashuddh Nadi',
+      en: 'The Perilous River'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><path d="M8 22C16 16 24 28 32 22C40 16 48 28 56 22"/><path d="M8 34C16 28 24 40 32 34C40 28 48 40 56 34" stroke="#991B1B"/><path d="M8 46C16 40 24 52 32 46C40 40 48 52 56 46"/></svg>',
     wrongdoing: {
-      hi: 'पद का दुरुपयोग, प्रशासनिक लापरवाही, रिकॉर्ड हेराफेरी, पर्यावरण और सार्वजनिक संसाधनों की बर्बादी',
-      hinglish: 'Power ka misuse, prashasanik laparwahi, record hera-pheri, paryavaran aur public sansadhan ki barbadi',
-      en: 'Abuse of authority, civic negligence, record tampering, obstruction, and environmental or public resource destruction'
+      hi: 'पद का गलत इस्तेमाल, सरकारी काम में लापरवाही, सबूत मिटाना और प्रकृति को नुकसान पहुँचाना',
+      hinglish: 'Pad ka galat istemal, sarkari kaam mein laparwahi, saboot mitana aur prakriti ko nuksan pahunchana',
+      en: 'Abuse of authority, civic negligence, destroying evidence, and environmental harm'
     },
     depiction: {
-      hi: 'एक दुर्गम नदी जिसे पार करना अत्यंत कठिन है—उन लोगों का प्रतीक जो सत्ता में रहकर व्यवस्था और जनहित को दूषित करते हैं।',
-      hinglish: 'Ek durgam nadi jise paar karna kathin hai—un logon ka prateek jo satta mein rehkar vyavastha aur janhit ko dooshit karte hain.',
-      en: 'A treacherous river separating realms—symbolising the turmoil left behind by those who pollute public trust, institutions, or nature.'
+      hi: 'एक ऐसी भयानक नदी जिसे पार करना असंभव है—उन लोगों के लिए जो अपनी जिम्मेदारी छोड़कर व्यवस्था और प्रकृति को गंदा करते हैं।',
+      hinglish: 'Ek aisi bhayanak nadi jise paar karna asambhav hai—un logon ke liye jo apni zimmedari chhodkar vyavastha aur prakriti ko ganda karte hain.',
+      en: 'An impassable river of turmoil for those who corrupt public institutions or pollute nature.'
     },
     mythContext: {
-      hi: 'गरुड़ पुराण में वैतरणी नदी का विशेष स्थान है; परंपरा में इसे सत्ता के दुरुपयोग, अधर्म और दायित्वहीन शासन के परिणाम से जोड़ा गया है।',
-      hinglish: 'Garuda Puranam mein Vaitarani nadi ka vishesh sthan hai; parampara mein ise satta ke durupayog aur dayitvaheen shasan se joda gaya hai.',
-      en: 'Prominent in Garuda Puranam, Vaitarani is traditionally associated with rulers or officials who abuse power and neglect dharma.'
+      hi: 'गरुड़ पुराण में वैतरणी नदी का विशेष उल्लेख है; सत्ता में रहकर धर्म और कर्तव्य का पालन न करने वालों को इसका सामना करना पड़ता है।',
+      hinglish: 'Garuda Puranam mein Vaitarani nadi ka vishesh ullekh hai; satta mein rehkar dharma aur kartavya ka paalan na karne walon ko iska saamna karna padta hai.',
+      en: 'Prominent in Garuda Puranam, Vaitarani awaits those in authority who betray their public duty.'
     },
     filmContext: {
-      hi: 'इस प्रदर्शनी में यह प्रशासनिक भ्रष्टाचार, फाइल दबाने, टूटी नागरिक सुविधाओं और पर्यावरण क्षति के प्रतीक के रूप में उपयोग होता है।',
-      hinglish: 'Is exhibition mein yeh prashasanik laparwahi, file dabane, tooti sadkon aur paryavaran nuksan ka prateek hai.',
-      en: 'Mapped in this archive to institutional misconduct, civic neglect, cover-ups, and environmental harm.'
+      hi: 'फाइल अटकाने, रिकॉर्ड बदलने, टूटी सड़कों-अस्पतालों की लापरवाही और नदियों-जंगलों को बर्बाद करने पर यह दण्ड तय होता है।',
+      hinglish: 'File atkane, record badalne, tooti sadkon-aspatalon ki laparwahi aur nadiyon-jangalon ko barbad karne par yeh dand tay hota hai.',
+      en: 'Applied to administrative obstruction, record tampering, civic neglect, and environmental destruction.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक गरुड़ पुराण प्रतीक + नागरिक/प्रशासनिक व्याख्या',
-      hinglish: 'Source Layer: Traditional Garuda Puranam Motif + Civic Interpretation',
-      en: 'Source Layer: Traditional Garuda Puranam Motif + Civic Interpretation'
+      hi: 'दण्ड श्रेणी • पद का दुरुपयोग एवं लापरवाही',
+      hinglish: 'Dand Shreni • Pad ka Durupayog aur Laparwahi',
+      en: 'Classification • Abuse of Power & Civic Neglect'
     }
   },
   {
@@ -162,35 +159,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'कृमिभोजनम्',
     name: { hi: 'कृमिभोजनम्', hinglish: 'Krimibhojanam', en: 'Krimibhojanam' },
     meaning: {
-      hi: 'कृमियों का आहार बनना',
-      hinglish: 'Keedon ka Bhojan (Realm of Gnawing Consumption)',
+      hi: 'कीड़ों का भोजन बनना',
+      hinglish: 'Keedon ka Bhojan',
       en: 'The Realm of Gnawing Regret'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><rect x="14" y="14" width="36" height="36"/><path d="M22 24C28 20 36 28 42 24M22 34C28 30 36 38 42 34M22 44C28 40 36 48 42 44" stroke="#991B1B"/></svg>',
     wrongdoing: {
-      hi: 'कमज़ोरों का शोषण, मजदूरी मारना, जातिगत भेदभाव, छुआछूत और धार्मिक शोषण',
-      hinglish: 'Kamzoron ka shoshan, majdoori maarna, jatigat bhedbhav, chhuachhoot aur dharmik shoshan',
-      en: 'Exploitation of the vulnerable, wage theft, caste discrimination, untouchability, forced labour, and religious fraud'
+      hi: 'गरीबों और मजदूरों का हक मारना, मजदूरी रोकना, जातिगत भेदभाव, छुआछूत और धर्म के नाम पर ठगी',
+      hinglish: 'Gareebon aur majdooron ka haq maarna, majdoori rokna, jatigat bhedbhav, chhuachhoot aur dharam ke naam par thagi',
+      en: 'Exploiting workers, wage theft, caste discrimination, untouchability, and religious fraud'
     },
     depiction: {
-      hi: 'स्वार्थ और परजीवी शोषण का प्रतीकात्मक दर्पण—जो दूसरों के श्रम और सम्मान को खाकर पलते हैं।',
-      hinglish: 'Swarth aur shoshan ka prateekatmak darpan—jo dusron ke shram, haq aur sammaan ko khakar palte hain.',
-      en: 'A stark metaphor for parasitic selfishness—turning the indignity inflicted on the vulnerable back upon the exploiter.'
+      hi: 'स्वार्थ और शोषण का दण्ड—जो दूसरों के पसीने की कमाई और सम्मान को खाकर अपना पेट भरते हैं।',
+      hinglish: 'Swarth aur shoshan ka dand—jo dusron ke paseene ki kamai aur sammaan ko khakar apna pet bharte hain.',
+      en: 'The reckoning for parasitic selfishness—consuming the labour and dignity of the vulnerable.'
     },
     mythContext: {
-      hi: 'पौराणिक परंपरा में कृमिभोजन का उल्लेख अत्यंत स्वार्थी आचरण और दूसरों के हिस्से को हड़पने वाले व्यवहार से जुड़ा है।',
-      hinglish: 'Pauranik parampara mein Krimibhojanam ka ullekh atyant swarthi aacharan aur dusron ka hissa hadapne se juda hai.',
-      en: 'Traditional Puranic accounts link Krimibhojana to extreme selfishness and consuming without sharing or regard for others.'
+      hi: 'गरुड़ पुराण में कहा गया है कि जो व्यक्ति केवल अपने स्वार्थ के लिए दूसरों का हिस्सा छीनता है, वह कृमिभोजन में जाता है।',
+      hinglish: 'Garuda Puranam mein kaha gaya hai ki jo vyakti keval apne swarth ke liye dusron ka hissa cheenta hai, woh Krimibhojanam mein jata hai.',
+      en: 'Garuda Puranam states that those who selfishly devour the rightful share of others enter Krimibhojana.'
     },
     filmContext: {
-      hi: 'फ़िल्म अपरिचित में इसका प्रतीकात्मक उल्लेख आया था; इस साइट पर यह सामाजिक शोषण, भेदभाव और श्रम अधिकारों के हनन को दर्शाता है।',
-      hinglish: 'Film Aparichit mein iska prateekatmak ullekh aaya tha; is site par yeh samajik shoshan, bhedbhav aur mazdoori maarne ko darshata hai.',
-      en: 'Referenced in Aparichit; mapped here to social injustice, caste discrimination, bonded labour, and exploitation of the weak.'
+      hi: 'मेहनतकश मजदूरों की पगार रोकने, जाति या वर्ग के आधार पर अपमान करने और आस्था के नाम पर लूटने वालों को यह सज़ा मिलती है।',
+      hinglish: 'Mehnatkash majdooron ki pagar rokne, jaati ya varg ke aadhar par apmaan karne aur aastha ke naam par lootne walon ko yeh saza milti hai.',
+      en: 'Enforced against wage theft, caste oppression, bonded labour, and exploitation in the name of faith.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक नाम + फ़िल्म संदर्भ + सामाजिक न्याय व्याख्या',
-      hinglish: 'Source Layer: Traditional Name + Film Reference + Social Justice Mapping',
-      en: 'Source Layer: Traditional Name + Film Reference + Social Justice Mapping'
+      hi: 'दण्ड श्रेणी • शोषण, भेदभाव एवं मजदूरी हनन',
+      hinglish: 'Dand Shreni • Shoshan, Bhedbhav aur Majdoori Hanan',
+      en: 'Classification • Exploitation & Social Discrimination'
     }
   },
   {
@@ -199,35 +196,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'रौरवम्',
     name: { hi: 'रौरवम्', hinglish: 'Rauravam', en: 'Rauravam' },
     meaning: {
-      hi: 'भयावह आर्तनाद का लोक',
-      hinglish: 'Bhayavah Aartanaad ka Lok (Realm of Grievous Torment)',
+      hi: 'भयानक चीख-पुकार का लोक',
+      hinglish: 'Bhayanak Cheekh-Pukar ka Lok',
       en: 'The Realm of Grievous Torment'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><polygon points="32,10 54,50 10,50"/><polygon points="32,22 44,44 20,44" stroke="#991B1B"/></svg>',
     wrongdoing: {
-      hi: 'शारीरिक हिंसा, मारपीट, धमकी, उत्पीड़न, जबरदस्ती और मानसिक प्रताड़ना',
-      hinglish: 'Sharirik hinsa, marpeet, dhamki, utpeedan, zabardasti aur mansik pratadna',
-      en: 'Physical assault, violence, death threats, intimidation, coercion, and severe harassment'
+      hi: 'मारपीट, हिंसा, जान से मारने की धमकी, दबंगई और मानसिक प्रताड़ना',
+      hinglish: 'Marpeet, hinsa, jaan se marne ki dhamki, dabangai aur mansik pratadna',
+      en: 'Physical assault, violence, death threats, bullying, and severe harassment'
     },
     depiction: {
-      hi: 'दूसरों को भय और पीड़ा में डालने वालों के लिए स्वयं के कर्मों की गूँज का प्रतीकात्मक लोक।',
-      hinglish: 'Dusron ko darr aur peeda mein dalne walon ke liye khud ke karmon ki goonj ka prateekatmak lok.',
-      en: 'A symbolic realm where those who terrorise or injure others confront the echo of the distress they caused.'
+      hi: 'दूसरों को डराने और पीड़ा देने वालों के लिए वह लोक, जहाँ उन्हें अपने ही अत्याचार की गूँज झेलनी पड़ती है।',
+      hinglish: 'Dusron ko darane aur peeda dene walon ke liye woh lok, jahan unhein apne hi atyachar ki goonj jhelni padti hai.',
+      en: 'A realm where those who terrorise or injure others confront the echo of the pain they inflicted.'
     },
     mythContext: {
-      hi: 'पुराणों में रौरव को उन व्यक्तियों के संदर्भ में वर्णित किया गया है जो हिंसा, उत्पीड़न या दूसरों की संपत्ति-जीवन को क्षति पहुँचाकर अपने स्वार्थ साधते हैं।',
-      hinglish: 'Puranon mein Rauravam ko un logon ke liye bataya gaya hai jo hinsa ya utpeedan se dusron ko nuksan pahunchate hain.',
-      en: 'Puranic tradition associates Raurava with those who harm others violently or cause severe anguish for selfish ends.'
+      hi: 'गरुड़ पुराण के अनुसार हिंसा और उत्पीड़न से दूसरों को रुलाने वाले व्यक्ति को रौरव नरक में दण्ड मिलता है।',
+      hinglish: 'Garuda Puranam ke anusaar hinsa aur utpeedan se dusron ko rulane wale vyakti ko Rauravam narak mein dand milta hai.',
+      en: 'According to Garuda Puranam, those who torment and injure others suffer in Raurava.'
     },
     filmContext: {
-      hi: 'इस अभिलेखागार में यह शारीरिक हिंसा, दबंगई, धमकी और गंभीर मानसिक उत्पीड़न की श्रेणी से जुड़ा है।',
-      hinglish: 'Is archive mein yeh marpeet, dabangai, dhamki aur gambhir mansik utpeedan ki shreni se juda hai.',
-      en: 'Mapped in this archive to physical violence, intimidation, coercion, and grave harassment.'
+      hi: 'कमजोर पर हाथ उठाने, धमकाकर चुप कराने, दबंगई दिखाने और लगातार मानसिक उत्पीड़न करने वालों पर यह दण्ड लागू होता है।',
+      hinglish: 'Kamzor par haath uthane, dhamkakar chup karane, dabangai dikhane aur lagatar mansik utpeedan karne walon par yeh dand laagu hota hai.',
+      en: 'Applied to physical violence, intimidation, coercion, and persistent harassment.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक गरुड़ पुराण नाम + वेबसाइट वर्गीकरण',
-      hinglish: 'Source Layer: Traditional Garuda Puranam Name + Archive Mapping',
-      en: 'Source Layer: Traditional Garuda Puranam Name + Archive Mapping'
+      hi: 'दण्ड श्रेणी • हिंसा, धमकी एवं उत्पीड़न',
+      hinglish: 'Dand Shreni • Hinsa, Dhamki aur Utpeedan',
+      en: 'Classification • Violence, Threats & Harassment'
     }
   },
   {
@@ -236,35 +233,35 @@ export const SEVEN_NARAKAS = [
     sanskrit: 'तामिस्रम्',
     name: { hi: 'तामिस्रम्', hinglish: 'Tamisram', en: 'Tamisram' },
     meaning: {
-      hi: 'घोर तिमिर (गहन अंधकार)',
-      hinglish: 'Ghor Timir (Realm of Dense Darkness)',
+      hi: 'घना अँधेरा',
+      hinglish: 'Ghana Andhera',
       en: 'The Realm of Dense Darkness'
     },
     emblemSvg: '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#B89552" stroke-width="1.4"><rect x="12" y="12" width="40" height="40"/><line x1="12" y1="12" x2="52" y2="52" stroke="#991B1B"/><line x1="52" y1="12" x2="12" y2="52" stroke="#991B1B"/></svg>',
     wrongdoing: {
-      hi: 'चोरी, जमीन-संपत्ति हड़पना, जालसाजी और अधिकार छीनना',
-      hinglish: 'Chori, zameen-sampatti hadapna, jalsazi aur haq cheenna',
-      en: 'Theft, illegal land grabbing, forgery, and seizing what rightfully belongs to another'
+      hi: 'चोरी, जमीन या मकान पर कब्ज़ा, नकली कागज़ बनाना और दूसरों की संपत्ति हड़पना',
+      hinglish: 'Chori, zameen ya makaan par kabza, nakli kagaz banana aur dusron ki sampatti hadapna',
+      en: 'Theft, land grabbing, forgery, and seizing another person’s property'
     },
     depiction: {
-      hi: 'घोर अंधकार का प्रतीक—जहाँ दूसरों की मेहनत और संपत्ति छीनने वाला व्यक्ति स्वयं अपने विवेक की रोशनी खो बैठता है।',
-      hinglish: 'Ghor andhkar ka prateek—jahan dusron ki mehnat aur sampatti cheenne wala khud apni vivek ki roshni kho baithta hai.',
-      en: 'A symbol of moral obscurity—reflecting the loss of conscience in taking what belongs to another.'
+      hi: 'गहरे अँधेरे का दण्ड—जहाँ दूसरों की संपत्ति और मेहनत की कमाई हड़पने वाला अपनी ही अंतरात्मा की रोशनी खो बैठता है।',
+      hinglish: 'Gehre andhere ka dand—jahan dusron ki sampatti aur mehnat ki kamai hadapne wala apni hi antaratma ki roshni kho baithta hai.',
+      en: 'A realm of dense darkness reflecting the loss of conscience in stealing what belongs to another.'
     },
     mythContext: {
-      hi: 'पारंपरिक गरुड़ पुराण में तामिस्र नरक का सीधा संबंध चोरी और दूसरों के धन अथवा संपत्ति को अनुचित रूप से हड़पने से बताया गया है।',
-      hinglish: 'Paramparik Garuda Puranam mein Tamisram ka seedha sambandh chori aur dusron ki sampatti hadapne se bataya gaya hai.',
-      en: 'Traditional Garuda Puranam directly associates Tamisra with theft and seizing another person’s wealth or property.'
+      hi: 'गरुड़ पुराण में तामिस्र नरक का सीधा संबंध चोरी करने और दूसरों के धन या जमीन को हड़पने से बताया गया है।',
+      hinglish: 'Garuda Puranam mein Tamisram narak ka seedha sambandh chori karne aur dusron ke dhan ya zameen ko hadapne se bataya gaya hai.',
+      en: 'Garuda Puranam directly links Tamisra to theft and unlawfully seizing another person’s wealth or land.'
     },
     filmContext: {
-      hi: 'इस वेबसाइट में इसे जमीन कब्ज़ा, चोरी, साइबर ठगी और फर्जी दस्तावेज़ों से संपत्ति हड़पने के संदर्भ में जोड़ा गया है।',
-      hinglish: 'Is website mein ise zameen kabza, chori, cyber fraud aur farzi kagaz se sampatti hadapne se joda gaya hai.',
-      en: 'Mapped here to property grabbing, theft, forgery, and unlawful seizure of assets.'
+      hi: 'जमीन दबाने, जाली रजिस्ट्री बनाने, चोरी करने और ऑनलाइन या ऑफलाइन ठगी से संपत्ति हड़पने पर यह दण्ड निर्धारित होता है।',
+      hinglish: 'Zameen dabane, jaali registry banane, chori karne aur online ya offline thagi se sampatti hadapne par yeh dand nirdharit hota hai.',
+      en: 'Prescribed for illegal encroachment, forged property papers, theft, and asset seizure.'
     },
     sourceLayer: {
-      hi: 'स्रोत स्तर: पारंपरिक गरुड़ पुराण विवरण + आधुनिक संपत्ति अपराध व्याख्या',
-      hinglish: 'Source Layer: Traditional Garuda Puranam Account + Modern Property Mapping',
-      en: 'Source Layer: Traditional Garuda Puranam Account + Modern Property Mapping'
+      hi: 'दण्ड श्रेणी • चोरी, कब्ज़ा एवं जालसाजी',
+      hinglish: 'Dand Shreni • Chori, Kabza aur Jalsazi',
+      en: 'Classification • Theft, Land Grabbing & Forgery'
     }
   }
 ];
@@ -273,10 +270,6 @@ export function getNarakaById(id) {
   return SEVEN_NARAKAS.find((n) => n.id === id) || null;
 }
 
-/**
- * Maps classification + context to an appropriate Naraka, or returns null (no forced punishment)
- * when the input is non-offense, negated, or too ambiguous.
- */
 export function mapToNaraka(classification, context) {
   if (classification.primaryCategory === 'non_offense') {
     return { naraka: null, status: 'non_punitive', confidence: 'high' };
@@ -291,7 +284,6 @@ export function mapToNaraka(classification, context) {
   const sub = classification.primarySub;
   const cat = classification.primaryCategory;
 
-  // Sub-category precision routing first
   if (['adulteration', 'animal_cruelty'].includes(sub)) {
     return { naraka: getNarakaById('kumbhipakam'), status: 'mapped', confidence: classification.confidence };
   }
@@ -314,7 +306,6 @@ export function mapToNaraka(classification, context) {
     return { naraka: getNarakaById('asipatravanam'), status: 'mapped', confidence: classification.confidence };
   }
 
-  // Category fallback
   const catFallback = {
     economic: 'andhakupam',
     social: 'krimibhojanam',
