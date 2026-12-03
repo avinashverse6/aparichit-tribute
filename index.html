@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>गरुड़ पुराणम् — कर्म और न्याय का न्यायालय</title>
-  <meta name="description" content="गरुड़ पुराण की न्याय-दृष्टि, सप्त नरक अभिलेख और काल्पनिक न्यायालय।" />
+  <meta name="description" content="गरुड़ पुराण की रहस्यमयी न्याय-दृष्टि, सप्त नरक विधान और काल्पनिक न्यायालय।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/read-more.css" />
 </head>
 <body>
   <header class="site-header">
@@ -81,7 +82,7 @@
           <div class="hero-subtitle" data-i18n="heroSubtitle">कर्म, दण्ड और न्याय का विधान</div>
           <p class="hero-desc" data-i18n="heroDesc"></p>
           <div class="hero-actions">
-            <a href="#garuda-puranam" class="btn btn-secondary" data-i18n="heroExploreBtn">गरुड़ पुराण जानें</a>
+            <a href="#garuda-puranam" class="btn btn-secondary" data-i18n="heroExploreBtn">गरुड़ पुराण के रहस्य जानें</a>
             <a href="#court" class="btn btn-primary" data-i18n="heroCourtBtn">न्यायालय में प्रवेश करें</a>
           </div>
         </div>
@@ -111,12 +112,12 @@
       </div>
     </section>
 
-    <!-- 2. GARUDA PURANAM — MYTHOLOGICAL INTRODUCTION -->
+    <!-- 2. GARUDA PURANAM — THRILLER-TONED LORE WITH READ MORE TOGGLES -->
     <section id="garuda-puranam" class="section">
       <div class="container essay-grid">
         <aside class="essay-sidebar">
-          <span class="section-kicker" data-i18n="mythKicker">अध्याय 01 • ग्रंथ परिचय</span>
-          <h2 class="section-title" data-i18n="mythTitle">गरुड़ पुराण और कर्म का नियम</h2>
+          <span class="section-kicker" data-i18n="mythKicker">अध्याय 01 • ग्रंथ के गहरे रहस्य</span>
+          <h2 class="section-title" data-i18n="mythTitle">गरुड़ पुराण: जब कर्म खुद गवाही देता है</h2>
           <div class="archival-note">
             <strong data-i18n="mythNoteTitle">जरूरी जानकारी</strong>
             <span data-i18n="mythNoteBody"></span>
@@ -127,35 +128,72 @@
           <article class="essay-block">
             <h3 data-i18n="mythH1"></h3>
             <p data-i18n="mythP1"></p>
+            <div id="rm-1" class="read-more-extra hidden">
+              <p data-i18n="mythP1More"></p>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-1" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
           </article>
+
           <article class="essay-block">
             <h3 data-i18n="mythH2"></h3>
             <p data-i18n="mythP2"></p>
+            <div id="rm-2" class="read-more-extra hidden">
+              <p data-i18n="mythP2More"></p>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-2" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
           </article>
+
           <article class="essay-block">
             <h3 data-i18n="mythH3"></h3>
             <p data-i18n="mythP3"></p>
+            <div id="rm-3" class="read-more-extra hidden">
+              <p data-i18n="mythP3More"></p>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-3" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
           </article>
+
+          <article class="essay-block">
+            <h3 data-i18n="mythH4"></h3>
+            <p data-i18n="mythP4"></p>
+            <div id="rm-4" class="read-more-extra hidden">
+              <p data-i18n="mythP4More"></p>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-4" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
+          </article>
+
+          <article class="essay-block">
+            <h3 data-i18n="mythH5"></h3>
+            <p data-i18n="mythP5"></p>
+            <div id="rm-5" class="read-more-extra hidden">
+              <p data-i18n="mythP5More"></p>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-5" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
+          </article>
+
           <article class="essay-block">
             <h3 data-i18n="mythDistTitle"></h3>
-            <table class="distinction-table">
-              <thead>
-                <tr>
-                  <th data-i18n="mythCol1">स्तर</th>
-                  <th data-i18n="mythCol2">अर्थ और उद्देश्य</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-i18n="mythRow1A"></td>
-                  <td data-i18n="mythRow1B"></td>
-                </tr>
-                <tr>
-                  <td data-i18n="mythRow2A"></td>
-                  <td data-i18n="mythRow2B"></td>
-                </tr>
-              </tbody>
-            </table>
+            <p data-i18n="mythDistIntro"></p>
+            <div id="rm-6" class="read-more-extra hidden">
+              <table class="distinction-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="mythCol1">पहलू</th>
+                    <th data-i18n="mythCol2">स्पष्टीकरण</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="mythRow1A"></td>
+                    <td data-i18n="mythRow1B"></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="mythRow2A"></td>
+                    <td data-i18n="mythRow2B"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="read-more-btn" data-target="rm-6" aria-expanded="false" data-i18n="readMoreBtn">और पढ़ें ▾</button>
           </article>
         </div>
       </div>
@@ -182,7 +220,6 @@
         <h2 class="section-title" data-i18n="courtTitle">अपनी शिकायत दर्ज करें</h2>
         <p class="section-lead" data-i18n="courtLead"></p>
 
-        <!-- Petition Form View -->
         <div id="courtFormView" class="court-ledger">
           <div class="court-notice" data-i18n="courtDisclaimer"></div>
 
@@ -211,14 +248,12 @@
           </form>
         </div>
 
-        <!-- Processing View -->
         <div id="courtProcessingView" class="processing-panel hidden" aria-live="polite">
           <div class="processing-ring" aria-hidden="true"></div>
           <h3 id="processingTitle" class="processing-title"></h3>
           <p id="processingSub" class="processing-sub"></p>
         </div>
 
-        <!-- Sealed Decree View -->
         <article id="courtDecreeView" class="decree-card hidden" aria-live="polite">
           <div class="decree-header">
             <div>
@@ -295,5 +330,6 @@
   </footer>
 
   <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/read-more.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /**
  * language.js
  * 3-Language System:
- *   1. 'hi'       -> हिन्दी (Devanagari) — DEFAULT for first-time visitors (clear, natural Hindi)
+ *   1. 'hi'       -> हिन्दी (Devanagari) — DEFAULT (engaging, natural, thriller-toned Hindi)
  *   2. 'hinglish' -> Hinglish (Roman Hindi)
  *   3. 'en'       -> English
  * Persists user selection in localStorage.
@@ -44,27 +44,46 @@ export const UI_TEXT = {
     heroSanskrit: '॥ हर कर्म का हिसाब यहाँ दर्ज है ॥',
     heroTitle: 'गरुड़ पुराणम्',
     heroSubtitle: 'कर्म, दण्ड और न्याय का विधान',
-    heroDesc: 'जब कानून की फाइलें धूल खाने लगती हैं और ताकतवर लोग बेखौफ होकर आम इंसान का हक मारते हैं, तब कर्म का हिसाब शुरू होता है। यहाँ गरुड़ पुराण में बताए गए कर्मफल, सात नरकों के विधान को जानें और न्याय के दरबार में अपनी शिकायत दर्ज करें।',
-    heroExploreBtn: 'गरुड़ पुराण जानें',
+    heroDesc: 'जब कानून की फाइलें धूल खाने लगती हैं और ताकतवर लोग बेखौफ होकर आम इंसान का हक मारते हैं, तब कर्म का हिसाब शुरू होता है। गरुड़ पुराण के उन रहस्यमयी अध्यायों को जानें जहाँ छिपे हुए पापों की गवाही खुद इंसान की परछाई देती है—और फिर इस न्यायालय में अपनी शिकायत दर्ज करें।',
+    heroExploreBtn: 'गरुड़ पुराण के रहस्य जानें',
     heroCourtBtn: 'न्यायालय में प्रवेश करें',
     plateLeft: 'दण्ड संहिता • 01',
     plateRight: 'न्याय का तराज़ू',
 
-    mythKicker: 'अध्याय 01 • ग्रंथ परिचय',
-    mythTitle: 'गरुड़ पुराण और कर्म का नियम',
+    mythKicker: 'अध्याय 01 • ग्रंथ के गहरे रहस्य',
+    mythTitle: 'गरुड़ पुराण: जब कर्म खुद गवाही देता है',
     mythNoteTitle: 'जरूरी जानकारी',
-    mythNoteBody: 'यह एक काल्पनिक और प्रतीकात्मक न्याय मंच है। यहाँ दिए गए नरक और दण्ड नैतिक चिंतन के लिए हैं, इन्हें किसी आधिकारिक धार्मिक आदेश या कानूनी फैसले के रूप में न देखें।',
-    mythH1: 'गरुड़ पुराण क्या है?',
-    mythP1: 'गरुड़ पुराण भारतीय परंपरा के अठारह महापुराणों में से एक है। इसमें भगवान विष्णु और गरुड़ के बीच संवाद है, जिसमें जीवन के सही आचरण, कर्तव्य, मृत्यु के बाद आत्मा की यात्रा और अच्छे-बुरे कर्मों के फल के बारे में बताया गया है।',
-    mythH2: 'कर्म और जवाबदेही',
-    mythP2: 'इस दर्शन के अनुसार इंसान का हर काम, धोखा या नेकी अपना असर छोड़ती है। दुनिया की नजरों से या पैसों के दम पर कोई बच भी जाए, लेकिन अपने कर्मों के हिसाब से कोई नहीं बच सकता।',
-    mythH3: 'नरक का असली संदेश',
-    mythP3: 'पुराणों में नरक का वर्णन सिर्फ डर पैदा करने के लिए नहीं, बल्कि समाज को याद दिलाने के लिए किया गया है कि बेईमानी, क्रूरता और लालच का अंजाम हमेशा बुरा होता है।',
-    mythDistTitle: 'ग्रंथ और इस न्यायालय की भूमिका',
+    mythNoteBody: 'यह एक काल्पनिक और प्रतीकात्मक न्याय मंच है। यहाँ दिए गए प्रसंग और दण्ड नैतिक चिंतन के लिए हैं, इन्हें किसी आधिकारिक धार्मिक आदेश या कानूनी फैसले के रूप में न देखें।',
+
+    readMoreBtn: 'और पढ़ें ▾',
+    readLessBtn: 'कम करें ▴',
+
+    mythH1: '1. गरुड़ का वह सवाल जिससे यमलोक काँप उठा',
+    mythP1: 'जब पक्षीराज गरुड़ ने धरती पर ताकतवरों को गरीबों का हक मारते और निर्दोषों को सताते देखा, तो वे बेचैन होकर भगवान विष्णु के पास पहुँचे। उन्होंने पूछा—"प्रभु, जब दुनिया की अदालतें बहरी हो जाएँ और पापी मुस्कुराते हुए बच निकलें, तब न्याय कौन करता है?"',
+    mythP1More: 'इसी प्रश्न के उत्तर में गरुड़ पुराण का जन्म हुआ। यह कोई साधारण पूजा-पाठ की किताब नहीं है, बल्कि इंसान के मन, लालच, छल और उसके अंतिम परिणामों का एक बेबाक लेखा-जोखा है—जो बताता है कि हर छिपा हुआ अपराध अपना निशान छोड़ जाता है।',
+
+    mythH2: '2. चित्रगुप्त का अदृश्य बहीखाता—जहाँ कोई फाइल गायब नहीं होती',
+    mythP2: 'धरती के दफ्तरों में रिश्वत देकर फाइलें जला दी जाती हैं और सबूत मिटा दिए जाते हैं। लेकिन गरुड़ पुराण के अनुसार हर इंसान के भीतर और ब्रह्मांड की स्मृति में चित्रगुप्त का एक ऐसा बहीखाता चलता है, जिसे न खरीदा जा सकता है और न ही हैक या मिटाया जा सकता है।',
+    mythP2More: 'ग्रंथ कहता है कि अपराध करते समय व्यक्ति सोचता है कि कमरे में कोई नहीं देख रहा—परंतु सूर्य, चंद्रमा, वायु, अग्नि, धरती और स्वयं उस व्यक्ति का अंतर्मन हर हरकत का चश्मदीद गवाह बनता है। वक्त आने पर यही गवाह सबसे बड़े सबूत बन जाते हैं।',
+
+    mythH3: '3. मृत्यु के बाद की वह 13 दिनों की खौफनाक यात्रा',
+    mythP3: 'गरुड़ पुराण के सबसे रहस्यमयी हिस्से (प्रेत कल्प) में बताया गया है कि शरीर छूटने ke बाद आत्मा को यममार्ग से गुजरना पड़ता है। इस रास्ते पर न पैसा काम आता है, न पद, और न ही कोई सिफारिश—इंसान के साथ केवल उसके अच्छे या बुरे कर्म चलते हैं।',
+    mythP3More: 'ग्रंथ के वर्णन के अनुसार इस यात्रा में हर मोड़ पर व्यक्ति को अपने ही किए गए धोखों का सामना करना पड़ता है। जिसने दूसरों को भूखा रखा, उसे प्यास सताती है; और जिसने किसी की जमीन या कमाई हड़पी, उसका बोझ उसे खुद उठाना पड़ता है।',
+
+    mythH4: '4. वैतरणी नदी—जो इंसान के कर्म पहचान कर रंग बदलती है',
+    mythP4: 'इस यात्रा का सबसे भयानक पड़ाव है वैतरणी नदी। गरुड़ पुराण में इसे एक ऐसी रहस्यमयी नदी बताया गया है, जो हर गुजरने वाले के कर्मों के हिसाब से अपना रूप बदल लेती है।',
+    mythP4More: 'जो व्यक्ति जीवन भर ईमानदार और दयालु रहा, उसे यही नदी शांत और निर्मल जल जैसी दिखती है। लेकिन जिसने भ्रष्टाचार, मिलावट या क्रूरता से दूसरों का खून चूसा, उसके लिए यही नदी खौलते हुए रक्त, धुएँ और भयानक लपटों में बदल जाती है।',
+
+    mythH5: '5. अपराध का मनोविज्ञान—असली नरक इंसान के भीतर पलता है',
+    mythP5: 'अगर ध्यान से देखें तो गरुड़ पुराण के दण्ड केवल मृत्यु के बाद की कल्पना नहीं, बल्कि इंसान के अपराध-बोध (Guilt) का आईना हैं। जब कोई बार-बार झूठ बोलता है या किसी का हक छीनता है, तो वह अपने ही डर और शक के जाल में कैद होने लगता है।',
+    mythP5More: 'प्रतीकात्मक रूप से हर नरक उसी अपराध का उल्टा असर है: धोखेबाज को अपने ही झूठ की धार काटती है, और दूसरों को अँधेरे में रखने वाला खुद अंतहीन अँधेरे में भटकता है। यही कर्म का अटल नियम है।',
+
+    mythDistTitle: '6. ग्रंथ और इस न्यायालय की सीमा',
+    mythDistIntro: 'यहाँ दी गई जानकारी प्राचीन कथाओं से प्रेरित है, जबकि नीचे बना न्यायालय एक रचनात्मक और व्यंग्यात्मक प्रयोग है।',
     mythCol1: 'पहलू',
     mythCol2: 'स्पष्टीकरण',
     mythRow1A: 'पारंपरिक गरुड़ पुराण',
-    mythRow1B: 'धर्म, सही आचरण और कर्मफल पर आधारित प्राचीन ग्रंथ, जिसमें अलग-अलग गलत कामों के लिए विभिन्न नरकों का वर्णन मिलता है।',
+    mythRow1B: 'धर्म, नीति, मृत्यु-संस्कार और कर्मफल पर आधारित प्राचीन ग्रंथ, जिसमें अलग-अलग गलत कामों के लिए विभिन्न नरकों का प्रतीकात्मक वर्णन मिलता है।',
     mythRow2A: 'यह न्यायालय पोर्टल',
     mythRow2B: 'एक काल्पनिक मंच जो आपकी शिकायत के पूरे संदर्भ को समझकर गरुड़ पुराण की शैली में प्रतीकात्मक फैसला सुनाता है। यह कोई कानूनी अदालत नहीं है।',
 
@@ -135,27 +154,46 @@ export const UI_TEXT = {
     heroSanskrit: '॥ Har Karma ka Hisab Yahan Darj Hai ॥',
     heroTitle: 'GARUDA PURANAM',
     heroSubtitle: 'Karma, Dand aur Nyaay ka Vidhan',
-    heroDesc: 'Jab kanoon ki filein dhool khaane lagti hain aur taqatwar log bekhauf hokar aam insaan ka haq maarte hain, tab karma ka hisab shuru hota hai. Yahan Garuda Puranam mein bataye gaye karmaphal aur saat narakon ko jaanein aur adalat mein apni shikayat darj karein.',
-    heroExploreBtn: 'Garuda Puranam Jaanein',
+    heroDesc: 'Jab kanoon ki filein dhool khaane lagti hain aur taqatwar log bekhauf hokar aam insaan ka haq maarte hain, tab karma ka hisab shuru hota hai. Garuda Puranam ke un rahasyamayi adhyayon ko jaanein jahan chhupe hue paapon ki gawahi khud insaan ki parchhai deti hai—aur phir adalat mein apni shikayat darj karein.',
+    heroExploreBtn: 'Garuda Puranam ke Rahasya Jaanein',
     heroCourtBtn: 'Adalat Mein Pravesh Karein',
     plateLeft: 'Dand Sanhita • 01',
     plateRight: 'Nyaay ka Tarazu',
 
-    mythKicker: 'Adhyay 01 • Granth Parichay',
-    mythTitle: 'Garuda Puranam aur Karma ka Niyam',
+    mythKicker: 'Adhyay 01 • Granth ke Gehre Rahasya',
+    mythTitle: 'Garuda Puranam: Jab Karma Khud Gawahi Deta Hai',
     mythNoteTitle: 'Zaroori Jaankari',
-    mythNoteBody: 'Yeh ek kalpanik aur prateekatmak nyaay manch hai. Yahan diye gaye narak aur dand naitik chintan ke liye hain, inhein kisi aadhikarik dharmik aadesh ya kanooni faisle ke roop mein na dekhein.',
-    mythH1: 'Garuda Puranam kya hai?',
-    mythP1: 'Garuda Puranam Bharatiya parampara ke atharah Mahapuranon mein se ek hai. Isme Bhagwan Vishnu aur Garuda ke beech samvad hai, jisme sahi aacharan, kartavya, mrityu ke baad aatma ki yatra aur achhe-bure karmon ke fal ke baare mein bataya gaya hai.',
-    mythH2: 'Karma aur Jawabdehi',
-    mythP2: 'Is darshan ke hisaab se insaan ka har kaam, dhokha ya neki apna asar chhodti hai. Duniya ki nazron se ya paise ke dum par koi bach bhi jaye, lekin apne karmon ke hisab se koi nahi bach sakta.',
-    mythH3: 'Narak ka Asli Sandesh',
-    mythP3: 'Puranon mein narak ka varnan sirf darr paida karne ke liye nahi, balki samaj ko yaad dilane ke liye kiya gaya hai ki beimaani, krurta aur lalach ka anjaam hamesha bura hota hai.',
-    mythDistTitle: 'Granth aur Is Adalat ki Bhoomika',
+    mythNoteBody: 'Yeh ek kalpanik aur prateekatmak nyaay manch hai. Yahan diye gaye prasang aur dand naitik chintan ke liye hain, inhein kisi aadhikarik dharmik aadesh ya kanooni faisle ke roop mein na dekhein.',
+
+    readMoreBtn: 'Aur Padhein ▾',
+    readLessBtn: 'Kam Karein ▴',
+
+    mythH1: '1. Garuda ka Woh Sawaal Jisse Yamlok Kaanp Utha',
+    mythP1: 'Jab Garuda ne dharti par taqatwaron ko gareebon ka haq maarte aur nirdoshon ko satate dekha, toh woh bechain hokar Bhagwan Vishnu ke paas pahunche. Unhone poochha—"Prabhu, jab duniya ki adalatein behri ho jayein aur paapi muskurate hue bach niklein, tab nyaay kaun karta hai?"',
+    mythP1More: 'Isi prashna ke uttar mein Garuda Puranam ka janm hua. Yeh koi sadharan pooja-paath ki kitaab nahi hai, balki insaan ke mann, lalach, chhal aur uske antim parinaamon ka ek bebaak lekha-jokha hai—jo batata hai ki har chhupa hua apradh apna nishaan chhod jata hai.',
+
+    mythH2: '2. Chitragupta ka Adrishya Bahikhata—Jahan Koi File Gayab Nahi Hoti',
+    mythP2: 'Dharti ke daftaron mein rishwat dekar filein jala di jati hain aur saboot mita diye jaate hain. Lekin Garuda Puranam ke anusaar har insaan ke bheetar aur brahmand ki smriti mein Chitragupta ka ek aisa bahikhata chalta hai, jise na khareeda ja sakta hai aur na hi mitaya ja sakta hai.',
+    mythP2More: 'Granth kehta hai ki apradh karte samay vyakti sochta hai ki kamre mein koi nahi dekh raha—parantu surya, chandrama, vayu, agni, dharti aur khud us vyakti ka antarman har harkat ka chashmadeed gawah banta hai.',
+
+    mythH3: '3. Mrityu ke Baad ki Woh 13 Dinon ki Khaufnak Yatra',
+    mythP3: 'Garuda Puranam ke sabse rahasyamayi hisse (Preta Kalpa) mein bataya gaya hai ki shareer chhootne ke baad aatma ko Yamamarg se guzarna padta hai. Is raaste par na paisa kaam aata hai, na pad, aur na hi koi sifarish—sirf achhe ya bure karma saath chalte hain.',
+    mythP3More: 'Granth ke varnan ke anusaar is yatra mein har mod par vyakti ko apne hi kiye gaye dhokhon ka saamna karna padta hai. Jisne dusron ki zameen ya kamai hadapi, uska bojh use khud uthana padta hai.',
+
+    mythH4: '4. Vaitarani Nadi—Jo Insaan ke Karma Pehchan Kar Rang Badalti Hai',
+    mythP4: 'Is yatra ka sabse bhayanak padav hai Vaitarani nadi. Garuda Puranam mein ise ek aisi rahasyamayi nadi bataya gaya hai, jo har guzarne wale ke karmon ke hisaab se apna roop badal leti hai.',
+    mythP4More: 'Jo vyakti jeevan bhar imaandar aur dayalu raha, use yahi nadi shant aur nirmal jal jaisi dikhti hai. Lekin jisne bhrashtachar, milawat ya krurta se dusron ka khoon chusa, uske liye yahi nadi khaulte hue rakt aur lapton mein badal jati hai.',
+
+    mythH5: '5. Apradh ka Manovigyan—Asli Narak Insaan ke Bheetar Palta Hai',
+    mythP5: 'Agar dhyan se dekhein toh Garuda Puranam ke dand keval mrityu ke baad ki kalpana nahi, balki insaan ke apradh-bodh (Guilt) ka aaina hain. Jab koi baar-baar jhooth bolta hai ya kisi ka haq cheenta hai, toh woh apne hi darr aur shak ke jaal mein kaid hone lagta hai.',
+    mythP5More: 'Prateekatmak roop se har narak usi apradh ka ulta asar hai: dhokhebaaz ko apne hi jhooth ki dhaar kaat-ti hai, aur dusron ko andhere mein rakhne wala khud andhere mein bhatakta hai.',
+
+    mythDistTitle: '6. Granth aur Is Adalat ki Seema',
+    mythDistIntro: 'Yahan di gayi jaankari prachin kathaon se prerit hai, jabki neeche bana nyayalaya ek rachnatmak aur vyangyatmak prayog hai.',
     mythCol1: 'Pehlu',
     mythCol2: 'Spashtikaran',
     mythRow1A: 'Paramparik Garuda Puranam',
-    mythRow1B: 'Dharma, sahi aacharan aur karmaphal par aadharit prachin granth, jisme alag-alag galat kaamon ke liye vibhinn narakon ka varnan milta hai.',
+    mythRow1B: 'Dharma, neeti, mrityu-sanskar aur karmaphal par aadharit prachin granth, jisme alag-alag galat kaamon ke liye vibhinn narakon ka prateekatmak varnan milta hai.',
     mythRow2A: 'Yeh Adalat Portal',
     mythRow2B: 'Ek kalpanik manch jo aapki shikayat ke poore context ko samajhkar Garuda Puranam ki shaili mein prateekatmak faisla sunata hai. Yeh koi kanooni adalat nahi hai.',
 
@@ -226,23 +264,42 @@ export const UI_TEXT = {
     heroSanskrit: '॥ Every Deed Is Recorded Here ॥',
     heroTitle: 'GARUDA PURANAM',
     heroSubtitle: 'The Ledger of Karma, Consequence & Justice',
-    heroDesc: 'When legal files gather dust and the powerful trample the rights of ordinary people without fear, the reckoning of karma begins. Explore the seven Narakas described in the tradition of Garuda Puranam and submit your grievance to the court.',
-    heroExploreBtn: 'Explore Garuda Puranam',
+    heroDesc: 'When legal files gather dust and the powerful trample ordinary lives without fear, the reckoning of karma begins. Explore the dark, psychological chapters of Garuda Puranam—where a person’s own shadow testifies against hidden crimes—and submit your petition to the court.',
+    heroExploreBtn: 'Uncover the Lore',
     heroCourtBtn: 'Enter the Court',
     plateLeft: 'Penal Code • 01',
     plateRight: 'Scales of Reckoning',
 
-    mythKicker: 'Chapter 01 • Textual Foundation',
-    mythTitle: 'Garuda Puranam and the Law of Karma',
+    mythKicker: 'Chapter 01 • Beyond the Surface',
+    mythTitle: 'Garuda Puranam: When Karma Testifies',
     mythNoteTitle: 'Important Note',
-    mythNoteBody: 'This is a fictional and symbolic court created for ethical reflection and satire. The Narakas and decrees presented here carry no legal authority or official religious standing.',
-    mythH1: 'What is Garuda Puranam?',
-    mythP1: 'Garuda Puranam is one of the eighteen Mahapuranas of Indian tradition. Framed as a dialogue between Vishnu and Garuda, it discusses righteous conduct, duty, the journey of the soul after death, and the consequences of human actions.',
-    mythH2: 'Karma and Accountability',
-    mythP2: 'According to this philosophy, every act of deceit, cruelty, or integrity leaves an imprint. Wealth or influence may shield someone from worldly scrutiny, yet no one escapes the ledger of their own deeds.',
-    mythH3: 'The Purpose of Naraka',
-    mythP3: 'In Puranic thought, descriptions of Naraka exist not merely to evoke fear, but to remind society that corruption, exploitation, and harm carry inevitable moral weight.',
-    mythDistTitle: 'Scripture and This Court',
+    mythNoteBody: 'This is a fictional and symbolic court created for ethical reflection and satire. The lore and decrees presented here carry no legal authority or official religious standing.',
+
+    readMoreBtn: 'Read More ▾',
+    readLessBtn: 'Show Less ▴',
+
+    mythH1: '1. The Question That Shook the Realm of Yama',
+    mythP1: 'Watching the powerful exploit the helpless on earth while walking away untouched, Garuda grew troubled and approached Vishnu with a piercing question: “When earthly courts go silent and the guilty smile without fear, who balances the scales?”',
+    mythP1More: 'Out of that dialogue emerged the Garuda Puranam—not a dry manual of rituals, but an unflinching psychological and moral anatomy of greed, betrayal, and inevitable consequence.',
+
+    mythH2: '2. Chitragupta’s Invisible Ledger—Where No File Disappears',
+    mythP2: 'In worldly offices, bribes burn files and erase evidence. Yet according to Garuda Puranam, an incorruptible ledger kept by Chitragupta records every whispered conspiracy, stolen wage, and hidden cruelty.',
+    mythP2More: 'The text warns that a wrongdoer assumes a locked room has no witnesses—forgetting that sun, wind, fire, earth, and the person’s own conscience observe every act and testify when the hour arrives.',
+
+    mythH3: '3. The Thirteen-Day Journey After Death',
+    mythP3: 'In its most mysterious section (Preta Kalpa), Garuda Puranam describes the soul’s solitary passage along the Yama-marga after leaving the body. Neither wealth, rank, nor influence crosses that threshold—only one’s deeds walk beside.',
+    mythP3More: 'At every turn of that passage, the soul confronts the mirror of its own choices: those who hoarded food while others starved face relentless hunger, and those who seized another’s land carry its weight.',
+
+    mythH4: '4. Vaitarani—The River That Changes With Your Deeds',
+    mythP4: 'The most feared crossing on that path is the river Vaitarani. Garuda Puranam portrays it as a sentient boundary that transforms according to the character of whoever approaches its banks.',
+    mythP4More: 'To those who lived with honesty and compassion, Vaitarani appears as calm, clear water. To those who profited from corruption, adulteration, or cruelty, the very same river turns into boiling blood, smoke, and scorching flame.',
+
+    mythH5: '5. The Psychology of Guilt—The First Naraka Is Within',
+    mythP5: 'Look closely, and the punishments of Garuda Puranam read like a dark mirror of human conscience. Every deceit breeds paranoia; every stolen rupee isolates the taker inside a fortress of fear.',
+    mythP5More: 'Symbolically, each Naraka is the exact inversion of the crime itself: the deceiver is cut by the edge of their own lies, and those who blind others to the truth wander in dense darkness.',
+
+    mythDistTitle: '6. Scripture and This Court',
+    mythDistIntro: 'The chapters above draw from traditional Puranic storytelling, while the court below is a creative, satirical experience.',
     mythCol1: 'Aspect',
     mythCol2: 'Clarification',
     mythRow1A: 'Traditional Garuda Puranam',
