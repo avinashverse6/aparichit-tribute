@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-03",
+  "note": "Exact verified counts of bundled curated lexical entries. Use scripts/import_lexicon.py to legally import licensed external corpora (IndoWordNet, Open English WordNet, Kaikki Wiktionary) toward 100,000+ entries.",
+  "totalUniqueHeadwords": 190,
+  "totalUniqueLexicalForms": 1111,
+  "duplicatesRemovedDuringBuild": 7,
+  "entriesByLanguage": {
+    "hi": 350,
+    "hinglish": 202,
+    "en": 225,
+    "multi": 53,
+    "sa": 48,
+    "regional": 70
+  },
+  "entriesByDomain": {
+    "hindi": 250,
+    "slang": 72,
+    "hinglish": 202,
+    "english": 206,
+    "idioms": 47,
+    "legal": 53,
+    "mythology": 48,
+    "regional": 70,
+    "social_roles": 163
+  },
+  "files": [
+    "data/hindi/core.json",
+    "data/slang/hindi-slang.json",
+    "data/hinglish/core.json",
+    "data/english/core.json",
+    "data/idioms/multilingual-idioms.json",
+    "data/legal/legal-terms.json",
+    "data/mythology/garuda-puranam.json",
+    "data/regional/regional-colloquial.json",
+    "data/social/roles.json"
+  ],
+  "sourcesAndLicences": [
+    {
+      "name": "Garuda Puranam Tribute Curated Multilingual Lexicon",
+      "type": "Bundled",
+      "licence": "MIT",
+      "attribution": "Original project vocabulary curated for Aparichit / Anniyan tribute"
+    },
+    {
+      "name": "IIT Bombay Hindi WordNet / IndoWordNet (External Pipeline Support)",
+      "type": "Optional External Import via scripts/import_lexicon.py",
+      "licence": "Check CFILT IIT Bombay licence before redistribution (research/non-commercial terms apply)",
+      "attribution": "CFILT, IIT Bombay"
+    },
+    {
+      "name": "Open English WordNet (OEWN) (External Pipeline Support)",
+      "type": "Optional External Import via scripts/import_lexicon.py",
+      "licence": "CC BY 4.0",
+      "attribution": "Open English WordNet / Princeton WordNet"
+    },
+    {
+      "name": "Wiktionary / Kaikki.org JSONL Extracts (External Pipeline Support)",
+      "type": "Optional External Import via scripts/import_lexicon.py",
+      "licence": "CC BY-SA 4.0 / GFDL",
+      "attribution": "Wiktionary contributors & Kaikki.org"
+    }
+  ]
+}

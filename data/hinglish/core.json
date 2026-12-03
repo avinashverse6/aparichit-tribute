@@ -1,0 +1,640 @@
+{
+  "domain": "hinglish",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 39,
+  "totalForms": 202,
+  "entries": [
+    {
+      "term": "paise uda liye",
+      "variants": [
+        "paisa uda diya",
+        "paise uda diye",
+        "paise udaa diye",
+        "paisa udaa liya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 4,
+      "ambiguous": true,
+      "notes": "Context-dependent: reckless spending vs embezzling funds"
+    },
+    {
+      "term": "paisa kha gaya",
+      "variants": [
+        "paise kha gaya",
+        "paisa kha gya",
+        "khagaya",
+        "paisa kha ke baith gaya",
+        "fund kha gaya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Embezzled or pocketed funds"
+    },
+    {
+      "term": "paisa dakar gaya",
+      "variants": [
+        "paise dakar gaya",
+        "paisa hazam kar gaya",
+        "paise pacha gaya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Swallowed money with no intention to return"
+    },
+    {
+      "term": "maal hadap liya",
+      "variants": [
+        "maal hadapna",
+        "hadap liya",
+        "hadapp liya",
+        "sab hadap gaya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Grabbed assets unlawfully"
+    },
+    {
+      "term": "zameen kabza kar li",
+      "variants": [
+        "zameen hadap li",
+        "jameen hadap li",
+        "zamin hadap li",
+        "jameen par kabza",
+        "zabardasti kabza kar liya",
+        "plot kabza liya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Illegal land grabbing"
+    },
+    {
+      "term": "haq maar liya",
+      "variants": [
+        "haq maar diya",
+        "mera haq maar liya",
+        "haq cheen liya",
+        "dusro ka haq mara"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "social",
+      "sub": "denial_of_rights",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Deprived someone of rightful share"
+    },
+    {
+      "term": "chuna laga diya",
+      "variants": [
+        "choona laga diya",
+        "chuna lagaya",
+        "lakhon ka chuna"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Defrauded financially"
+    },
+    {
+      "term": "jeb kaat li",
+      "variants": [
+        "jeb kat li",
+        "jeb khali kar di"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Pickpocketed or fleeced"
+    },
+    {
+      "term": "haath saaf kar diya",
+      "variants": [
+        "hath saaf kar diya",
+        "haath saaf kar gaya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Stole cleanly"
+    },
+    {
+      "term": "ghotala kar diya",
+      "variants": [
+        "ghotaala kar diya",
+        "ghotalaa",
+        "scam kar diya",
+        "bada ghotala"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Committed a scam or financial scandal"
+    },
+    {
+      "term": "setting karke kaam karwa liya",
+      "variants": [
+        "setting kar li",
+        "andar se setting",
+        "jugaad se pass karwaya",
+        "sifarish lagayi"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "administrative",
+      "sub": "favouritism",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Backdoor rigging or nepotism"
+    },
+    {
+      "term": "dhamki dekar chup kara diya",
+      "variants": [
+        "dhamki di",
+        "jaan se marne ki dhamki",
+        "daraya dhamkaya",
+        "muh band karwa diya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "threats",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Silenced via threats"
+    },
+    {
+      "term": "majdoori maar li",
+      "variants": [
+        "mazdoori maar li",
+        "salary rok li",
+        "tankhwah nahi di",
+        "pagar daba li",
+        "mehnat ka paisa nahi diya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "wage_theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Withheld wages"
+    },
+    {
+      "term": "gareebon ka paisa daba liya",
+      "variants": [
+        "gareebon ka khoon chusa",
+        "garib ka haq mara",
+        "public ka paisa khaya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "social",
+      "sub": "exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Exploited the poor"
+    },
+    {
+      "term": "jhootha case laga diya",
+      "variants": [
+        "jhoota case",
+        "false case",
+        "jaan bujhkar fasaya",
+        "phasaya",
+        "phasaya tha",
+        "bali ka bakra banaya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "framing",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Filed fabricated charges / framed"
+    },
+    {
+      "term": "power ka galat use kiya",
+      "variants": [
+        "power ka misuse",
+        "kursi ka galat fayda",
+        "position ka galat istemal"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "abuse_of_authority",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Abused official authority"
+    },
+    {
+      "term": "sabko bewakoof banaya",
+      "variants": [
+        "bewakoof banaya",
+        "ullu banaya",
+        "topi pehna di",
+        "aankhon mein dhool jhonki",
+        "pagal banaya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Fooled or misled people"
+    },
+    {
+      "term": "izzat mitti mein mila di",
+      "variants": [
+        "izzat uchal di",
+        "beizzati ki",
+        "zaleel kiya",
+        "badnaam kar diya",
+        "naak katwa di"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "social",
+      "sub": "humiliation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Publicly humiliated or defamed"
+    },
+    {
+      "term": "apni chalayi",
+      "variants": [
+        "manmani ki",
+        "aukaat dikhayi",
+        "roub jhada",
+        "dabangai dikhayi",
+        "dhauns jamayi"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "harm",
+      "sub": "intimidation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Autocratic bullying or arrogance"
+    },
+    {
+      "term": "record mein hera pheri ki",
+      "variants": [
+        "kagaz mein hera pheri",
+        "file gayab kar di",
+        "saboot mita diye",
+        "farzi kagaz banaye"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "record_manipulation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Falsified records or destroyed evidence"
+    },
+    {
+      "term": "rishwat maangi",
+      "variants": [
+        "ghoos maangi",
+        "bribe maangi",
+        "chai pani maanga",
+        "commission maanga",
+        "cut maanga",
+        "under the table paise"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Demanded a bribe"
+    },
+    {
+      "term": "dhokha diya",
+      "variants": [
+        "dhoka diya",
+        "dhokha de gaya",
+        "bharosa toda",
+        "cheat kiya",
+        "peeth mein chura ghonpa",
+        "baat palat di",
+        "mukar gaya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Betrayal or cheating"
+    },
+    {
+      "term": "milawat ki",
+      "variants": [
+        "nakli maal becha",
+        "expired dawai bechi",
+        "nakli doodh",
+        "khane mein milawat",
+        "zaharila khana"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "adulteration",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Adulteration of food or medicine"
+    },
+    {
+      "term": "udhaar wapas nahi kiya",
+      "variants": [
+        "udhar nahi lautaya",
+        "paise wapas nahi kiye",
+        "karz daba liya",
+        "paise leke bhaag gaya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Defaulted/fled with borrowed money"
+    },
+    {
+      "term": "plan cancel kar diya",
+      "variants": [
+        "ghost kar diya",
+        "reply nahi karta",
+        "ignore karta hai",
+        "seen karke chhod diya"
+      ],
+      "lang": "hinglish",
+      "type": "slang",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": "Interpersonal flaking or ghosting"
+    },
+    {
+      "term": "sadak mein gaddhe",
+      "variants": [
+        "tooti sadak",
+        "paani nahi aata",
+        "bijli katoti",
+        "kachra failaya",
+        "hospital mein ilaj nahi"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Civic infrastructure neglect"
+    },
+    {
+      "term": "jaati ke naam par bhedbhav",
+      "variants": [
+        "caste discrimination",
+        "chhuachhoot ki",
+        "jaati suchak gali",
+        "mandir mein nahi ghusne diya",
+        "alag bartan"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "social",
+      "sub": "caste_discrimination",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Caste-based discrimination"
+    },
+    {
+      "term": "marpeet ki",
+      "variants": [
+        "haath uthaya",
+        "peeta",
+        "thappad mara",
+        "hamla kiya",
+        "gunda bheje",
+        "pitai ki"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "assault",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Physical assault"
+    },
+    {
+      "term": "gandi gaali di",
+      "variants": [
+        "gaali galauj",
+        "abhadra bhasha",
+        "bully kiya",
+        "ragging ki",
+        "pareshan kiya",
+        "harass kiya",
+        "blackmail kiya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "harassment",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Verbal abuse, bullying, or harassment"
+    },
+    {
+      "term": "jhoothe vaade kiye",
+      "variants": [
+        "chunav mein jhootha vaada",
+        "election ke baad gayab",
+        "manifesto bhul gaya",
+        "janta ko thaga"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "False political or public promises"
+    },
+    {
+      "term": "ped kaat diye",
+      "variants": [
+        "jungle kaata",
+        "nadi mein kachra",
+        "pollution failaya",
+        "illegal mining",
+        "janwar ko mara"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "other",
+      "sub": "environmental",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Environmental destruction or animal cruelty"
+    },
+    {
+      "term": "dharam ke naam par thagi",
+      "variants": [
+        "dhongi baba",
+        "chanda kha gaya",
+        "andhvishwas failaya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "other",
+      "sub": "religious_exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Exploitation in the name of religion"
+    },
+    {
+      "term": "meri baat maar di",
+      "variants": [
+        "baat kaat di",
+        "bolne nahi diya"
+      ],
+      "lang": "hinglish",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "arrogance",
+      "weight": 2,
+      "ambiguous": true,
+      "notes": "Interrupted or dismissed someone's point (NOT physical assault)"
+    },
+    {
+      "term": "mujhe maar diya",
+      "variants": [
+        "jaan le li",
+        "khatam kar diya"
+      ],
+      "lang": "hinglish",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "violence",
+      "weight": 4,
+      "ambiguous": true,
+      "notes": "Can be physical violence OR figurative exasperation depending on context"
+    },
+    {
+      "term": "rishwat",
+      "variants": [
+        "ghoos",
+        "rishwatkhori",
+        "rishwat le raha",
+        "rishwat liya"
+      ],
+      "lang": "hinglish",
+      "type": "word",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Bribe / bribery in Hinglish"
+    },
+    {
+      "term": "chori",
+      "variants": [
+        "chori kiya",
+        "chura liya",
+        "chor",
+        "dakaiti"
+      ],
+      "lang": "hinglish",
+      "type": "word",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Theft in Hinglish"
+    },
+    {
+      "term": "bhrashtachar",
+      "variants": [
+        "bhrashtachari",
+        "bhrastachar",
+        "bhrast"
+      ],
+      "lang": "hinglish",
+      "type": "word",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Corruption in Hinglish"
+    },
+    {
+      "term": "gaban",
+      "variants": [
+        "gaban kiya",
+        "gaban kar gaya",
+        "fund gaban"
+      ],
+      "lang": "hinglish",
+      "type": "word",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Embezzlement in Hinglish"
+    },
+    {
+      "term": "thagi",
+      "variants": [
+        "thag liya",
+        "thaga",
+        "dhokhadhadi"
+      ],
+      "lang": "hinglish",
+      "type": "word",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Fraud / cheating in Hinglish"
+    }
+  ]
+}

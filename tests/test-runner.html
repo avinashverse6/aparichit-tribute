@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garuda Puranam NLP Engine — 105-Case Test Runner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090807; color: #E6DFD3; margin: 2rem; line-height: 1.5; }
+    h1 { color: #B89552; }
+    .summary { padding: 1rem; border: 1px solid rgba(184,149,82,0.4); background: #12100E; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid rgba(184,149,82,0.2); padding: 0.55rem; text-align: left; }
+    th { background: #181512; color: #B89552; }
+    .pass { color: #4ade80; font-weight: 600; }
+    .fail { color: #f87171; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Garuda Puranam NLP Engine — Automated Test Suite (105 Complaints)</h1>
+  <div id="summary" class="summary">Running tests...</div>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Complaint</th><th>Lang</th><th>Primary Cat</th><th>Secondary</th><th>Naraka</th><th>Status</th></tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+  <script type="module">
+    import { detectInputLanguage } from '../js/language-normalizer.js';
+    import { vocabularyLoader } from '../js/vocabulary-loader.js';
+    import { recognizeExpressions } from '../js/phrase-recognition.js';
+    import { analyzeContext } from '../js/context-analyzer.js';
+    import { classifyWrongdoing } from '../js/wrongdoing-classifier.js';
+    import { mapToNaraka } from '../js/naraka-mapping.js';
+    import { generateVerdict } from '../js/verdict-generator.js';
+
+    const cases = await fetch('./test-complaints.json').then(r => r.json());
+    const { entries, roles } = await vocabularyLoader.loadForInput('mixed');
+    const tbody = document.getElementById('results');
+    let passed = 0;
+
+    for (const tc of cases) {
+      const lang = detectInputLanguage(tc.text);
+      const matches = recognizeExpressions(tc.text, entries);
+      const ctx = analyzeContext(tc.text, '', matches, roles);
+      const cls = classifyWrongdoing(ctx);
+      const map = mapToNaraka(cls, ctx);
+      const verdictHi = generateVerdict(`GP-TEST-${tc.id}`, ctx, cls, map, 'hi');
+      const verdictEn = generateVerdict(`GP-TEST-${tc.id}`, ctx, cls, map, 'en');
+
+      const catOk = !tc.expectCat || cls.primaryCategory === tc.expectCat;
+      const narakaOk = tc.expectNaraka === undefined || (map.naraka ? map.naraka.id : null) === tc.expectNaraka;
+      const langOk = verdictHi.sections.length === 7 && verdictEn.sections.length === 7;
+      const ok = catOk && narakaOk && langOk;
+      if (ok) passed++;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${tc.id}</td>
+        <td>${tc.text}</td>
+        <td>${lang}</td>
+        <td>${cls.primaryCategory}</td>
+        <td>${cls.secondaryCategories.join(', ') || '—'}</td>
+        <td>${map.naraka ? map.naraka.id : 'none'}</td>
+        <td class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById('summary').textContent =
+      `Completed ${cases.length} tests: ${passed} passed, ${cases.length - passed} failed (${((passed/cases.length)*100).toFixed(1)}%).`;
+  </script>
+</body>
+</html>

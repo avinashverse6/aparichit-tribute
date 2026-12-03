@@ -1,0 +1,183 @@
+{
+  "domain": "legal",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 11,
+  "totalForms": 53,
+  "entries": [
+    {
+      "term": "धारा 420",
+      "variants": [
+        "420",
+        "ipc 420",
+        "bns 318",
+        "cheating case",
+        "धोखाधड़ी का मामला"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अमानत में खयानत",
+      "variants": [
+        "criminal breach of trust",
+        "ipc 406",
+        "bns 316",
+        "amanat mein khayanat"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मानहानि",
+      "variants": [
+        "ipc 499",
+        "maan hani"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "ethical",
+      "sub": "defamation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अत्याचार निवारण",
+      "variants": [
+        "sc st act",
+        "atrocity act",
+        "दलित उत्पीड़न"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "social",
+      "sub": "caste_discrimination",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अवैध अतिक्रमण",
+      "variants": [
+        "illegal encroachment",
+        "atikraman",
+        "land grab"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "टेंडर घोटाला",
+      "variants": [
+        "tender scam",
+        "procurement fraud",
+        "kickback in tender",
+        "ठेके में कमीशन"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "चिकित्सा लापरवाही",
+      "variants": [
+        "medical malpractice",
+        "wrong treatment",
+        "hospital negligence"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पर्यावरण कानून उल्लंघन",
+      "variants": [
+        "illegal sand mining",
+        "रेत माफिया",
+        "भू-माफिया",
+        "land mafia",
+        "timber mafia"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "other",
+      "sub": "environmental",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "न्याय में बाधा",
+      "variants": [
+        "obstruction of justice",
+        "tampering with witness",
+        "subornation"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "administrative",
+      "sub": "suppression",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "श्रम कानून उल्लंघन",
+      "variants": [
+        "child labour",
+        "बाल मजदूरी",
+        "minimum wage violation",
+        "unpaid overtime"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "social",
+      "sub": "forced_labour",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "साइबर धोखाधड़ी",
+      "variants": [
+        "cyber fraud",
+        "otp scam",
+        "phishing",
+        "online scam",
+        "upi fraud",
+        "digital arrest scam"
+      ],
+      "lang": "multi",
+      "type": "hi",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    }
+  ]
+}

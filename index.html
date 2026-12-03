@@ -1,289 +1,341 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Garuda Puranam Court · Aparichit / Anniyan Fan Tribute</title>
-  <meta name="description" content="A lightweight fan-made tribute to the 2005 film Aparichit / Anniyan. Write any complaint in Hindi, Hinglish or English and receive a custom Garuda Puranam verdict card. Vanilla HTML, CSS and JavaScript, no backend.">
-  <meta name="theme-color" content="#070707">
-  <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Garuda Puranam Court · Aparichit / Anniyan Fan Tribute">
-  <meta property="og:description" content="When the law sleeps, Garuda Puranam awakens. A fictional fan-made court.">
-  <meta property="og:type" content="website">
-
-  <script>document.documentElement.className = 'js';</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Cpath d='M32 6c9 14 20 22 15 38-3 9-9 14-15 14s-12-5-15-14C12 28 23 20 32 6z' fill='%23ff4500'/%3E%3Cpath d='M32 28c4 8 8 12 6 20-1 4-4 6-6 6s-5-2-6-6c-2-8 2-12 6-20z' fill='%23d4af37'/%3E%3C/svg%3E">
-
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गरुड़ पुराणम् — अपरिचित (अन्नियन) डिजिटल प्रदर्शनी एवं काल्पनिक न्यायालय</title>
+  <meta name="description" content="Unofficial digital tribute exhibition inspired by Aparichit / Anniyan (2005) and Garuda Puranam, featuring a multilingual contextual judgment engine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#register">Skip to the form</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Garuda Puranam Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B89552" stroke-width="1.5">
+            <path d="M12 2L19 9L12 22L5 9L12 2Z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">GARUDA PURANAM</span>
+          <span class="brand-sub" data-i18n="brandSub">अपरिचित • डिजिटल अभिलेखागार</span>
+        </span>
+      </a>
 
-  <!-- Top bar: language + sound toggles stay reachable on the entry screen too -->
-  <header class="topbar">
-    <a class="brand" href="#top" data-i18n-label="brandHome" aria-label="Garuda Puranam Court — home">
-      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M32 10c8 12 17 19 13 32-2 8-8 12-13 12s-11-4-13-12c-4-13 5-20 13-32z" fill="#ff4500"/>
-        <path d="M32 28c4 8 8 12 6 20-1 4-4 6-6 6s-5-2-6-6c-2-8 2-12 6-20z" fill="currentColor"/>
-      </svg>
-      <span class="brand__text">
-        <span class="brand__name" data-i18n="brand">GARUDA PURANAM</span>
-        <span class="brand__sub" data-i18n="brandSub">Aparichit Tribute Court</span>
-      </span>
-    </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" data-i18n="navHome">मुखपृष्ठ</a>
+        <a href="#garuda-puranam" data-i18n="navMythology">गरुड़ पुराण</a>
+        <a href="#seven-narakas" data-i18n="navNarakas">सप्त नरक</a>
+        <a href="#the-film" data-i18n="navFilm">फ़िल्म</a>
+        <a href="#archives" data-i18n="navArchives">अभिलेख</a>
+        <a href="#court" data-i18n="navCourt">न्यायालय प्रवेश</a>
+      </nav>
 
-    <div class="topbar__controls">
-      <button type="button" id="langToggle" class="toggle toggle--lang">
-        <span class="toggle__opt" data-lang="en">EN</span>
-        <span class="toggle__sep" aria-hidden="true">/</span>
-        <span class="toggle__opt" data-lang="hi">HINGLISH</span>
-      </button>
-
-      <button type="button" id="soundToggle" class="toggle toggle--sound" aria-pressed="true">
-        <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
-          <path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
-          <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <span class="toggle__text" id="soundText">Sound on</span>
-      </button>
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="true">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="hinglish" aria-pressed="false">Hinglish</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="soundToggle" class="icon-btn" aria-pressed="false" aria-label="Toggle sound" title="Sound OFF">
+          <svg id="soundIconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="soundIconOn" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <svg class="sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="60" cy="60" r="48" fill="none" stroke="#b80000" stroke-width="1.5" stroke-dasharray="3 6"/>
-        <path d="M60 18c10 15 22 24 17 41-3 10-10 15-17 15s-14-5-17-15c-5-17 7-26 17-41z" fill="none" stroke="#ff4500" stroke-width="2.5"/>
-        <path d="M60 50c5 9 9 14 7 23-1 5-4 7-7 7s-6-2-7-7c-2-9 2-14 7-23z" fill="currentColor"/>
-      </svg>
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="drawer-header">
+      <span class="brand-title" data-i18n="brandTitle">GARUDA PURANAM</span>
+      <button type="button" id="closeDrawerBtn" class="icon-btn" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home" class="drawer-link" data-i18n="navHome">मुखपृष्ठ</a>
+      <a href="#garuda-puranam" class="drawer-link" data-i18n="navMythology">गरुड़ पुराण</a>
+      <a href="#seven-narakas" class="drawer-link" data-i18n="navNarakas">सप्त नरक</a>
+      <a href="#the-film" class="drawer-link" data-i18n="navFilm">फ़िल्म</a>
+      <a href="#archives" class="drawer-link" data-i18n="navArchives">अभिलेख</a>
+      <a href="#court" class="drawer-link" data-i18n="navCourt">न्यायालय प्रवेश</a>
+    </div>
+  </div>
 
-      <p class="hero__kicker" data-i18n="heroKicker">A fan-made tribute to Aparichit / Anniyan (2005)</p>
-      <h1 class="hero__title" id="heroTitle" tabindex="-1">
-        <span class="hero__title-main">GARUDA PURANAM</span>
-        <span class="hero__title-sub" data-i18n="heroSub">The court that wakes when the law sleeps</span>
-      </h1>
-      <p class="hero__lead" data-i18n="heroLead">The courts are closed. The files are gathering dust. But the ancient code still keeps a register, and tonight it is open.</p>
+  <main>
+    <!-- 1. HOMEPAGE / OPENING -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-devanagari" data-i18n="heroSanskrit">॥ कर्मफल एवं न्याय का प्रतीकात्मक अभिलेख ॥</div>
+          <h1 class="hero-title" data-i18n="heroTitle">GARUDA PURANAM</h1>
+          <div class="hero-subtitle" data-i18n="heroSubtitle">अपरिचित / अन्नियन (2005) • अनौपचारिक डिजिटल प्रदर्शनी</div>
+          <p class="hero-desc" data-i18n="heroDesc"></p>
+          <div class="hero-actions">
+            <a href="#garuda-puranam" class="btn btn-secondary" data-i18n="heroExploreBtn">पौराणिक संदर्भ पढ़ें</a>
+            <a href="#court" class="btn btn-primary" data-i18n="heroCourtBtn">काल्पनिक न्यायालय में प्रवेश करें</a>
+          </div>
+        </div>
 
-      <!-- Bilingual warning decree: English by default, Devanagari on the HINGLISH toggle -->
-      <p class="hero__warning" id="heroWarning" lang="en" data-i18n="warningBand">THE VESSEL OF SIN IS FULL — WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</p>
-
-      <div class="hero__actions">
-        <a class="btn btn--blood" href="#register" data-i18n="heroCta">Register a Sin</a>
-        <a class="btn btn--ghost" href="#codex" data-i18n="heroSecondary">The Five Hells</a>
+        <figure class="hero-plate" aria-label="Architectural Sanctum Emblem">
+          <svg viewBox="0 0 400 440" width="100%" height="auto" role="img" aria-label="Temple Arch and Balance Symbol">
+            <rect x="0" y="0" width="400" height="440" fill="#0B0A08"/>
+            <rect x="18" y="18" width="364" height="404" fill="none" stroke="#B89552" stroke-opacity="0.32" stroke-width="1"/>
+            <path d="M55 390 V160 C55 82 120 46 200 46 C280 46 345 82 345 160 V390" fill="none" stroke="#B89552" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path d="M78 390 V168 C78 104 132 72 200 72 C268 72 322 104 322 168 V390" fill="none" stroke="#4A1219" stroke-width="1.6"/>
+            <circle cx="200" cy="186" r="68" fill="none" stroke="#B89552" stroke-opacity="0.35" stroke-width="1"/>
+            <circle cx="200" cy="186" r="46" fill="none" stroke="#991B1B" stroke-opacity="0.6" stroke-width="1"/>
+            <line x1="200" y1="96" x2="200" y2="335" stroke="#B89552" stroke-width="1.2"/>
+            <line x1="126" y1="186" x2="274" y2="186" stroke="#B89552" stroke-width="1.2"/>
+            <polygon points="200,138 228,186 200,234 172,186" fill="rgba(74,18,25,0.45)" stroke="#B89552" stroke-width="1.2"/>
+            <circle cx="200" cy="186" r="8" fill="#B89552"/>
+            <path d="M126 186 L108 232 H144 Z" fill="none" stroke="#B89552" stroke-opacity="0.7" stroke-width="1"/>
+            <path d="M274 186 L256 232 H292 Z" fill="none" stroke="#B89552" stroke-opacity="0.7" stroke-width="1"/>
+            <line x1="90" y1="358" x2="310" y2="358" stroke="#B89552" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="200" y="384" text-anchor="middle" fill="#B89552" font-family="Cinzel, serif" font-size="11" letter-spacing="4">DHARMA • KARMA • NYAYA</text>
+          </svg>
+          <figcaption class="plate-caption">
+            <span data-i18n="plateLeft">प्रदर्शनी पटल 01</span>
+            <span data-i18n="plateRight">काल्पनिक श्रद्धांजलि</span>
+          </figcaption>
+        </figure>
       </div>
-
-      <ol class="steps">
-        <li><span class="steps__n">I</span><span data-i18n="step1">Write your complaint freely — Hindi, Hinglish or English.</span></li>
-        <li><span class="steps__n">II</span><span data-i18n="step2">The Garuda Puranam reads your words and finds the sinner, the role and their hell.</span></li>
-        <li><span class="steps__n">III</span><span data-i18n="step3">Receive a tailored verdict card. Copy it, share it, or keep it in the local register.</span></li>
-      </ol>
     </section>
 
-    <!-- Register a Sin -->
-    <section id="register" class="section" aria-labelledby="formTitle">
-      <header class="section__head">
-        <p class="section__kicker" data-i18n="formKicker">The Register</p>
-        <h2 id="formTitle" class="section__title" data-i18n="formTitle">Register a Sin</h2>
-        <p class="section__lead" data-i18n="formLead">File a fictional case in your own words. The Garuda Puranam will read it and pronounce a verdict made for you alone.</p>
-      </header>
-
-      <form id="sinForm" class="panel form" novalidate>
-        <!-- Open free-form complaint is the primary input -->
-        <div class="field">
-          <div class="field__labelrow">
-            <label for="incident" data-i18n="labelIncident">Your Complaint — Write Freely</label>
-            <span id="charCount" class="field__count" aria-hidden="true">0/500</span>
+    <!-- 2. GARUDA PURANAM — MYTHOLOGICAL INTRODUCTION -->
+    <section id="garuda-puranam" class="section">
+      <div class="container essay-grid">
+        <aside class="essay-sidebar">
+          <span class="section-kicker" data-i18n="mythKicker">अध्याय 01 • ग्रंथ परिचय</span>
+          <h2 class="section-title" data-i18n="mythTitle">गरुड़ पुराण और कर्म का विचार</h2>
+          <div class="archival-note">
+            <strong data-i18n="mythNoteTitle">स्रोत एवं सटीकता टिप्पणी</strong>
+            <span data-i18n="mythNoteBody"></span>
           </div>
-          <textarea id="incident" name="incident" class="field--primary" rows="5" maxlength="500" required data-i18n-placeholder="phIncident" aria-describedby="incidentHint errIncident"></textarea>
-          <p id="incidentHint" class="field__hint" data-i18n="hintIncident">Hindi, Hinglish or English — write everything. Fictional cases only; it stays in this browser.</p>
-          <p id="errIncident" class="field__error" role="alert" hidden></p>
+        </aside>
 
-          <!-- Optional quick suggestions; they only ever fill the box, never restrict it -->
-          <div class="suggest" role="group" aria-labelledby="suggestLabel">
-            <p id="suggestLabel" class="suggest__label" data-i18n="suggestLabel">Quick suggestions — tap to add, or write your own</p>
-            <div id="suggestChips" class="suggest__chips"></div>
+        <div class="essay-body">
+          <article class="essay-block">
+            <h3 data-i18n="mythH1"></h3>
+            <p data-i18n="mythP1"></p>
+          </article>
+          <article class="essay-block">
+            <h3 data-i18n="mythH2"></h3>
+            <p data-i18n="mythP2"></p>
+          </article>
+          <article class="essay-block">
+            <h3 data-i18n="mythH3"></h3>
+            <p data-i18n="mythP3"></p>
+          </article>
+          <article class="essay-block">
+            <h3 data-i18n="mythDistTitle"></h3>
+            <table class="distinction-table">
+              <thead>
+                <tr>
+                  <th data-i18n="mythCol1">परंपरा / स्रोत</th>
+                  <th data-i18n="mythCol2">दृष्टिकोण एवं भूमिका</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="mythRow1A"></td>
+                  <td data-i18n="mythRow1B"></td>
+                </tr>
+                <tr>
+                  <td data-i18n="mythRow2A"></td>
+                  <td data-i18n="mythRow2B"></td>
+                </tr>
+                <tr>
+                  <td data-i18n="mythRow3A"></td>
+                  <td data-i18n="mythRow3B"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEVEN NARAKAS EXHIBITION -->
+    <section id="seven-narakas" class="section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="narakasKicker">अध्याय 02 • सप्त नरक अभिलेख</span>
+        <h2 class="section-title" data-i18n="narakasTitle">सात नरकों की प्रतीकात्मक प्रदर्शनी</h2>
+        <p class="section-lead" data-i18n="narakasLead"></p>
+
+        <div class="narakas-layout">
+          <div id="narakaList" class="naraka-list" role="tablist" aria-label="Seven Narakas"></div>
+          <div id="narakaDetail" class="naraka-detail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE FILM — APARICHIT / ANNIYAN -->
+    <section id="the-film" class="section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="filmKicker">अध्याय 03 • सिनेमा एवं प्रतीक</span>
+        <h2 class="section-title" data-i18n="filmTitle">अपरिचित / अन्नियन (2005)</h2>
+
+        <div class="film-grid">
+          <div>
+            <p data-i18n="filmP1"></p>
+            <p data-i18n="filmP2"></p>
+          </div>
+          <div>
+            <div class="film-facts">
+              <div>
+                <span class="film-fact-label" data-i18n="filmF1L">रिलीज़ वर्ष</span>
+                <span class="film-fact-val">2005</span>
+              </div>
+              <div>
+                <span class="film-fact-label" data-i18n="filmF2L">निर्देशक</span>
+                <span class="film-fact-val" data-i18n="filmF2V">एस. शंकर</span>
+              </div>
+              <div>
+                <span class="film-fact-label" data-i18n="filmF3L">मूल भाषा / हिंदी शीर्षक</span>
+                <span class="film-fact-val" data-i18n="filmF3V">तमिल (अन्नियन) • हिंदी (अपरिचित)</span>
+              </div>
+              <div>
+                <span class="film-fact-label" data-i18n="filmF4L">केंद्रीय विषय</span>
+                <span class="film-fact-val" data-i18n="filmF4V">नागरिक उदासीनता, भ्रष्टाचार और नैतिक जवाबदेही</span>
+              </div>
+            </div>
+            <p data-i18n="filmP3"></p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="field">
-          <label for="offender" data-i18n="labelOffender">Offender Name or Alias (optional)</label>
-          <input id="offender" name="offender" type="text" maxlength="60" autocomplete="off" data-i18n-placeholder="phOffender">
-          <p class="field__hint" data-i18n="hintOffender">Leave it empty and the court will read the name or role out of your own words.</p>
+    <!-- 5. ENTER THE COURT — FICTIONAL JUDGMENT EXPERIENCE -->
+    <section id="court" class="section court-section">
+      <div class="container court-shell">
+        <span class="section-kicker" data-i18n="courtKicker">अध्याय 04 • काल्पनिक न्यायालय</span>
+        <h2 class="section-title" data-i18n="courtTitle">न्यायालय में अर्ज़ी दर्ज करें</h2>
+        <p class="section-lead" data-i18n="courtLead"></p>
+
+        <!-- Petition Form View -->
+        <div id="courtFormView" class="court-ledger">
+          <div class="court-notice" data-i18n="courtDisclaimer"></div>
+
+          <form id="complaintForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="accusedInput">
+                <span data-i18n="labelAccused">1. आरोपी का काल्पनिक नाम या पद (वैकल्पिक)</span>
+              </label>
+              <input type="text" id="accusedInput" class="form-input" maxlength="80" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="complaintInput">
+                <span data-i18n="labelComplaint">2. अपनी शिकायत या घटना का विवरण लिखें (हिन्दी, Hinglish या English)</span>
+                <span id="charCount" class="char-count">0 / 800</span>
+              </label>
+              <textarea id="complaintInput" class="form-textarea" maxlength="800" required></textarea>
+            </div>
+
+            <div id="formError" class="form-error" role="alert" aria-live="polite"></div>
+
+            <div class="form-footer">
+              <span id="lexiconStatus" class="lexicon-status" data-i18n="lexiconStandby">शब्दकोश: आवश्यकतानुसार लोड होगा</span>
+              <button type="submit" id="submitBtn" class="btn btn-primary" data-i18n="submitBtn">निर्णय प्राप्त करें</button>
+            </div>
+          </form>
         </div>
 
-        <div class="form__actions">
-          <button type="submit" id="submitBtn" class="btn btn--blood" data-i18n="submit">Summon the Verdict</button>
-          <button type="button" id="sampleBtn" class="btn btn--ghost" data-i18n="sample">Load a sample case</button>
-        </div>
-      </form>
-
-      <!-- Scanning animation, then the Judgment Card -->
-      <div id="stage" class="stage">
-        <div id="scan" class="scan" role="status" hidden>
-          <div class="scan__eye" aria-hidden="true"><span class="scan__bar"></span></div>
-          <p id="scanTitle" class="scan__title" lang="en">CONSULTING GARUDA PURANAM...</p>
-          <p id="scanVerse" class="scan__sub"></p>
-          <div class="scan__meter" aria-hidden="true"><span></span></div>
+        <!-- Processing View -->
+        <div id="courtProcessingView" class="processing-panel hidden" aria-live="polite">
+          <div class="processing-ring" aria-hidden="true"></div>
+          <h3 id="processingTitle" class="processing-title"></h3>
+          <p id="processingSub" class="processing-sub"></p>
         </div>
 
-        <article id="verdict" class="verdict" hidden>
-          <header class="verdict__head">
-            <p class="verdict__kicker" data-i18n="verdictKicker">Judgment · Garuda Puranam Court</p>
-            <p class="verdict__id"><span data-i18n="caseId">Case ID</span>: <strong id="vId"></strong></p>
-            <span class="verdict__stamp" data-i18n="verdictStamp">Pronounced</span>
-          </header>
-
-          <dl class="verdict__meta">
-            <div><dt data-i18n="timestamp">Timestamp</dt><dd id="vTime"></dd></div>
-            <div><dt data-i18n="target">Target</dt><dd id="vOffender"></dd></div>
-            <div><dt data-i18n="sin">Sin</dt><dd id="vSin"></dd></div>
-            <div id="vOffenseRow" hidden><dt data-i18n="offense">Offense</dt><dd id="vOffense"></dd></div>
-          </dl>
-
-          <blockquote id="vIncident" class="verdict__incident"></blockquote>
-
-          <div class="verdict__punish">
-            <p class="verdict__label" data-i18n="punishment">Punishment</p>
-            <h3 id="vName" class="verdict__name" tabindex="-1">—</h3>
-            <p id="vDeva" class="verdict__deva" lang="hi"></p>
-            <p id="vEpithet" class="verdict__epithet"></p>
-            <p id="vSentence" class="verdict__sentence"></p>
+        <!-- Sealed Decree View -->
+        <article id="courtDecreeView" class="decree-card hidden" aria-live="polite">
+          <div class="decree-header">
+            <div>
+              <h3 class="decree-court-title" data-i18n="decreeCourtHeader">॥ गरुड़ पुराणम् • काल्पनिक दण्ड आदेश ॥</h3>
+              <div id="decreeMeta" class="decree-meta"></div>
+            </div>
+            <div id="decreeSeal" class="decree-seal" aria-hidden="true"></div>
           </div>
 
-          <p id="vAddress" class="verdict__address"></p>
-
-          <blockquote id="vMono" class="verdict__mono"></blockquote>
-
-          <p id="vSignals" class="verdict__signals"></p>
-
-          <div class="verdict__actions">
-            <button type="button" id="copyBtn" class="btn btn--gold" data-i18n="copy">Copy Verdict Card</button>
-            <button type="button" id="againBtn" class="btn btn--ghost" data-i18n="newCase">Register another sin</button>
+          <div class="decree-meta-strip">
+            <div>
+              <span class="decree-field-label" data-i18n="decreeAccusedLabel">संबंधित पक्ष / भूमिका</span>
+              <span id="decreeAccusedVal" class="decree-field-val"></span>
+            </div>
+            <div>
+              <span class="decree-field-label" data-i18n="decreeCategoryLabel">प्रमुख श्रेणी</span>
+              <span id="decreeCategoryVal" class="decree-field-val"></span>
+            </div>
+            <div>
+              <span class="decree-field-label" data-i18n="decreeSecondaryLabel">सहायक / संदर्भ संकेत</span>
+              <span id="decreeSecondaryVal" class="decree-field-val"></span>
+            </div>
+            <div>
+              <span class="decree-field-label" data-i18n="decreeConfidenceLabel">संदर्भ स्पष्टता</span>
+              <span id="decreeConfidenceVal" class="decree-field-val"></span>
+            </div>
           </div>
-          <p id="vNote" class="verdict__note"></p>
+
+          <blockquote id="decreeQuote" class="decree-quote"></blockquote>
+
+          <div class="decree-naraka-band">
+            <span class="decree-naraka-label" data-i18n="decreeNarakaLabel">प्रतीकात्मक दण्ड विधान</span>
+            <h4 id="decreeNarakaTitle" class="decree-naraka-title"></h4>
+            <p id="decreeNarakaSub" class="decree-naraka-sub"></p>
+          </div>
+
+          <div id="decreeSections" class="decree-sections"></div>
+
+          <div id="decreeTags" class="decree-tags"></div>
+
+          <p class="decree-disclaimer" data-i18n="decreeFooterNote"></p>
+
+          <div class="decree-actions">
+            <button type="button" id="downloadPngBtn" class="btn btn-primary" data-i18n="btnDownloadPng">PNG आदेश डाउनलोड करें</button>
+            <button type="button" id="copyVerdictBtn" class="btn btn-secondary" data-i18n="btnCopyText">निर्णय कॉपी करें</button>
+            <button type="button" id="newPetitionBtn" class="btn btn-ghost" data-i18n="btnNewCase">नई शिकायत दर्ज करें</button>
+          </div>
+          <div id="decreeToast" class="toast-msg" aria-live="polite"></div>
         </article>
       </div>
-      <p id="liveStatus" class="sr-only" role="status" aria-live="polite"></p>
     </section>
 
-    <!-- Recent Court Judgments (localStorage only) -->
-    <section id="recent" class="section" aria-labelledby="recentTitle">
-      <header class="section__head">
-        <p class="section__kicker" data-i18n="recentKicker">The Local Register</p>
-        <h2 id="recentTitle" class="section__title" data-i18n="recentTitle">Recent Court Judgments</h2>
-        <p class="section__lead" data-i18n="recentLead">Your cases are saved only in this browser (localStorage). No server, no database.</p>
-      </header>
-
-      <ul id="recentList" class="cases"></ul>
-
-      <div class="recent__foot">
-        <button type="button" id="clearBtn" class="btn btn--ghost btn--sm" data-i18n="clear" hidden>Clear my case log</button>
+    <!-- 6. CASE ARCHIVES -->
+    <section id="archives" class="section">
+      <div class="container">
+        <div class="archives-toolbar">
+          <div>
+            <span class="section-kicker" data-i18n="archKicker">अध्याय 05 • स्थानीय अभिलेखागार</span>
+            <h2 class="section-title" data-i18n="archTitle">सहेजे गए निर्णय अभिलेख</h2>
+          </div>
+          <button type="button" id="clearArchivesBtn" class="btn btn-ghost" data-i18n="btnClearArchives">सभी अभिलेख हटाएँ</button>
+        </div>
+        <p class="section-lead" data-i18n="archLead"></p>
+        <div id="archiveList" class="archive-list"></div>
       </div>
-    </section>
-
-    <!-- The five punishments -->
-    <section id="codex" class="section" aria-labelledby="codexTitle">
-      <header class="section__head">
-        <p class="section__kicker" data-i18n="codexKicker">The Canon</p>
-        <h2 id="codexTitle" class="section__title" data-i18n="codexTitle">The Five Hells of the Garuda Puranam</h2>
-        <p class="section__lead" data-i18n="codexLead">The code this court draws from: five sins, five punishments.</p>
-      </header>
-
-      <ol id="codexList" class="codex"></ol>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer__disclaimer">FAN-MADE TRIBUTE PROJECT FOR CREATIVE &amp; ENTERTAINMENT PURPOSES ONLY. Inspired by the 2005 film Aparichit/Anniyan. This site does not promote vigilante justice or real-world harm.</p>
-    <p class="footer__note" data-i18n="footerNote">Built with vanilla HTML, CSS and JavaScript. No tracking, no backend, no external audio.</p>
-    <noscript><p class="footer__note">JavaScript is switched off, so the typewriter, sound and verdict engine are unavailable.</p></noscript>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footerLeft"></div>
+      <div data-i18n="footerRight"></div>
+    </div>
   </footer>
 
-  <!-- Live ticker of fictional cases -->
-  <aside class="ticker" aria-labelledby="tickerLabel">
-    <span class="ticker__label" id="tickerLabel"><span class="ticker__dot" aria-hidden="true"></span><span data-i18n="tickerLabel">Live</span></span>
-    <div class="ticker__viewport">
-      <div id="tickerTrack" class="ticker__track"></div>
-    </div>
-  </aside>
-
-  <!-- Dramatic entry screen -->
-  <div id="entry" class="entry" role="dialog" aria-modal="true" aria-labelledby="entryText">
-    <div class="entry__inner">
-      <p class="entry__kicker" data-i18n="entryKicker">Warning · Court in session</p>
-      <p id="entryText" class="entry__text" lang="en">
-        <span class="sr-only" id="entrySr">Kaliyug has reached its final stage. When the law sleeps, Garuda Puranam awakens.</span>
-        <span class="entry__line entry__line--1" aria-hidden="true"><span class="type"><span class="type__ghost" id="entryGhost1">KALIYUG HAS REACHED ITS FINAL STAGE...</span><span class="type__live" id="entryLine1"></span></span></span>
-        <span class="entry__line entry__line--2" aria-hidden="true"><span class="type"><span class="type__ghost" id="entryGhost2">WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</span><span class="type__live" id="entryLine2"></span></span></span>
-      </p>
-      <div class="entry__actions">
-        <button type="button" id="enterBtn" class="btn btn--gold entry__enter">ENTER THE COURT</button>
-        <button type="button" id="skipBtn" class="btn btn--ghost btn--sm entry__skip" data-i18n="skip">Skip</button>
-      </div>
-      <p id="entryHint" class="entry__hint"></p>
-    </div>
-  </div>
-
-  <!-- Fallback when the clipboard API is blocked -->
-  <div id="copyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle" hidden>
-    <div class="modal__box">
-      <h2 id="copyModalTitle" class="modal__title" data-i18n="copyManualTitle">Copy the verdict manually</h2>
-      <textarea id="copyTextarea" rows="10" readonly></textarea>
-      <button type="button" id="copyClose" class="btn btn--sm" data-i18n="close">Close</button>
-    </div>
-  </div>
-
-  <!-- Ambient effects: pure CSS/SVG, transform and opacity only -->
-  <!-- Dark volcanic lava glow rising from beneath the obsidian -->
-  <div class="lava" aria-hidden="true">
-    <span class="lava__glow lava__glow--a"></span>
-    <span class="lava__glow lava__glow--b"></span>
-    <span class="lava__column" style="--x:12%;--d:17s;--delay:-3s"></span>
-    <span class="lava__column" style="--x:38%;--d:22s;--delay:-11s"></span>
-    <span class="lava__column" style="--x:66%;--d:19s;--delay:-7s"></span>
-    <span class="lava__column" style="--x:87%;--d:25s;--delay:-15s"></span>
-    <svg class="lava__cracks" viewBox="0 0 120 30" preserveAspectRatio="none" focusable="false">
-      <path d="M-2 22 L12 16 L22 24 L36 15 L48 26 L62 17 L76 27 L92 18 L106 25 L122 19"/>
-      <path d="M-2 28 L16 24 L30 29 L50 23 L66 29 L84 24 L100 29 L122 25"/>
-      <path d="M22 24 L19 29"/>
-      <path d="M48 26 L45 30"/>
-      <path d="M76 27 L79 30"/>
-    </svg>
-  </div>
-
-  <div class="embers" aria-hidden="true">
-    <span class="ember" style="--x:4%;--s:3px;--d:11s;--delay:-2s;--dx:26px"></span>
-    <span class="ember" style="--x:11%;--s:5px;--d:15s;--delay:-9s;--dx:-34px"></span>
-    <span class="ember" style="--x:18%;--s:3px;--d:9s;--delay:-5s;--dx:18px"></span>
-    <span class="ember" style="--x:24%;--s:4px;--d:13s;--delay:-11s;--dx:40px"></span>
-    <span class="ember" style="--x:31%;--s:2px;--d:8s;--delay:-1s;--dx:-22px"></span>
-    <span class="ember" style="--x:37%;--s:5px;--d:17s;--delay:-7s;--dx:30px"></span>
-    <span class="ember" style="--x:44%;--s:3px;--d:10s;--delay:-4s;--dx:-28px"></span>
-    <span class="ember" style="--x:50%;--s:4px;--d:14s;--delay:-12s;--dx:20px"></span>
-    <span class="ember" style="--x:57%;--s:2px;--d:9s;--delay:-6s;--dx:-18px"></span>
-    <span class="ember" style="--x:63%;--s:5px;--d:16s;--delay:-3s;--dx:36px"></span>
-    <span class="ember" style="--x:70%;--s:3px;--d:12s;--delay:-8s;--dx:-30px"></span>
-    <span class="ember" style="--x:76%;--s:4px;--d:10s;--delay:-13s;--dx:24px"></span>
-    <span class="ember" style="--x:82%;--s:2px;--d:8s;--delay:-2.5s;--dx:-16px"></span>
-    <span class="ember" style="--x:88%;--s:5px;--d:18s;--delay:-10s;--dx:32px"></span>
-    <span class="ember" style="--x:93%;--s:3px;--d:11s;--delay:-6.5s;--dx:-26px"></span>
-    <span class="ember" style="--x:97%;--s:4px;--d:15s;--delay:-14s;--dx:22px"></span>
-  </div>
-  <div class="vignette" aria-hidden="true"></div>
-  <div class="flicker" aria-hidden="true"></div>
-  <div id="flash" class="flash" aria-hidden="true"></div>
-
-  <script src="script.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

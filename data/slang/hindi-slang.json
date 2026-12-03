@@ -1,0 +1,312 @@
+{
+  "domain": "slang",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 21,
+  "totalForms": 72,
+  "entries": [
+    {
+      "term": "पैसा उड़ा लिया",
+      "variants": [
+        "पैसे उड़ा लिए",
+        "पैसा उड़ा दिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 4,
+      "ambiguous": true,
+      "notes": "Can mean reckless spending or fund embezzlement depending on whose money"
+    },
+    {
+      "term": "पैसा खा गया",
+      "variants": [
+        "पैसे खा गया",
+        "फंड खा गया",
+        "मलाई खा गया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Pocketed or embezzled money"
+    },
+    {
+      "term": "पैसे डकार गया",
+      "variants": [
+        "पैसा डकार गया",
+        "पैसे हजम कर गया",
+        "पैसा पचा गया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Swallowed money without returning"
+    },
+    {
+      "term": "माल हड़प लिया",
+      "variants": [
+        "माल दबा लिया",
+        "सारा माल समेट लिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Seized goods or wealth unlawfully"
+    },
+    {
+      "term": "चूना लगा दिया",
+      "variants": [
+        "बड़ा चूना लगाया",
+        "लाखों का चूना लगा दिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Cheated/defrauded financially"
+    },
+    {
+      "term": "जेब काट ली",
+      "variants": [
+        "जेब पर डाका",
+        "जेब खाली कर दी"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Pickpocketed or overcharged unfairly"
+    },
+    {
+      "term": "हाथ साफ कर दिया",
+      "variants": [
+        "हाथ साफ कर गया",
+        "सफाई से उड़ा दिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Stole stealthily"
+    },
+    {
+      "term": "गड़बड़ कर दी",
+      "variants": [
+        "बड़ी गड़बड़ की",
+        "अंदर ही अंदर खेल कर गया",
+        "खेल कर दिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "administrative",
+      "sub": "corruption",
+      "weight": 4,
+      "ambiguous": true,
+      "notes": "Manipulated or rigged behind the scenes"
+    },
+    {
+      "term": "अपना उल्लू सीधा किया",
+      "variants": [
+        "उल्लू सीधा करना",
+        "अपनी रोटी सेंकी"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "selfishness",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Served own selfish interest at others' cost"
+    },
+    {
+      "term": "पल्ला झाड़ लिया",
+      "variants": [
+        "पल्ला झाड़ना",
+        "जिम्मेदारी से भागा",
+        "हाथ खड़े कर दिए"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Shirked responsibility"
+    },
+    {
+      "term": "फंसा दिया",
+      "variants": [
+        "झूठे केस में फंसा दिया",
+        "जानबूझकर फंसाया",
+        "बलि का बकरा बना दिया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "administrative",
+      "sub": "framing",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Framed an innocent person / scapegoated"
+    },
+    {
+      "term": "दबाकर बैठ गया",
+      "variants": [
+        "पैसे दबाकर बैठ गया",
+        "कागज दबाकर बैठ गया"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Sat on someone's money or rights"
+    },
+    {
+      "term": "नाक कटवा दी",
+      "variants": [
+        "इज्जत मिट्टी में मिला दी",
+        "सरेआम बेइज्जती की"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "social",
+      "sub": "humiliation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Publicly disgraced or humiliated"
+    },
+    {
+      "term": "टांग खींची",
+      "variants": [
+        "टांग खींचना",
+        "रास्ता रोक दिया",
+        "अड़ंगा लगाया"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "obstruction",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Sabotaged or blocked progress"
+    },
+    {
+      "term": "दबंगई दिखाई",
+      "variants": [
+        "धौंस जमाई",
+        "गुंडागर्दी की",
+        "रंगबाजी की"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "harm",
+      "sub": "intimidation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Bullying and strong-arm intimidation"
+    },
+    {
+      "term": "गरीबों का खून चूस लिया",
+      "variants": [
+        "खून चूसना",
+        "कमर तोड़ दी"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "social",
+      "sub": "exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Severe economic exploitation of the poor"
+    },
+    {
+      "term": "चांदी काट ली",
+      "variants": [
+        "दोनों हाथों से लूटा",
+        "जेबें भर लीं"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Profited illicitly from crisis or office"
+    },
+    {
+      "term": "गला काट लिया",
+      "variants": [
+        "गला काट प्रतिस्पर्धा",
+        "छुरी चला दी"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 4,
+      "ambiguous": true,
+      "notes": "Figurative betrayal or ruthless harm"
+    },
+    {
+      "term": "आंखों में धूल झोंक दी",
+      "variants": [
+        "धूल झोंकना",
+        "बेवकूफ बनाया",
+        "टोपी पहना दी",
+        "मूर्ख बनाया"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Deceived blatantly"
+    },
+    {
+      "term": "हवा में उड़ा दिया",
+      "variants": [
+        "बात हवा में उड़ा दी",
+        "शिकायत हवा में उड़ा दी"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "obstruction",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Dismissed/ignored a serious matter"
+    },
+    {
+      "term": "लूट मचा दी",
+      "variants": [
+        "खुलेआम लूट",
+        "दिनदहाड़े लूट"
+      ],
+      "lang": "hi",
+      "type": "slang",
+      "category": "economic",
+      "sub": "extortion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Rampant looting or price gouging"
+    }
+  ]
+}

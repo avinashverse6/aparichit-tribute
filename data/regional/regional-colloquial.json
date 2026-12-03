@@ -1,0 +1,211 @@
+{
+  "domain": "regional",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 12,
+  "totalForms": 70,
+  "entries": [
+    {
+      "term": "ગોટાળો",
+      "variants": [
+        "gotalo",
+        "ગોટાળો કર્યો",
+        "कौभांड",
+        "घोटाळो"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Gujarati/Marathi: scam or financial irregularity"
+    },
+    {
+      "term": "લાંચ",
+      "variants": [
+        "laanch",
+        "લાંચ માંગી",
+        "लाच",
+        "लाचखोरी"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Gujarati/Marathi: bribe"
+    },
+    {
+      "term": "દાદાગીરી",
+      "variants": [
+        "dadagiri",
+        "दादागिरी",
+        "दबंगई",
+        "भाईगिरी",
+        "bhaigiri"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "harm",
+      "sub": "intimidation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Pan-Indian/Marathi/Gujarati: bullying and intimidation"
+    },
+    {
+      "term": "खोटी कामगिरी",
+      "variants": [
+        "खोटे कागदपत्र",
+        "बोगस बिल",
+        "bogus bill",
+        "बोगस काम"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "forgery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Marathi/Gujarati/Hindi: fake billing or forged work"
+    },
+    {
+      "term": "रिश्वतखोरी",
+      "variants": [
+        "हरामखोरी",
+        "बेईमानी",
+        "धांधली",
+        "dhandhli",
+        "dhandli"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Urdu/Hindi: systemic rigging and dishonesty"
+    },
+    {
+      "term": "बदमाशी",
+      "variants": [
+        "badmashi",
+        "लफंगई",
+        "गुंडागर्दी",
+        "gundagardi",
+        "शरारत"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "harm",
+      "sub": "intimidation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "North Indian colloquial: hooliganism/harassment"
+    },
+    {
+      "term": "हड़पना",
+      "variants": [
+        "हड़प गइल",
+        "पइसा खा गइल",
+        "ठग लिहलस",
+        "झूठ बोलत बा"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Bhojpuri/Purvanchal: usurped or cheated"
+    },
+    {
+      "term": "धोखाधड़ी कीती",
+      "variants": [
+        "पैसे खा गए",
+        "ठग्गी कीती",
+        "धक्का शाही",
+        "dhakka shahi"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Punjabi/Haryanvi: cheated or high-handedness"
+    },
+    {
+      "term": "चालाकी",
+      "variants": [
+        "chalaki",
+        "होशियारी",
+        "tez banna",
+        "कांड कर दिया",
+        "kaand kar diya"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 3,
+      "ambiguous": true,
+      "notes": "Colloquial: cunning/mischief (context-dependent)"
+    },
+    {
+      "term": "वसूली भाई",
+      "variants": [
+        "हफ्ता",
+        "hafta",
+        "खोखा",
+        "पेटी",
+        "कमीशनखोरी"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "extortion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Mumbai/Hindi underworld slang for extortion money"
+    },
+    {
+      "term": "जुलुम",
+      "variants": [
+        "जुल्म",
+        "zulm",
+        "अन्याय",
+        "anyay",
+        "नाइंसाफी",
+        "nainsafi",
+        "ज्यादती",
+        "zyadti"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "social",
+      "sub": "exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Urdu/Hindi: oppression and injustice"
+    },
+    {
+      "term": "फर्जी",
+      "variants": [
+        "farzi",
+        "nakli",
+        "दो नंबर का काम",
+        "do number ka kaam",
+        "काले धंधे"
+      ],
+      "lang": "regional",
+      "type": "word",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Colloquial: illicit/fake dealings"
+    }
+  ]
+}

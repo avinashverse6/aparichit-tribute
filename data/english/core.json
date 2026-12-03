@@ -1,0 +1,534 @@
+{
+  "domain": "english",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 29,
+  "totalForms": 206,
+  "entries": [
+    {
+      "term": "bribery",
+      "variants": [
+        "bribe",
+        "bribed",
+        "kickback",
+        "hush money",
+        "under the table",
+        "payoff",
+        "greased palms"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Offering or demanding illicit payment"
+    },
+    {
+      "term": "corruption",
+      "variants": [
+        "corrupt",
+        "graft",
+        "cronyism",
+        "sleaze",
+        "malfeasance"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Dishonest conduct by those in power"
+    },
+    {
+      "term": "embezzlement",
+      "variants": [
+        "embezzled",
+        "siphoned funds",
+        "misappropriated",
+        "diverted funds",
+        "skimmed the money",
+        "pocketed the money",
+        "stole the funds"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Theft or misappropriation of entrusted funds"
+    },
+    {
+      "term": "fraud",
+      "variants": [
+        "defrauded",
+        "scammed",
+        "swindled",
+        "conned",
+        "ponzi",
+        "cheated financially",
+        "ripped off",
+        "ripped someone off",
+        "ripped people off",
+        "fleeced",
+        "fleeced someone",
+        "took for a ride",
+        "took someone for a ride"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Deception for financial gain"
+    },
+    {
+      "term": "theft",
+      "variants": [
+        "stole",
+        "stolen",
+        "robbed",
+        "pilfered",
+        "looted",
+        "burgled",
+        "snatched",
+        "grabbed property",
+        "grabbed someone's property"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Unlawful taking of property"
+    },
+    {
+      "term": "extortion",
+      "variants": [
+        "extorted",
+        "blackmailed",
+        "protection money",
+        "shakedown",
+        "ransom"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "economic",
+      "sub": "extortion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Obtaining money/property via force or threats"
+    },
+    {
+      "term": "wage theft",
+      "variants": [
+        "unpaid wages",
+        "withheld salary",
+        "refused to pay workers",
+        "cheated workers",
+        "underpaid labour"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "wage_theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Denying workers earned compensation"
+    },
+    {
+      "term": "forgery",
+      "variants": [
+        "forged",
+        "counterfeit",
+        "falsified documents",
+        "fake signatures",
+        "cooked the books"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "forgery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Fabricating documents or accounts"
+    },
+    {
+      "term": "money laundering",
+      "variants": [
+        "laundered money",
+        "shell company",
+        "black money",
+        "illicit funds"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "money_laundering",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Concealing illegal money origins"
+    },
+    {
+      "term": "adulteration",
+      "variants": [
+        "adulterated food",
+        "fake medicine",
+        "expired drugs",
+        "toxic ingredients",
+        "contaminated water"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "adulteration",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Contaminating consumables for profit"
+    },
+    {
+      "term": "forced labour",
+      "variants": [
+        "bonded labour",
+        "modern slavery",
+        "human trafficking",
+        "exploited labourers",
+        "sweatshop"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "social",
+      "sub": "forced_labour",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Coerced or unfree labour"
+    },
+    {
+      "term": "discrimination",
+      "variants": [
+        "discriminated",
+        "racial bias",
+        "gender bias",
+        "segregation",
+        "denied equal rights",
+        "social exclusion"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "social",
+      "sub": "discrimination",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Unjust treatment of marginalized groups"
+    },
+    {
+      "term": "humiliation",
+      "variants": [
+        "humiliated",
+        "publicly shamed",
+        "degraded",
+        "belittled",
+        "mocked cruelly"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "social",
+      "sub": "humiliation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Injuring dignity publicly"
+    },
+    {
+      "term": "assault",
+      "variants": [
+        "assaulted",
+        "beat up",
+        "beaten",
+        "physically attacked",
+        "battered",
+        "thrashed",
+        "domestic violence"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "harm",
+      "sub": "assault",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Physical violence against a person"
+    },
+    {
+      "term": "intimidation",
+      "variants": [
+        "intimidated",
+        "threatened",
+        "death threat",
+        "bullied into silence",
+        "bullied someone into silence",
+        "coerced",
+        "terrorized"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "threats",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Using fear to control or silence"
+    },
+    {
+      "term": "harassment",
+      "variants": [
+        "harassed",
+        "stalked",
+        "workplace harassment",
+        "sexual harassment",
+        "verbal abuse",
+        "ragging",
+        "tormented",
+        "mental torture"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "harm",
+      "sub": "harassment",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Persistent unwanted mistreatment"
+    },
+    {
+      "term": "cruelty",
+      "variants": [
+        "brutalized",
+        "tortured",
+        "inhumane",
+        "sadistic",
+        "merciless"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "harm",
+      "sub": "cruelty",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Deliberate infliction of suffering"
+    },
+    {
+      "term": "abuse of power",
+      "variants": [
+        "abused their position",
+        "abused authority",
+        "power trip",
+        "misused office",
+        "pulled strings"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "abuse_of_authority",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Using official power improperly"
+    },
+    {
+      "term": "nepotism",
+      "variants": [
+        "favouritism",
+        "favoritism",
+        "rigged hiring",
+        "hired relatives",
+        "biased selection"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "administrative",
+      "sub": "nepotism",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Unfair advantage to relatives or cronies"
+    },
+    {
+      "term": "cover-up",
+      "variants": [
+        "covered it up",
+        "swept under the rug",
+        "swept it under the rug",
+        "swept the evidence away",
+        "destroyed evidence",
+        "tampered records",
+        "hushed up",
+        "suppressed complaint"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "suppression",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Concealing wrongdoing or evidence"
+    },
+    {
+      "term": "obstruction",
+      "variants": [
+        "stonewalled",
+        "deliberately delayed",
+        "blocked the file",
+        "red tape",
+        "refused to register fir",
+        "got away with it"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "obstruction",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Intentionally blocking justice or service"
+    },
+    {
+      "term": "negligence",
+      "variants": [
+        "medical negligence",
+        "civic neglect",
+        "dereliction of duty",
+        "broken roads",
+        "unsafe bridge",
+        "ignored safety"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Failure to exercise reasonable care"
+    },
+    {
+      "term": "betrayal",
+      "variants": [
+        "betrayed",
+        "backstabbed",
+        "double-crossed",
+        "cheated on",
+        "threw under the bus",
+        "threw someone under the bus",
+        "screwed over",
+        "screwed someone over",
+        "played dirty"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Violation of trust or loyalty"
+    },
+    {
+      "term": "deceit",
+      "variants": [
+        "deceived",
+        "lied",
+        "false promises",
+        "manipulated",
+        "gaslighted",
+        "misled",
+        "broken promises",
+        "crossed the line"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Dishonesty and manipulation"
+    },
+    {
+      "term": "hypocrisy",
+      "variants": [
+        "hypocrite",
+        "double standards",
+        "two-faced",
+        "preaches and violates"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "ethical",
+      "sub": "hypocrisy",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Claiming virtues one violates"
+    },
+    {
+      "term": "defamation",
+      "variants": [
+        "slandered",
+        "libeled",
+        "character assassination",
+        "spread false rumours",
+        "ruined reputation"
+      ],
+      "lang": "en",
+      "type": "word",
+      "category": "ethical",
+      "sub": "defamation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "False statements harming reputation"
+    },
+    {
+      "term": "environmental harm",
+      "variants": [
+        "illegal logging",
+        "deforestation",
+        "dumped toxic waste",
+        "polluted river",
+        "poaching"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "other",
+      "sub": "environmental",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Harm to ecosystems and natural resources"
+    },
+    {
+      "term": "animal cruelty",
+      "variants": [
+        "abused animals",
+        "beat a stray dog",
+        "starved cattle",
+        "animal torture"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "other",
+      "sub": "animal_cruelty",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Inflicting harm on animals"
+    },
+    {
+      "term": "religious exploitation",
+      "variants": [
+        "fake godman",
+        "looted temple funds",
+        "exploited faith",
+        "superstition scam"
+      ],
+      "lang": "en",
+      "type": "phrase",
+      "category": "other",
+      "sub": "religious_exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Exploiting religious devotion for gain"
+    }
+  ]
+}

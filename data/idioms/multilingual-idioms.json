@@ -1,0 +1,243 @@
+{
+  "domain": "idioms",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 17,
+  "totalForms": 47,
+  "entries": [
+    {
+      "term": "दीया तले अंधेरा",
+      "variants": [
+        "चिराग तले अंधेरा"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "hypocrisy",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": "Corruption right under authority's nose"
+    },
+    {
+      "term": "बगल में छुरी मुंह में राम",
+      "variants": [
+        "मुंह में राम बगल में छुरी",
+        "muh mein ram bagal mein churi"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "hypocrisy",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Sweet words hiding treacherous intent"
+    },
+    {
+      "term": "चोर की दाढ़ी में तिनका",
+      "variants": [
+        "chor ki dadhi mein tinka"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": "Guilty conscience reveals itself"
+    },
+    {
+      "term": "जिसकी लाठी उसकी भैंस",
+      "variants": [
+        "jiski lathi uski bhains"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "social",
+      "sub": "abuse_of_authority",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Might makes right / strong-arm dominance"
+    },
+    {
+      "term": "दूध का धुला नहीं",
+      "variants": [
+        "doodh ka dhula nahi"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "hypocrisy",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": "Not innocent either"
+    },
+    {
+      "term": "थाली में छेद करना",
+      "variants": [
+        "jis thali mein khaya usi mein ched",
+        "thali mein ched"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Betraying one's benefactor"
+    },
+    {
+      "term": "आस्तीन का सांप",
+      "variants": [
+        "aasteen ka saamp",
+        "astin ka sanp"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Traitor in one's own circle"
+    },
+    {
+      "term": "नमक हरामी",
+      "variants": [
+        "namak harami",
+        "namak haram"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Ungrateful treachery"
+    },
+    {
+      "term": "अंधेर नगरी चौपट राजा",
+      "variants": [
+        "andher nagari chaupat raja"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "corruption",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Lawless, misgoverned administration"
+    },
+    {
+      "term": "कानून हाथ में लेना",
+      "variants": [
+        "kanoon haath mein liya",
+        "took the law into their own hands"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "harm",
+      "sub": "violence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Vigilantism or unlawful force"
+    },
+    {
+      "term": "सफेदपोश अपराधी",
+      "variants": [
+        "white collar crime",
+        "white-collar criminal"
+      ],
+      "lang": "hi",
+      "type": "idiom",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Elite financial criminal"
+    },
+    {
+      "term": "blood money",
+      "variants": [
+        "ill-gotten gains",
+        "dirty money"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Money obtained through harm or crime"
+    },
+    {
+      "term": "wolf in sheep's clothing",
+      "variants": [
+        "snake in the grass",
+        "stabbed in the back"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Hidden traitor"
+    },
+    {
+      "term": "above the law",
+      "variants": [
+        "untouchable by law",
+        "bought off the judge",
+        "paid off the police"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Impunity through wealth or power"
+    },
+    {
+      "term": "turning a blind eye",
+      "variants": [
+        "looked the other way",
+        "complicit silence"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Deliberately ignoring wrongdoing"
+    },
+    {
+      "term": "bleeding the poor dry",
+      "variants": [
+        "squeezing the poor",
+        "preying on the vulnerable"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "social",
+      "sub": "exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": "Severe exploitation of vulnerable people"
+    },
+    {
+      "term": "daylight robbery",
+      "variants": [
+        "highway robbery",
+        "price gouging"
+      ],
+      "lang": "en",
+      "type": "idiom",
+      "category": "economic",
+      "sub": "extortion",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": "Blatant overcharging or theft"
+    }
+  ]
+}

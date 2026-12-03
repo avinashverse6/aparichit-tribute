@@ -1,0 +1,820 @@
+{
+  "domain": "hindi",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 51,
+  "totalForms": 250,
+  "entries": [
+    {
+      "term": "रिश्वत",
+      "variants": [
+        "घूस",
+        "चाय-पानी",
+        "सुविधा शुल्क",
+        "नजराना",
+        "कमीशन"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "रिश्वत मांगना",
+      "variants": [
+        "रिश्वत मांगी",
+        "घूस मांगी",
+        "पैसे मांगे काम के लिए",
+        "चाय पानी मांगा"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "bribery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "भ्रष्टाचार",
+      "variants": [
+        "भ्रष्ट",
+        "भ्रष्टाचारी",
+        "भ्रष्टाचार करना"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "घोटाला",
+      "variants": [
+        "घोटाला कर दिया",
+        "घोटालेबाज",
+        "बड़ा घोटाला"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "गबन",
+      "variants": [
+        "गबन कर गया",
+        "गबन किया",
+        "सरकारी पैसे का गबन"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "embezzlement",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "धोखाधड़ी",
+      "variants": [
+        "धोखाधड़ी की",
+        "ठगी",
+        "ठग लिया",
+        "फ्रॉड किया"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "economic",
+      "sub": "fraud",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "फर्जीवाड़ा",
+      "variants": [
+        "फर्जीवाड़ा कर दिया",
+        "जालसाजी",
+        "नकली कागज बनाए",
+        "फर्जी दस्तावेज"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "forgery",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "चोरी",
+      "variants": [
+        "चोरी की",
+        "चुरा लिया",
+        "डाका डाला",
+        "लूट लिया"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "economic",
+      "sub": "theft",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "वसूली",
+      "variants": [
+        "अवैध वसूली",
+        "रंगदारी",
+        "हफ्ता वसूली",
+        "जबरन वसूली"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "extortion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मजदूरी मारना",
+      "variants": [
+        "मजदूरी मार ली",
+        "वेतन रोक लिया",
+        "तनख्वाह नहीं दी",
+        "पगार दबा ली"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "wage_theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मेहनत का पैसा दबाना",
+      "variants": [
+        "मेहनत का पैसा दबा लिया",
+        "कमाई खा गया",
+        "बकाया नहीं दिया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "wage_theft",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "जमीन हड़पना",
+      "variants": [
+        "जमीन हड़प ली",
+        "जमीन दबा ली",
+        "जमीन पर कब्जा",
+        "खेत हड़प लिया",
+        "प्लॉट कब्जा लिया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "संपत्ति हड़पना",
+      "variants": [
+        "संपत्ति हड़प ली",
+        "मकान कब्जा लिया",
+        "दुकान हड़प ली",
+        "विरासत हड़प ली"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "misappropriation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मिलावट",
+      "variants": [
+        "मिलावट करना",
+        "नकली दवा",
+        "नकली दूध",
+        "जहरीला खाना",
+        "खराब सामान बेचना"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "adulteration",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "कालाबाजारी",
+      "variants": [
+        "जमाखोरी",
+        "मुनाफाखोरी",
+        "महंगे दाम पर बेचना"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "economic",
+      "sub": "exploitation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "सूदखोरी",
+      "variants": [
+        "ज्यादा ब्याज वसूलना",
+        "चक्रवृद्धि ब्याज",
+        "कर्ज के जाल में फंसाना"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "exploitation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मनी लॉन्ड्रिंग",
+      "variants": [
+        "काला धन",
+        "बेनामी संपत्ति",
+        "हवाला"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "money_laundering",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "बंदरबांट",
+      "variants": [
+        "बंदरबांट कर दी",
+        "सरकारी फंड की बंदरबांट",
+        "आपस में बांट लिया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "economic",
+      "sub": "corruption",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "जातिगत भेदभाव",
+      "variants": [
+        "जाति के नाम पर भेदभाव",
+        "जातिवाद",
+        "जातिसूचक गाली",
+        "जाति देखकर व्यवहार"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "caste_discrimination",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "छुआछूत",
+      "variants": [
+        "अस्पृश्यता",
+        "पानी नहीं भरने दिया",
+        "मंदिर में प्रवेश रोका",
+        "अलग बर्तन में खाना"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "untouchability",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "सामाजिक बहिष्कार",
+      "variants": [
+        "हुक्का पानी बंद",
+        "गांव से बाहर निकाला",
+        "समाज से बहिष्कृत"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "social_exclusion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "बंधुआ मजदूरी",
+      "variants": [
+        "बेगार",
+        "बिना पैसे काम करवाया",
+        "जबरदस्ती काम करवाया",
+        "शोषण किया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "forced_labour",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "हक मारना",
+      "variants": [
+        "हक मार लिया",
+        "दूसरों का हक छीन लिया",
+        "अधिकार छीन लिया",
+        "अधिकार से वंचित किया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "denial_of_rights",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अपमानित करना",
+      "variants": [
+        "बेइज्जती की",
+        "जलील किया",
+        "नीचा दिखाया",
+        "सबके सामने अपमान किया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "humiliation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "दहेज उत्पीड़न",
+      "variants": [
+        "दहेज मांगना",
+        "दहेज के लिए प्रताड़ित",
+        "ससुराल वालों का अत्याचार"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "लैंगिक भेदभाव",
+      "variants": [
+        "महिला के साथ भेदभाव",
+        "लड़की होने के कारण रोका"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "social",
+      "sub": "discrimination",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "मारपीट",
+      "variants": [
+        "मारा पीटा",
+        "हाथ उठाया",
+        "लात घूंसे मारे",
+        "हमला किया",
+        "पिटाई की"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "assault",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "हिंसा",
+      "variants": [
+        "घरेलू हिंसा",
+        "शारीरिक हिंसा",
+        "खून खराबा",
+        "जानलेवा हमला"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "violence",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "धमकी देना",
+      "variants": [
+        "धमकी दी",
+        "जान से मारने की धमकी",
+        "डराया धमकाया",
+        "धमका कर चुप करा दिया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "threats",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "उत्पीड़न",
+      "variants": [
+        "मानसिक उत्पीड़न",
+        "यौन उत्पीड़न",
+        "परेशान करना",
+        "प्रताड़ना",
+        "टॉर्चर किया"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "harassment",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "दबाव डालना",
+      "variants": [
+        "जबरदस्ती की",
+        "मजबूर किया",
+        "ब्लैकमेल किया",
+        "बंदूक की नोक पर"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "coercion",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "गाली गलौज",
+      "variants": [
+        "गंदी गालियां दी",
+        "अभद्र भाषा",
+        "अश्लील बातें",
+        "दुर्व्यवहार"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "harm",
+      "sub": "emotional_abuse",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "क्रूरता",
+      "variants": [
+        "बेरहमी",
+        "अत्याचार",
+        "जुल्म ढाया",
+        "निर्दयता"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "harm",
+      "sub": "cruelty",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पद का दुरुपयोग",
+      "variants": [
+        "अपनी पावर का गलत इस्तेमाल किया",
+        "अधिकार का दुरुपयोग",
+        "कुर्सी का गलत फायदा"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "abuse_of_authority",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "भाई-भतीजावाद",
+      "variants": [
+        "परिवारवाद",
+        "अपने रिश्तेदार को नौकरी दी",
+        "सिफारिश से काम"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "nepotism",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पक्षपात",
+      "variants": [
+        "भेदभावपूर्ण फैसला",
+        "चहेतों को फायदा",
+        "तरफदारी की"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "administrative",
+      "sub": "favouritism",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "कागजों में हेराफेरी",
+      "variants": [
+        "कागजों में हेराफेरी की",
+        "रिकॉर्ड गायब कर दिया",
+        "फाइल गायब कर दी",
+        "दस्तावेज बदल दिए"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "record_manipulation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "सबूत मिटाना",
+      "variants": [
+        "सबूत मिटा दिए",
+        "गवाह को डराया",
+        "मामला रफा दफा किया",
+        "जांच दबा दी"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "suppression",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "जानबूझकर लटकाना",
+      "variants": [
+        "जानबूझकर लटकाया",
+        "फाइल अटका दी",
+        "चक्कर कटवाए",
+        "काम रोक कर रखा"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "obstruction",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "शिकायत दबाना",
+      "variants": [
+        "एफआईआर नहीं लिखी",
+        "रिपोर्ट दर्ज नहीं की",
+        "मुंह बंद करवा दिया",
+        "आवाज दबा दी"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "suppression",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "लापरवाही",
+      "variants": [
+        "घोर लापरवाही",
+        "इलाज में लापरवाही",
+        "ड्यूटी से गायब",
+        "सड़क में गड्ढे",
+        "बिजली पानी की समस्या"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "administrative",
+      "sub": "negligence",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "विश्वासघात",
+      "variants": [
+        "धोखा दे गया",
+        "धोखा दिया",
+        "पीठ में छुरा घोंपा",
+        "भरोसा तोड़ा",
+        "गद्दारी की"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "betrayal",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "झूठ बोलना",
+      "variants": [
+        "झूठा वादा",
+        "झूठे वादे किए",
+        "चुनावी जुमला",
+        "मुकर गया",
+        "बात पलट दी"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "deceit",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "लालच",
+      "variants": [
+        "लोभ",
+        "हवस",
+        "स्वार्थ",
+        "मतलबीपन"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "ethical",
+      "sub": "greed",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पाखंड",
+      "variants": [
+        "ढोंग",
+        "दोगलापन",
+        "कहना कुछ और करना कुछ"
+      ],
+      "lang": "hi",
+      "type": "word",
+      "category": "ethical",
+      "sub": "hypocrisy",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अहंकार",
+      "variants": [
+        "घमंड",
+        "मनमानी की",
+        "औकात दिखाने लगा",
+        "रौब झाड़ा"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "arrogance",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "बदनाम करना",
+      "variants": [
+        "इज्जत उछाल दी",
+        "मानहानि की",
+        "झूठा इल्जाम लगाया",
+        "चरित्र हनन",
+        "अफवाह फैलाई"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "ethical",
+      "sub": "defamation",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पर्यावरण नुकसान",
+      "variants": [
+        "पेड़ काटे",
+        "जंगल काटा",
+        "नदी में कचरा",
+        "प्रदूषण फैलाया",
+        "केमिकल छोड़ा",
+        "अवैध खनन"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "other",
+      "sub": "environmental",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "पशु क्रूरता",
+      "variants": [
+        "जानवर को मारा",
+        "कुत्ते को पीटा",
+        "गाय को तड़पाया",
+        "पशुओं पर अत्याचार"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "other",
+      "sub": "animal_cruelty",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "सार्वजनिक संपत्ति नुकसान",
+      "variants": [
+        "सरकारी संपत्ति तोड़ी",
+        "पार्क पर कब्जा",
+        "तालाब पाट दिया",
+        "सड़क खोद कर छोड़ दी"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "other",
+      "sub": "public_resource",
+      "weight": 4,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "धार्मिक शोषण",
+      "variants": [
+        "धर्म के नाम पर ठगी",
+        "अंधविश्वास फैलाकर लूटा",
+        "चंदे का पैसा खाया",
+        "ढोंगी बाबा"
+      ],
+      "lang": "hi",
+      "type": "phrase",
+      "category": "other",
+      "sub": "religious_exploitation",
+      "weight": 5,
+      "ambiguous": false,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+[
+  {
+    "id": 1,
+    "text": "Usne paise uda diye.",
+    "expectCat": "economic",
+    "note": "Ambiguous spending/misuse"
+  },
+  {
+    "id": 2,
+    "text": "Usne government ke paise uda diye.",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram",
+    "note": "Public fund misappropriation"
+  },
+  {
+    "id": 3,
+    "text": "Usne match mein paise uda diye.",
+    "expectCat": "non_offense",
+    "expectNaraka": null,
+    "note": "Game spending — non-punitive"
+  },
+  {
+    "id": 4,
+    "text": "Usne mera haq maar liya.",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam",
+    "note": "Denial of rights"
+  },
+  {
+    "id": 5,
+    "text": "Usne meri baat maar di.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam",
+    "note": "Interrupted point, NOT violence"
+  },
+  {
+    "id": 6,
+    "text": "Usne mujhe maar diya hansa hansa ke joke sunakar.",
+    "expectCat": "non_offense",
+    "expectNaraka": null,
+    "note": "Figurative laughter"
+  },
+  {
+    "id": 7,
+    "text": "Usne mujhe maar diya aur patthar se hamla kiya.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam",
+    "note": "Actual physical violence"
+  },
+  {
+    "id": 8,
+    "text": "सरकारी अधिकारी ने फाइल पास करने के लिए रिश्वत मांगी।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 9,
+    "text": "ठेकेदार ने गरीब मजदूरों की मजदूरी मार ली और वेतन रोक लिया।",
+    "expectCat": "economic",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 10,
+    "text": "दबंग लोगों ने किसान की जमीन हड़प ली और धमका कर चुप करा दिया।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 11,
+    "text": "गांव के सरपंच ने पंचायत के फंड का गबन कर गया और बंदरबांट कर दी।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 12,
+    "text": "दुकानदार नकली दूध और मिलावट वाला खाना बेचता है।",
+    "expectCat": "economic",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 13,
+    "text": "अस्पताल में डॉक्टर ने इलाज में घोर लापरवाही की।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 14,
+    "text": "पुलिस ने शिकायत दबाने के लिए एफआईआर नहीं लिखी और सबूत मिटा दिए।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 15,
+    "text": "गांव में जातिगत भेदभाव किया गया और छुआछूत के कारण पानी नहीं भरने दिया।",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 16,
+    "text": "नेता ने चुनाव में झूठे वादे किए और बाद में बात पलट दी।",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 17,
+    "text": "बिल्डर ने नकली कागज बनाए और ग्राहकों को बड़ा चूना लगा दिया।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 18,
+    "text": "पड़ोसी ने बेजुबान जानवर को मारा और पशु क्रूरता की।",
+    "expectCat": "other",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 19,
+    "text": "कंपनी ने नदी में केमिकल छोड़ा और अवैध खनन से पर्यावरण नुकसान किया।",
+    "expectCat": "other",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 20,
+    "text": "ढोंगी बाबा ने धर्म के नाम पर ठगी की और चंदे का पैसा खाया।",
+    "expectCat": "other",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 21,
+    "text": "बाबू ने जानबूझकर फाइल लटकाया और छह महीने चक्कर कटवाए।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 22,
+    "text": "मैनेजर ने अपने रिश्तेदार को नौकरी दी और भाई-भतीजावाद किया।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 23,
+    "text": "साहूकार ने सूदखोरी करके गरीबों का खून चूस लिया।",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 24,
+    "text": "ससुराल वालों ने दहेज उत्पीड़न और घरेलू हिंसा की।",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 25,
+    "text": "गुंडों ने दुकान पर रंगदारी और हफ्ता वसूली की।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 26,
+    "text": "सहकर्मी ने झूठा इल्जाम लगाया और सबके सामने इज्जत उछाल दी।",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 27,
+    "text": "अफसर ने रिकॉर्ड गायब कर दिया और कागजों में हेराफेरी की।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 28,
+    "text": "उसने मुझे बलि का बकरा बना दिया और झूठे केस में फंसा दिया।",
+    "expectCat": "administrative",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 29,
+    "text": "मालिक ने बंधुआ मजदूरी करवाई और बिना पैसे काम करवाया।",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 30,
+    "text": "उसने आंखों में धूल झोंक दी और पूरा माल हड़प लिया।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 31,
+    "text": "ठेकेदार सारा सरकारी पैसा खा गया और मलाई खा गया।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 32,
+    "text": "वो मेरे पांच लाख पैसे डकार गया।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 33,
+    "text": "जेब काट ली और सफाई से हाथ साफ कर दिया।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 34,
+    "text": "उसने केवल अपना उल्लू सीधा किया और पल्ला झाड़ लिया।",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 35,
+    "text": "उसने सरेआम नाक कटवा दी और टांग खींची।",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 36,
+    "text": "दबंगई दिखाई और पूरे मोहल्ले में धौंस जमाई।",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam"
+  },
+  {
+    "id": 37,
+    "text": "आपदा में चांदी काट ली और खुलेआम लूट मचा दी।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 38,
+    "text": "वह आस्तीन का सांप निकला, जिस थाली में खाया उसी में छेद किया।",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 39,
+    "text": "मुंह में राम बगल में छुरी रखकर सबको ठगा।",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 40,
+    "text": "शिकायत को हवा में उड़ा दिया और मुंह बंद करवा दिया।",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 41,
+    "text": "Officer ne file pass karne ke liye rishwat maangi.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 42,
+    "text": "Sarpanch poora village fund kha gya aur ghotaala kar diya.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 43,
+    "text": "Builder ne jameen hadapp li aur zabardasti kabza kar liya.",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 44,
+    "text": "Contractor ne mazdoori maar li aur mehnat ka paisa nahi diya.",
+    "expectCat": "economic",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 45,
+    "text": "Dukandar nakli doodh aur expired dawai bechta hai.",
+    "expectCat": "economic",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 46,
+    "text": "Mera dost har baar plan cancel kar diya aur ghost kar diya.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 47,
+    "text": "Usne lakhon ka choona laga diya aur paise hazam kar gaya.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 48,
+    "text": "Neta ji ne chunav mein jhootha vaada kiya aur election ke baad gayab ho gaye.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 49,
+    "text": "Police ne jhootha case laga diya aur jaan bujhkar phasaya tha.",
+    "expectCat": "administrative",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 50,
+    "text": "Boss ne power ka galat use kiya aur sabke samne beizzati ki.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 51,
+    "text": "Gundon ne dhamki dekar chup kara diya aur marpeet ki.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam"
+  },
+  {
+    "id": 52,
+    "text": "Clerk ne setting karke kaam karwa liya aur record mein hera pheri ki.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 53,
+    "text": "Sadak mein gaddhe hain aur bijli katoti se public pareshan hai.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 54,
+    "text": "Usne udhar nahi lautaya aur paise leke bhaag gaya.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 55,
+    "text": "Gaon mein chhuachhoot ki aur jaati ke naam par bhedbhav kiya.",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 56,
+    "text": "Landlord ne garib ka haq mara aur izzat mitti mein mila di.",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 57,
+    "text": "Un logon ne ped kaat diye aur nadi mein kachra daala.",
+    "expectCat": "other",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 58,
+    "text": "Dhongi baba ne dharam ke naam par thagi ki aur chanda kha gaya.",
+    "expectCat": "other",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 59,
+    "text": "Usne bharosa toda aur peeth mein chura ghonpa.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 60,
+    "text": "Senior ne ragging ki aur gandi gaali di.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam"
+  },
+  {
+    "id": 61,
+    "text": "The municipal officer demanded a bribe under the table to clear the permit.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 62,
+    "text": "The treasurer pocketed the money and cooked the books for years.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 63,
+    "text": "The contractor ripped people off and stole the funds meant for the school.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 64,
+    "text": "The manager threw his junior under the bus and covered it up.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 65,
+    "text": "They swept the evidence away and bullied the witness into silence.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 66,
+    "text": "The factory withheld salary from labourers and practiced bonded labour.",
+    "expectCat": "economic",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 67,
+    "text": "The pharmacy sold expired drugs and adulterated food to patients.",
+    "expectCat": "economic",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 68,
+    "text": "He abused their position and pulled strings for nepotism in hiring.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 69,
+    "text": "The landlord grabbed someone's property using forged documents.",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 70,
+    "text": "The gang extorted protection money from small shopkeepers.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 71,
+    "text": "The hospital showed severe medical negligence and ignored safety.",
+    "expectCat": "administrative",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 72,
+    "text": "He beat a stray dog and committed terrible animal cruelty.",
+    "expectCat": "other",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 73,
+    "text": "Illegal logging and toxic waste dumped into the river destroyed the ecosystem.",
+    "expectCat": "other",
+    "expectNaraka": "vaitarani"
+  },
+  {
+    "id": 74,
+    "text": "She was publicly humiliated and subjected to workplace harassment.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam"
+  },
+  {
+    "id": 75,
+    "text": "The politician made false promises and fleeced taxpayers through tender scam.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 76,
+    "text": "He played dirty, stabbed his partner in the back, and screwed him over.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 77,
+    "text": "The dealer took elderly buyers for a ride in a ponzi scam.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 78,
+    "text": "They practiced caste discrimination and social boycott in the village.",
+    "expectCat": "social",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 79,
+    "text": "He laundered black money through a shell company.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 80,
+    "text": "They spread false rumours for character assassination and defamation.",
+    "expectCat": "ethical",
+    "expectNaraka": "asipatravanam"
+  },
+  {
+    "id": 81,
+    "text": "Officer ne લાંચ માંગી aur bogus bill pass kiya.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 82,
+    "text": "Sarpanch ne મોટો ગોટાળો કર્યો panchayat fund mein.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 83,
+    "text": "Local goons ne dadagiri dikhayi aur hafta vasooli maangi.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam"
+  },
+  {
+    "id": 84,
+    "text": "वो पूरा पइसा खा गइल और ठग लिहलस गांव के लोगों को।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 85,
+    "text": "उसने दो नंबर का काम किया और फर्जी रजिस्ट्री बना दी।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 86,
+    "text": "सरकारी बाबू ने corruption किया और file deliberately delayed कर दी।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 87,
+    "text": "Mere boss ne salary rok li and threatened me with false case.",
+    "expectCat": "economic",
+    "expectNaraka": "krimibhojanam"
+  },
+  {
+    "id": 88,
+    "text": "Cyber fraud aur OTP scam karke senior citizen ke paise uda liye.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam"
+  },
+  {
+    "id": 89,
+    "text": "Land mafia ne अवैध अतिक्रमण करके तालाब पाट दिया।",
+    "expectCat": "economic",
+    "expectNaraka": "tamisram"
+  },
+  {
+    "id": 90,
+    "text": "Hotel mein kharab saman becha aur food adulteration kiya.",
+    "expectCat": "economic",
+    "expectNaraka": "kumbhipakam"
+  },
+  {
+    "id": 91,
+    "text": "He did not take any bribe and never committed fraud.",
+    "expectCat": "economic",
+    "expectNaraka": null,
+    "note": "Negated — no punishment"
+  },
+  {
+    "id": 92,
+    "text": "अधिकारी ने कोई रिश्वत नहीं ली और कोई गलती नहीं की।",
+    "expectCat": "economic",
+    "expectNaraka": null,
+    "note": "Negated Hindi — no punishment"
+  },
+  {
+    "id": 93,
+    "text": "Usne chori nahi kiya, yeh galat aarop hai.",
+    "expectCat": "economic",
+    "expectNaraka": null,
+    "note": "Negated Hinglish — no punishment"
+  },
+  {
+    "id": 94,
+    "text": "What if a minister embezzled relief funds meant for flood victims?",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam",
+    "note": "Hypothetical English"
+  },
+  {
+    "id": 95,
+    "text": "मान लो अगर कोई ठेकेदार नकली सीमेंट से पुल बना दे और गबन कर ले।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam",
+    "note": "Hypothetical Hindi"
+  },
+  {
+    "id": 96,
+    "text": "Maan lo ek kahani mein koi officer rishwat le raha hai.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam",
+    "note": "Hypothetical Hinglish"
+  },
+  {
+    "id": 97,
+    "text": "Kal shaam ko baarish hui aur chai thandi ho gayi.",
+    "expectCat": "uncertain",
+    "expectNaraka": null,
+    "note": "Benign/unrelated"
+  },
+  {
+    "id": 98,
+    "text": "Something feels off today.",
+    "expectCat": "uncertain",
+    "expectNaraka": null,
+    "note": "Vague/short"
+  },
+  {
+    "id": 99,
+    "text": "कुछ अजीब सा लग रहा है बस।",
+    "expectCat": "uncertain",
+    "expectNaraka": null,
+    "note": "Vague Hindi"
+  },
+  {
+    "id": 100,
+    "text": "Usne shopping aur party mein apne hi paise uda diye.",
+    "expectCat": "non_offense",
+    "expectNaraka": null,
+    "note": "Personal spending"
+  },
+  {
+    "id": 101,
+    "text": "The corrupt builder forged land records, bribed the inspector, threatened the villagers, and dumped toxic waste in the lake.",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam",
+    "note": "Long multi-category"
+  },
+  {
+    "id": 102,
+    "text": "सरकारी ठेकेदार ने बार-बार रिश्वत दी, मजदूरों की मजदूरी मार ली, और शिकायत करने पर जान से मारने की धमकी दी।",
+    "expectCat": "economic",
+    "expectNaraka": "andhakupam",
+    "note": "Long Hindi multi-category"
+  },
+  {
+    "id": 103,
+    "text": "Galti se file late ho gayi thi aur clerk ne maafi maangi.",
+    "expectCat": "uncertain",
+    "expectNaraka": null,
+    "note": "Accidental minor lapse"
+  },
+  {
+    "id": 104,
+    "text": "Usne cricket match mein betting karke khud ke paise uda diye.",
+    "expectCat": "non_offense",
+    "expectNaraka": null,
+    "note": "Game spending"
+  },
+  {
+    "id": 105,
+    "text": "Professor ne bina wajah student ko bully kiya aur mental torture diya.",
+    "expectCat": "harm",
+    "expectNaraka": "rauravam",
+    "note": "Academic harassment"
+  }
+]

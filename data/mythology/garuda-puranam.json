@@ -1,0 +1,167 @@
+{
+  "domain": "mythology",
+  "source": "Curated Project Lexicon (Original CC0-1.0 / MIT project data)",
+  "licence": "MIT",
+  "entryCount": 10,
+  "totalForms": 48,
+  "entries": [
+    {
+      "term": "गरुड़ पुराण",
+      "variants": [
+        "garuda puranam",
+        "garud puran",
+        "गरुड़ पुराणम्"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "scripture",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "असिपत्रवनम्",
+      "variants": [
+        "asipatravanam",
+        "असिपत्रवन",
+        "sword-leaf forest"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "अन्धकूपम्",
+      "variants": [
+        "andhakupam",
+        "अंधकूप",
+        "well of darkness"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "कुम्भीपाकम्",
+      "variants": [
+        "kumbhipakam",
+        "कुंभीपाक",
+        "boiling cauldron"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "वैतरणी",
+      "variants": [
+        "vaitarani",
+        "vaitarni",
+        "वैतरणी नदी"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "कृमिभोजनम्",
+      "variants": [
+        "krimibhojanam",
+        "कृमिभोजन"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "रौरवम्",
+      "variants": [
+        "rauravam",
+        "रौरव",
+        "raurava"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "तामिस्रम्",
+      "variants": [
+        "tamisram",
+        "तामिस्र",
+        "tamisra"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "naraka",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "यमराज",
+      "variants": [
+        "yamaraja",
+        "yama",
+        "धर्मराज",
+        "dharmaraja",
+        "चित्रगुप्त",
+        "chitragupta"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "deity",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    },
+    {
+      "term": "कर्मफल",
+      "variants": [
+        "karma",
+        "कलयुग",
+        "kaliyuga",
+        "पाप",
+        "पुण्य",
+        "धर्म",
+        "अधर्म",
+        "प्रायश्चित",
+        "दण्ड"
+      ],
+      "lang": "sa",
+      "type": "sa",
+      "category": "mythology",
+      "sub": "philosophy",
+      "weight": 3,
+      "ambiguous": false,
+      "notes": ""
+    }
+  ]
+}
