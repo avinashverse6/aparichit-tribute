@@ -19,6 +19,8 @@
 
   --font-display: 'Cinzel Decorative', Cinzel, Georgia, 'Times New Roman', serif;
   --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-deva-display: 'Rozha One', 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
+  --font-deva-body: 'Tiro Devanagari Hindi', 'Rozha One', 'Noto Sans Devanagari', serif;
 
   --topbar-h: 3.5rem;
   --ticker-h: 2.4rem;
@@ -191,6 +193,109 @@ a { color: var(--gold); }
 @keyframes flash {
   from { opacity: .9; }
   to   { opacity: 0; }
+}
+
+/* ---------- Volcanic lava bed ----------
+   A fixed, GPU-cheap glow bed under the obsidian: two slow-breathing magma
+   blooms, thin rising heat columns and glowing cracks in the "floor".
+   Transform/opacity only — no filters, no repaints, no external images. */
+
+.lava {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.lava__glow {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.lava__glow--a {
+  left: -25%;
+  bottom: -38%;
+  width: 95%;
+  height: 78%;
+  background: radial-gradient(closest-side, rgba(255, 69, 0, .20), rgba(184, 0, 0, .10) 55%, rgba(184, 0, 0, 0) 78%);
+  opacity: .55;
+  animation: lava-breathe-a 17s ease-in-out infinite alternate;
+}
+
+.lava__glow--b {
+  right: -30%;
+  bottom: -32%;
+  width: 100%;
+  height: 84%;
+  background: radial-gradient(closest-side, rgba(184, 0, 0, .24), rgba(255, 69, 0, .07) 55%, rgba(255, 69, 0, 0) 80%);
+  opacity: .45;
+  animation: lava-breathe-b 23s ease-in-out infinite alternate;
+}
+
+@keyframes lava-breathe-a {
+  from { transform: translate3d(0, 3%, 0) scale(1); opacity: .42; }
+  to   { transform: translate3d(6%, -5%, 0) scale(1.12); opacity: .62; }
+}
+
+@keyframes lava-breathe-b {
+  from { transform: translate3d(0, 2%, 0) scale(1.08); opacity: .55; }
+  to   { transform: translate3d(-7%, -4%, 0) scale(.96); opacity: .34; }
+}
+
+/* Heat columns: faint molten light rising from the cracks. */
+.lava__column {
+  position: absolute;
+  bottom: 1.6rem;
+  left: var(--x);
+  width: 2px;
+  height: 32vh;
+  background: linear-gradient(to top, rgba(255, 69, 0, .38), rgba(255, 69, 0, 0));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: lava-column var(--d) linear var(--delay) infinite;
+}
+
+@keyframes lava-column {
+  0%   { transform: translate3d(0, 0, 0) scaleY(.35); opacity: 0; }
+  18%  { opacity: .5; }
+  100% { transform: translate3d(0, -58vh, 0) scaleY(1); opacity: 0; }
+}
+
+/* Small screens keep two columns; the blooms already carry the mood. */
+@media (max-width: 640px) {
+  .lava__column:nth-child(n + 5) { display: none; }
+}
+
+/* Glowing cracks in the obsidian floor, drawn as one lightweight SVG. */
+.lava__cracks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ticker-h) - .8rem);
+  width: 100%;
+  height: 24vh;
+}
+
+.lava__cracks path {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: .18;
+  animation: crack-glow 7s ease-in-out infinite;
+}
+
+.lava__cracks path:nth-child(2) { stroke: var(--crimson); animation-delay: -2.3s; }
+.lava__cracks path:nth-child(3) { animation-delay: -4.1s; }
+.lava__cracks path:nth-child(4) { stroke: var(--crimson); animation-delay: -5.6s; }
+.lava__cracks path:nth-child(5) { animation-delay: -3.2s; }
+
+@keyframes crack-glow {
+  0%, 100% { opacity: .10; }
+  50%      { opacity: .42; }
 }
 
 /* ---------- Top bar ---------- */
@@ -373,6 +478,34 @@ a { color: var(--gold); }
 
 .hero__lead { max-width: 40rem; margin: 1rem auto 1.4rem; color: var(--ash); }
 
+/* The bilingual warning decree under the hero lead. English mode reads as a
+   stamped mono proclamation; the HINGLISH toggle swaps the copy to Devanagari
+   and the rule below restyles it with the Tiro/Rozha face. */
+.hero__warning {
+  max-width: 44rem;
+  margin: -.4rem auto 1.4rem;
+  padding: .7rem 1rem;
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.7;
+  color: var(--gold);
+  background: rgba(184, 0, 0, .1);
+  border: 1px solid rgba(212, 175, 55, .45);
+  border-left: 3px solid var(--ember);
+  border-right: 3px solid var(--ember);
+  text-shadow: 0 0 12px rgba(255, 69, 0, .45);
+}
+
+.hero__warning[lang="hi"] {
+  font-family: var(--font-deva-body);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: .01em;
+  line-height: 1.9;
+}
+
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
 
 .steps { display: grid; gap: .6rem; margin-top: 2rem; text-align: left; }
@@ -464,6 +597,25 @@ a { color: var(--gold); }
 
 .field textarea { min-height: 7rem; resize: vertical; }
 
+/* The open complaint box is the star of the form: taller, brighter border,
+   an ember glow on focus. */
+.field .field--primary {
+  min-height: 9.5rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  border: 1px solid rgba(212, 175, 55, .55);
+  background:
+    linear-gradient(180deg, rgba(184, 0, 0, .05), rgba(0, 0, 0, 0) 40%),
+    #050505;
+}
+
+.field .field--primary:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(255, 69, 0, .35), 0 0 22px rgba(255, 69, 0, .18);
+}
+
+.field .field--primary::placeholder { color: #8a7f6a; }
+
 .field input::placeholder,
 .field textarea::placeholder { color: #6f685c; opacity: 1; }
 
@@ -484,6 +636,45 @@ a { color: var(--gold); }
 
 .field__hint { margin-top: .4rem; font-size: .78rem; color: var(--ash); }
 .field__error { margin-top: .4rem; font-size: .82rem; color: #ff8a6b; }
+
+/* ---------- Quick suggestion chips ----------
+   Purely optional: they fill the free-text box, they never replace it. */
+
+.suggest { margin-top: .9rem; }
+
+.suggest__label {
+  margin-bottom: .5rem;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.suggest__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.suggest__chip {
+  max-width: 100%;
+  padding: .4rem .75rem;
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--bone);
+  background: #160b09;
+  border: 1px dashed rgba(212, 175, 55, .5);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+}
+
+.suggest__chip:hover {
+  color: var(--gold);
+  border-style: solid;
+  border-color: var(--gold);
+  background: #1d0e0a;
+}
+
+.suggest__chip:active { transform: translateY(1px); }
 
 .form__actions { display: grid; gap: .6rem; }
 
@@ -531,6 +722,13 @@ a { color: var(--gold); }
   font-size: clamp(1.05rem, 4.6vw, 1.5rem);
   letter-spacing: .06em;
   color: var(--gold);
+}
+
+.scan__title[lang="hi"] {
+  font-family: var(--font-deva-body);
+  font-weight: 400;
+  letter-spacing: .01em;
+  font-size: clamp(1.15rem, 5vw, 1.6rem);
 }
 
 .scan__sub { min-height: 1.6em; margin-top: .5rem; font-size: .9rem; color: var(--ash); }
@@ -660,6 +858,15 @@ a { color: var(--gold); }
   text-shadow: 0 0 18px rgba(255, 69, 0, .75), 0 0 2px var(--ember);
 }
 
+/* The hell's Sanskrit name, set in Devanagari under the roman title. */
+.verdict__deva {
+  font-family: var(--font-deva-body);
+  font-size: 1.05rem;
+  letter-spacing: .05em;
+  color: var(--ember);
+  text-shadow: 0 0 12px rgba(255, 69, 0, .4);
+}
+
 .verdict__epithet {
   font-size: .78rem;
   letter-spacing: .18em;
@@ -668,6 +875,20 @@ a { color: var(--gold); }
 }
 
 .verdict__sentence { margin-top: .6rem; font-weight: 700; }
+
+/* The direct address to the accused: "Satta ke nashe mein doobe Neta ji…" */
+.verdict__address {
+  margin-bottom: .9rem;
+  padding: .65rem .8rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ember);
+  background: rgba(255, 69, 0, .06);
+  border: 1px solid rgba(255, 69, 0, .35);
+  text-shadow: 0 0 10px rgba(184, 0, 0, .5);
+}
 
 .verdict__mono {
   margin-bottom: 1rem;
@@ -690,6 +911,9 @@ a { color: var(--gold); }
   border: 1px solid var(--line);
   border-radius: 999px;
 }
+
+/* Signal chips that carry Devanagari keywords get the Devanagari face. */
+.chip[lang="hi"] { font-family: var(--font-deva-body); font-size: .8rem; }
 
 .verdict__actions { display: grid; gap: .6rem; }
 
@@ -789,6 +1013,12 @@ a { color: var(--gold); }
   font-size: 1.15rem;
   letter-spacing: .05em;
   color: var(--gold);
+}
+
+.codex__deva {
+  font-family: var(--font-deva-body);
+  font-size: .95rem;
+  color: var(--ember);
 }
 
 .codex__cat { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
@@ -966,6 +1196,26 @@ a { color: var(--gold); }
   text-shadow: 0 0 18px rgba(184, 0, 0, .7);
 }
 
+/* When the EN / HINGLISH toggle puts the court on the Devanagari voice, the
+   dramatic headlines switch script and the display face does the heavy lifting. */
+.entry__text[lang="hi"] .entry__line {
+  font-family: var(--font-deva-display);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.55;
+}
+
+.entry__text[lang="hi"] .entry__line--1 { font-size: clamp(1.45rem, 6.8vw, 2.7rem); }
+.entry__text[lang="hi"] .entry__line--2 { font-size: clamp(1.3rem, 6vw, 2.4rem); }
+
+.entry__kicker[lang="hi"] {
+  font-family: var(--font-deva-body);
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-transform: none;
+  font-size: .82rem;
+}
+
 /* A hidden full copy holds the layout steady while the visible copy types. */
 .type { position: relative; display: inline-block; text-align: left; text-wrap: balance; }
 .type__ghost { visibility: hidden; }
@@ -1056,6 +1306,12 @@ a { color: var(--gold); }
 
   .ember,
   .flicker { display: none; }
+
+  .lava__glow { animation: none; }
+  .lava__glow--a { opacity: .5; transform: none; }
+  .lava__glow--b { opacity: .4; transform: none; }
+  .lava__column { display: none; }
+  .lava__cracks path { animation: none; opacity: .22; }
 
   .ticker__viewport { overflow-x: auto; }
   .ticker__track { animation: none; }

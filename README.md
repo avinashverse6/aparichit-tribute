@@ -61,7 +61,9 @@
 
 ### <img src="https://img.shields.io/badge/01-THE_MANUSCRIPT-B30000?style=flat-square&labelColor=0D0D0D" /> &nbsp; ARCHIVE OVERVIEW
 
-A raw, atmospheric fan-made recreation of the **Aparichit** (*Anniyan*, 2005) judgment terminal. Stripped of modern bloat, frameworks, and paid APIs, this portal channels the mythic dread of the *Garuda Puranam* straight inside a browser—complete with procedural temple acoustics, fiery ember physics, and bilingual decrees.
+A raw, atmospheric fan-made recreation of the **Aparichit** (*Anniyan*, 2005) judgment terminal. Stripped of modern bloat, frameworks, and paid APIs, this portal channels the mythic dread of the *Garuda Puranam* straight inside a browser—complete with procedural temple acoustics, fiery ember physics, a custom-coded volcanic lava glow, and bilingual decrees.
+
+Write your complaint **freely** — one open text box, no dropdowns — in **Hindi, Hinglish, or English** ("Mera dost Rohan har baar plan cancel karta hai", "Neta ji ne election ke baad sadak nahi banwayi", "Officer ne file ke liye rishwat maangi"). The client-side analyzer extracts the **name or role** of the target (friend, boss, dukandar, neta, mantri, sarkar, नेता, मंत्री…), maps the **intent** to one of the five hells, and weaves the detected person *and* your exact grievance into a custom-written verdict monologue. Headlines switch between English and Devanagari with the EN / HINGLISH toggle.
 
 ---
 
@@ -79,29 +81,29 @@ Every submitted grievance is weighed against five classical punishments referenc
   </thead>
   <tbody>
     <tr>
-      <td><strong>Corruption &amp; Bribery</strong></td>
-      <td><img src="https://img.shields.io/badge/ANDHAKUPAM-8B0000?style=flat-square" alt="Andhakupam"/></td>
-      <td><em>Crushed in suffocating darkness for blinding the scales of justice with greed.</em></td>
+      <td><strong>Betrayal, Ghosting, Lies &amp; Fake Election Promises</strong><br/><sub><code>dhokha · jhooth · ghost · reply · cancel · chunav · vote · vaada · झूठ · चुनाव · वादा</code></sub></td>
+      <td><img src="https://img.shields.io/badge/ASIPATRAVANAM-800000?style=flat-square" alt="Asipatravanam"/> <sub>असिपत्रवनम्</sub></td>
+      <td><em>Slashed by sword-leaved forests for betraying trust, duty and the voters' promise.</em></td>
     </tr>
     <tr>
-      <td><strong>Food &amp; Drug Adulteration</strong></td>
-      <td><img src="https://img.shields.io/badge/KUMBHIPAKAM-B32400?style=flat-square" alt="Kumbhipakam"/></td>
+      <td><strong>Bribery, Scams, Unpaid Loans &amp; Public-Fund Loot</strong><br/><sub><code>rishwat · bribe · ghotala · chor · fund · tax · tender · commission · रिश्वत · घोटाला · कमीशन</code></sub></td>
+      <td><img src="https://img.shields.io/badge/ANDHAKUPAM-8B0000?style=flat-square" alt="Andhakupam"/> <sub>अन्धकूपम्</sub></td>
+      <td><em>Crushed in suffocating darkness for blinding the scales of justice and swallowing the people's money.</em></td>
+    </tr>
+    <tr>
+      <td><strong>Food &amp; Medicine Adulteration &amp; Health Negligence</strong><br/><sub><code>milawat · nakli · khana · dawai · expired · poison · health · मिलावट</code></sub></td>
+      <td><img src="https://img.shields.io/badge/KUMBHIPAKAM-B32400?style=flat-square" alt="Kumbhipakam"/> <sub>कुम्भीपाकम्</sub></td>
       <td><em>Boiled in cauldrons of scorching oil for poisoning the innocent for profit.</em></td>
     </tr>
     <tr>
-      <td><strong>Financial Fraud &amp; Theft</strong></td>
-      <td><img src="https://img.shields.io/badge/KRIMIBHOJANAM-990000?style=flat-square" alt="Krimibhojanam"/></td>
-      <td><em>Devoured by worms for feeding upon the livelihood of the helpless.</em></td>
+      <td><strong>Laziness, Traffic &amp; Civic Neglect</strong><br/><sub><code>alas · late · traffic · kachra · sadak · gaddha · paani · bijli · hospital · school · सड़क · गड्ढा · बिजली</code></sub></td>
+      <td><img src="https://img.shields.io/badge/VAITARANI-CC3300?style=flat-square" alt="Vaitarani"/> <sub>वैतरणी</sub></td>
+      <td><em>Submerged in a boiling river of filth and fire for gambling with public lives and duties.</em></td>
     </tr>
     <tr>
-      <td><strong>Public Safety Negligence</strong></td>
-      <td><img src="https://img.shields.io/badge/VAITARANI-CC3300?style=flat-square" alt="Vaitarani"/></td>
-      <td><em>Submerged in a boiling river of filth and fire for gambling with human lives.</em></td>
-    </tr>
-    <tr>
-      <td><strong>Betrayal &amp; Neglect of Duty</strong></td>
-      <td><img src="https://img.shields.io/badge/ASIPATRAVANAM-800000?style=flat-square" alt="Asipatravanam"/></td>
-      <td><em>Slashed by sword-leaved forests for abandoning sworn duty and trust.</em></td>
+      <td><strong>Bullying, Verbal Abuse &amp; Threats to the Weak</strong><br/><sub><code>gali · bully · pareshan · insult · beizzati · threat · धमकी</code></sub></td>
+      <td><img src="https://img.shields.io/badge/KRIMIBHOJANAM-990000?style=flat-square" alt="Krimibhojanam"/> <sub>कृमिभोजनम्</sub></td>
+      <td><em>Devoured by worms for feasting upon the weak with words and threats.</em></td>
     </tr>
   </tbody>
 </table>
@@ -111,9 +113,13 @@ Every submitted grievance is weighed against five classical punishments referenc
 ### <img src="https://img.shields.io/badge/03-SYSTEM_ANATOMY-FF4500?style=flat-square&labelColor=0D0D0D" /> &nbsp; TECHNICAL ARCHITECTURE
 
 - **Zero-Dependency Core:** Crafted purely with semantic `HTML5`, custom keyframe `CSS3`, and modular vanilla `JavaScript (ES6+)`.
+- **Open Complaint Input:** One high-contrast free-text box ("अपनी समस्या लिखो / Describe the sin in your own words…") accepts Hindi, Hinglish, or English; optional suggestion chips only ever *fill* the box, never restrict it. No dropdowns, no rigid fields.
+- **Entity & Political Accountability Analyzer:** A fully client-side engine extracts proper names (*"mera dost Rohan"*, *"named X"*, *"Rohan bhai"*, capitalised runs), detects everyday roles (`dost`, `boss`, `officer`, `dukandar`, `ex`, `padosi`…) and political/public roles (`neta`, `minister`, `mantri`, `mla`, `sarkar`, `प्रधान`, `नेता`, `मंत्री`, `सरकार`…), maps multilingual intent keywords (including pure Devanagari) to the five hells, and **builds a custom verdict sentence** that addresses the accused directly ("Satta ke nashe mein doobe Neta ji…") and quotes their exact offence. Uniquely worded complaints fall through to a tailored judgment that quotes the grievance verbatim. Political satire stays strictly inside mythological registers — karma, conscience, and the Puranam's realms.
 - **Web Audio API Synthesizer:** Generates low-frequency bass drones, mechanical typewriter strikes, and thunderous gavel impacts mathematically in real time—no external `.mp3` assets to break.
-- **Dual-Voice Terminal (`EN` / `HINGLISH`):** Instant runtime toggle between cold judicial English and dramatic *Aparichit* Hinglish monologues.
-- **Local Court Ledger:** Logs generated Case IDs (`GP-XXXX-XXXX`) and decrees inside `localStorage`, powering the live scrolling judgment ticker with zero server overhead.
+- **Dual-Voice Terminal (`EN` / `HINGLISH`):** Instant runtime toggle between cold judicial English and dramatic *Aparichit* Hinglish monologues — with entry-screen and warning headlines switching to Devanagari (**कलयुग अपने अंतिम चरण पर पहुँच चुका है…**) on the Hinglish voice.
+- **Bilingual Atmospheric Typography:** `Cinzel Decorative` + `Courier Prime` joined by `Rozha One` and `Tiro Devanagari Hindi`; every hell is also printed in Sanskrit Devanagari (असिपत्रवनम्, अन्धकूपम्…).
+- **Volcanic Dark Lava Aesthetic:** Custom-coded CSS/SVG lava blooms, rising heat columns and glowing floor cracks under the obsidian, plus GPU-friendly ember physics — zero external images, `transform`/`opacity` only, `prefers-reduced-motion` respected.
+- **Local Court Ledger:** Logs generated Case IDs (`GP-XXXX-XXXX`) and decrees inside `localStorage`, powering the live scrolling judgment ticker and the Recent Court Judgments log with zero server overhead.
 
 ---
 
