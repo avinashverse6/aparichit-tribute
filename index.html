@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Garuda Puranam Court · Aparichit / Anniyan Fan Tribute</title>
-  <meta name="description" content="A lightweight fan-made tribute to the 2005 film Aparichit / Anniyan. Register a fictional sin and receive a Garuda Puranam verdict card. Vanilla HTML, CSS and JavaScript, no backend.">
+  <meta name="description" content="A lightweight fan-made tribute to the 2005 film Aparichit / Anniyan. Write any complaint in Hindi, Hinglish or English and receive a custom Garuda Puranam verdict card. Vanilla HTML, CSS and JavaScript, no backend.">
   <meta name="theme-color" content="#070707">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Garuda Puranam Court · Aparichit / Anniyan Fan Tribute">
@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Cpath d='M32 6c9 14 20 22 15 38-3 9-9 14-15 14s-12-5-15-14C12 28 23 20 32 6z' fill='%23ff4500'/%3E%3Cpath d='M32 28c4 8 8 12 6 20-1 4-4 6-6 6s-5-2-6-6c-2-8 2-12 6-20z' fill='%23d4af37'/%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="style.css">
@@ -75,15 +75,18 @@
       </h1>
       <p class="hero__lead" data-i18n="heroLead">The courts are closed. The files are gathering dust. But the ancient code still keeps a register, and tonight it is open.</p>
 
+      <!-- Bilingual warning decree: English by default, Devanagari on the HINGLISH toggle -->
+      <p class="hero__warning" id="heroWarning" lang="en" data-i18n="warningBand">THE VESSEL OF SIN IS FULL — WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</p>
+
       <div class="hero__actions">
         <a class="btn btn--blood" href="#register" data-i18n="heroCta">Register a Sin</a>
         <a class="btn btn--ghost" href="#codex" data-i18n="heroSecondary">The Five Hells</a>
       </div>
 
       <ol class="steps">
-        <li><span class="steps__n">I</span><span data-i18n="step1">Name the offender and describe the fictional incident.</span></li>
-        <li><span class="steps__n">II</span><span data-i18n="step2">The Garuda Puranam reads the sin and finds its hell.</span></li>
-        <li><span class="steps__n">III</span><span data-i18n="step3">Receive a verdict card. Copy it, share it, or keep it in the local register.</span></li>
+        <li><span class="steps__n">I</span><span data-i18n="step1">Write your complaint freely — Hindi, Hinglish or English.</span></li>
+        <li><span class="steps__n">II</span><span data-i18n="step2">The Garuda Puranam reads your words and finds the sinner, the role and their hell.</span></li>
+        <li><span class="steps__n">III</span><span data-i18n="step3">Receive a tailored verdict card. Copy it, share it, or keep it in the local register.</span></li>
       </ol>
     </section>
 
@@ -92,36 +95,31 @@
       <header class="section__head">
         <p class="section__kicker" data-i18n="formKicker">The Register</p>
         <h2 id="formTitle" class="section__title" data-i18n="formTitle">Register a Sin</h2>
-        <p class="section__lead" data-i18n="formLead">File a fictional case. The Garuda Puranam will read the incident and pronounce its verdict.</p>
+        <p class="section__lead" data-i18n="formLead">File a fictional case in your own words. The Garuda Puranam will read it and pronounce a verdict made for you alone.</p>
       </header>
 
       <form id="sinForm" class="panel form" novalidate>
-        <div class="field">
-          <label for="offender" data-i18n="labelOffender">Offender Name or Alias</label>
-          <input id="offender" name="offender" type="text" maxlength="60" autocomplete="off" required data-i18n-placeholder="phOffender" aria-describedby="errOffender">
-          <p id="errOffender" class="field__error" role="alert" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="category" data-i18n="labelCategory">Sin Category</label>
-          <select id="category" name="category">
-            <option value="auto" data-i18n="catAuto">Let Garuda Puranam decide (auto-detect)</option>
-            <option value="corruption" data-i18n="catCorruption">Corruption / Bribery</option>
-            <option value="adulteration" data-i18n="catAdulteration">Food / Medicine Adulteration</option>
-            <option value="fraud" data-i18n="catFraud">Cheating / Financial Fraud</option>
-            <option value="negligence" data-i18n="catNegligence">Traffic / Public Safety Negligence</option>
-            <option value="betrayal" data-i18n="catBetrayal">Betrayal / Neglect of Duty</option>
-          </select>
-        </div>
-
+        <!-- Open free-form complaint is the primary input -->
         <div class="field">
           <div class="field__labelrow">
-            <label for="incident" data-i18n="labelIncident">Incident Description</label>
+            <label for="incident" data-i18n="labelIncident">Your Complaint — Write Freely</label>
             <span id="charCount" class="field__count" aria-hidden="true">0/500</span>
           </div>
-          <textarea id="incident" name="incident" rows="4" maxlength="500" required data-i18n-placeholder="phIncident" aria-describedby="incidentHint errIncident"></textarea>
-          <p id="incidentHint" class="field__hint" data-i18n="hintIncident">Fictional cases only. Everything you type stays in this browser.</p>
+          <textarea id="incident" name="incident" class="field--primary" rows="5" maxlength="500" required data-i18n-placeholder="phIncident" aria-describedby="incidentHint errIncident"></textarea>
+          <p id="incidentHint" class="field__hint" data-i18n="hintIncident">Hindi, Hinglish or English — write everything. Fictional cases only; it stays in this browser.</p>
           <p id="errIncident" class="field__error" role="alert" hidden></p>
+
+          <!-- Optional quick suggestions; they only ever fill the box, never restrict it -->
+          <div class="suggest" role="group" aria-labelledby="suggestLabel">
+            <p id="suggestLabel" class="suggest__label" data-i18n="suggestLabel">Quick suggestions — tap to add, or write your own</p>
+            <div id="suggestChips" class="suggest__chips"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="offender" data-i18n="labelOffender">Offender Name or Alias (optional)</label>
+          <input id="offender" name="offender" type="text" maxlength="60" autocomplete="off" data-i18n-placeholder="phOffender">
+          <p class="field__hint" data-i18n="hintOffender">Leave it empty and the court will read the name or role out of your own words.</p>
         </div>
 
         <div class="form__actions">
@@ -134,7 +132,7 @@
       <div id="stage" class="stage">
         <div id="scan" class="scan" role="status" hidden>
           <div class="scan__eye" aria-hidden="true"><span class="scan__bar"></span></div>
-          <p id="scanTitle" class="scan__title">CONSULTING GARUDA PURANAM...</p>
+          <p id="scanTitle" class="scan__title" lang="en">CONSULTING GARUDA PURANAM...</p>
           <p id="scanVerse" class="scan__sub"></p>
           <div class="scan__meter" aria-hidden="true"><span></span></div>
         </div>
@@ -148,8 +146,9 @@
 
           <dl class="verdict__meta">
             <div><dt data-i18n="timestamp">Timestamp</dt><dd id="vTime"></dd></div>
-            <div><dt data-i18n="offender">Offender</dt><dd id="vOffender"></dd></div>
+            <div><dt data-i18n="target">Target</dt><dd id="vOffender"></dd></div>
             <div><dt data-i18n="sin">Sin</dt><dd id="vSin"></dd></div>
+            <div id="vOffenseRow" hidden><dt data-i18n="offense">Offense</dt><dd id="vOffense"></dd></div>
           </dl>
 
           <blockquote id="vIncident" class="verdict__incident"></blockquote>
@@ -157,9 +156,12 @@
           <div class="verdict__punish">
             <p class="verdict__label" data-i18n="punishment">Punishment</p>
             <h3 id="vName" class="verdict__name" tabindex="-1">—</h3>
+            <p id="vDeva" class="verdict__deva" lang="hi"></p>
             <p id="vEpithet" class="verdict__epithet"></p>
             <p id="vSentence" class="verdict__sentence"></p>
           </div>
+
+          <p id="vAddress" class="verdict__address"></p>
 
           <blockquote id="vMono" class="verdict__mono"></blockquote>
 
@@ -220,10 +222,10 @@
   <div id="entry" class="entry" role="dialog" aria-modal="true" aria-labelledby="entryText">
     <div class="entry__inner">
       <p class="entry__kicker" data-i18n="entryKicker">Warning · Court in session</p>
-      <p id="entryText" class="entry__text">
-        <span class="sr-only">Paap ka ghada bhar chuka hai... When the law sleeps, Garuda Puranam awakens.</span>
-        <span class="entry__line entry__line--1" aria-hidden="true"><span class="type"><span class="type__ghost">PAAP KA GHADA BHAR CHUKA HAI...</span><span class="type__live" id="entryLine1"></span></span></span>
-        <span class="entry__line entry__line--2" aria-hidden="true"><span class="type"><span class="type__ghost">WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</span><span class="type__live" id="entryLine2"></span></span></span>
+      <p id="entryText" class="entry__text" lang="en">
+        <span class="sr-only" id="entrySr">Kaliyug has reached its final stage. When the law sleeps, Garuda Puranam awakens.</span>
+        <span class="entry__line entry__line--1" aria-hidden="true"><span class="type"><span class="type__ghost" id="entryGhost1">KALIYUG HAS REACHED ITS FINAL STAGE...</span><span class="type__live" id="entryLine1"></span></span></span>
+        <span class="entry__line entry__line--2" aria-hidden="true"><span class="type"><span class="type__ghost" id="entryGhost2">WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</span><span class="type__live" id="entryLine2"></span></span></span>
       </p>
       <div class="entry__actions">
         <button type="button" id="enterBtn" class="btn btn--gold entry__enter">ENTER THE COURT</button>
@@ -242,7 +244,24 @@
     </div>
   </div>
 
-  <!-- Ambient effects: pure CSS, transform/opacity only -->
+  <!-- Ambient effects: pure CSS/SVG, transform and opacity only -->
+  <!-- Dark volcanic lava glow rising from beneath the obsidian -->
+  <div class="lava" aria-hidden="true">
+    <span class="lava__glow lava__glow--a"></span>
+    <span class="lava__glow lava__glow--b"></span>
+    <span class="lava__column" style="--x:12%;--d:17s;--delay:-3s"></span>
+    <span class="lava__column" style="--x:38%;--d:22s;--delay:-11s"></span>
+    <span class="lava__column" style="--x:66%;--d:19s;--delay:-7s"></span>
+    <span class="lava__column" style="--x:87%;--d:25s;--delay:-15s"></span>
+    <svg class="lava__cracks" viewBox="0 0 120 30" preserveAspectRatio="none" focusable="false">
+      <path d="M-2 22 L12 16 L22 24 L36 15 L48 26 L62 17 L76 27 L92 18 L106 25 L122 19"/>
+      <path d="M-2 28 L16 24 L30 29 L50 23 L66 29 L84 24 L100 29 L122 25"/>
+      <path d="M22 24 L19 29"/>
+      <path d="M48 26 L45 30"/>
+      <path d="M76 27 L79 30"/>
+    </svg>
+  </div>
+
   <div class="embers" aria-hidden="true">
     <span class="ember" style="--x:4%;--s:3px;--d:11s;--delay:-2s;--dx:26px"></span>
     <span class="ember" style="--x:11%;--s:5px;--d:15s;--delay:-9s;--dx:-34px"></span>

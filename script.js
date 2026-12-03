@@ -2,10 +2,10 @@
    Garuda Puranam Court — Aparichit / Anniyan (2005) fan tribute
    Vanilla JavaScript. No frameworks, no external audio files, no backend.
 
-   1. Content (punishments, fictional cases, strings)
+   1. Content (punishments, roles, custom verdict builders, seeds, strings)
    2. Helpers (DOM, storage, text)
    3. Audio engine (Web Audio API synthesis)
-   4. Judgment engine (category + keyword mapping)
+   4. Judgment engine (target detection + multilingual intent mapping)
    5. UI (language, entry screen, form, verdict, recent log, ticker)
    ========================================================================== */
 
@@ -26,118 +26,37 @@
     muted: 'gpCourt.muted'
   };
 
-  var ENTRY_LINES = [
-    'PAAP KA GHADA BHAR CHUKA HAI...',
-    'WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.'
-  ];
+  /* The dramatic entry-screen headlines. The EN / HINGLISH toggle swaps the
+     script: cold English proclamation vs. Devanagari decree. */
+  var ENTRY_LINES = {
+    en: [
+      'KALIYUG HAS REACHED ITS FINAL STAGE...',
+      'WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.'
+    ],
+    hi: [
+      'कलयुग अपने अंतिम चरण पर पहुँच चुका है...',
+      'पाप का घड़ा भर चुका है...'
+    ]
+  };
+
+  var ENTRY_SR = {
+    en: 'Kaliyug has reached its final stage. When the law sleeps, Garuda Puranam awakens.',
+    hi: 'कलयुग अपने अंतिम चरण पर पहुँच चुका है... पाप का घड़ा भर चुका है...'
+  };
 
   /* The five Garuda Puranam punishments. "strong" keywords outweigh ordinary
      ones, and a multi-word phrase outweighs a single word. A trailing "*"
-     marks a stem that matches any ending. */
+     marks a stem that matches any ending. Keyword lists are multilingual:
+     Hinglish and pure Devanagari both feed the same engine. */
   var PUNISHMENTS = {
-    andhakupam: {
-      name: 'ANDHAKUPAM',
-      category: 'corruption',
-      epithet: { en: 'The Pit of Darkness', hi: 'Andhere ka Kuan' },
-      sentence: {
-        en: 'Crushed in darkness for blinding justice with greed',
-        hi: 'Lalach se nyaay ko andha karne ke liye andhere mein kuchal diya jayega'
-      },
-      monologue: {
-        en: [
-          'You took the price of a blind man\'s eyes and called it paperwork. When the law sleeps, the Garuda Puranam wakes. In Andhakupam your gold will not shine. It will only weigh you down.',
-          'Every file you "sped up" was someone\'s prayer. You sold the scales of justice and kept the change. Now the pit of darkness asks for its due, and it does not take cheques.',
-          'You ask me why I do this to you. I have only one question: was it you? The chair of trust became your counting table. Andhakupam is ready to count with you.'
-        ],
-        hi: [
-          'Tumne andhe ki aankh ka daam liya aur use "file work" keh diya. Jab kanoon sota hai, Garuda Puranam jaagta hai. Andhakupam mein tumhara sona chamkega nahi, sirf tumhe neeche kheenchega.',
-          'Har wo file jo tumne "jaldi" ki, woh kisi ki dua thi. Tumne nyaay ka taraju becha aur baki paise jeb mein rakhe. Ab andhere ka kuan apna hisab maang raha hai, aur woh cheque nahi leta.',
-          'Tum poochhte ho main aisa kyun kar raha hoon. Mera sirf ek sawaal hai: kya woh tum the? Bharose ki kursi tumhari ginti ki mez ban gayi. Andhakupam ab tumhare saath ginti karega.'
-        ]
-      },
-      strong: ['bribe*', 'ghoos', 'ghus', 'corrupt*', 'bhrashtachar', 'kickback', 'under the table', 'chai pani', 'hafta', 'extortion', 'vasooli', 'speed money', 'cut money'],
-      keywords: ['bribery', 'scam', 'tender', 'contract', 'commission', 'envelope', 'favour', 'favor', 'illegal', 'license', 'permit', 'ration card', 'sarkari', 'neta', 'officer', 'clerk', 'panchayat', 'clearance', 'red tape', 'paisa', 'paise']
-    },
-
-    kumbhipakam: {
-      name: 'KUMBHIPAKAM',
-      category: 'adulteration',
-      epithet: { en: 'The Cauldron of Scorching Oil', hi: 'Khaule Tel ka Kunda' },
-      sentence: {
-        en: 'Boiled in scorching oil for poisoning innocent lives',
-        hi: 'Nirdosh logon ki zindagi mein zehar gholne ke liye khaule tel mein khaulaya jayega'
-      },
-      monologue: {
-        en: [
-          'You mixed poison into a stranger\'s plate and called it business. The same oil that thickened your profit now remembers your name. Kumbhipakam has been waiting for you.',
-          'A child drank the medicine you watered down. A family ate the grain you stained. The cauldron of scorching oil is heated for those who feed on the trust of the helpless.',
-          'The label said "pure". The lab said otherwise. You traded the health of a thousand homes for one fat margin. Now the fire will collect its bill.'
-        ],
-        hi: [
-          'Tumne ajnabi ki thali mein zehar milaya aur use "vyapaar" keh diya. Jis tel se tumne apna munafa gaadha kiya, wahi tel ab tumhara naam yaad karega. Kumbhipakam tumhara intezaar kar raha hai.',
-          'Ek bacche ne tumhari patli dawa pi. Ek parivaar ne tumhara dagi anaaj khaya. Khaule tel ka kunda unhi ke liye hai jo bekasoor ka bharosa khate hain.',
-          'Label par likha tha "shuddh". Lab ne kuch aur kaha. Tumne hazar ghar ki sehat ek mote munafe ke badle bech di. Ab aag apna bill vasool karegi.'
-        ]
-      },
-      strong: ['adulterat*', 'spurious', 'substandard', 'poison*', 'zeher', 'fake medicine', 'fake drug', 'expired', 'duplicate', 'contaminated', 'toxic', 'doodh', 'medicine', 'dawa', 'syrup', 'tablet', 'pharmacy', 'kerosene'],
-      keywords: ['milk', 'food', 'grain', 'anaaj', 'ration', 'oil', 'tel', 'ghee', 'water', 'paani', 'chemical', 'urea', 'hospital', 'medical', 'drug', 'grocery', 'kirana', 'spices', 'masala', 'restaurant', 'hygiene', 'ration shop']
-    },
-
-    krimibhojanam: {
-      name: 'KRIMIBHOJANAM',
-      category: 'fraud',
-      epithet: { en: 'The Feast of Worms', hi: 'Keedon ki Dawat' },
-      sentence: {
-        en: 'Devoured by worms for feeding on the hard-earned money of the helpless',
-        hi: 'Bekasoor ki mehnat ki kamai khane ke liye keedo ka bhojan banoge'
-      },
-      monologue: {
-        en: [
-          'You promised returns and delivered ruin. The savings of widows and students slept in your ledger. Now the worms will dine on the one who dined on them.',
-          'You did not rob the rich. You robbed those who had only one envelope of hope. Krimibhojanam: the feast is over, and you are on the plate.',
-          'Your scheme was flawless, until the Garuda Puranam read it aloud. Every rupee you swallowed has grown a mouth. The worms are hungry.'
-        ],
-        hi: [
-          'Tumne munafe ka vaada kiya aur barbaadi di. Vidhwaon aur vidyarthiyon ki jamapoonji tumhari bahi mein so rahi thi. Ab wahi keede tumhe khayenge jo tumne unki kamai khayi.',
-          'Tumne ameer se nahi chura. Tumne unse chura jinke paas umeed ka sirf ek lifafa tha. Krimibhojanam: dawat khatam, aur ab tum plate par ho.',
-          'Tumhari scheme kamaal thi, jab tak Garuda Puranam ne use uchchaar karke na suna diya. Tumne jo rupaye nigal liye, ab un sab ke muh ho gaye hain. Keede bhooke hain.'
-        ]
-      },
-      strong: ['cheat*', 'fraud', 'scam', 'ponzi', 'chit fund', 'phishing', 'fake job', 'loan app', 'online fraud', 'cyber fraud', 'embezzle*', 'defraud*', 'thagi', 'dhokha', 'double money', 'doubling', 'jamapoonji'],
-      keywords: ['money', 'paisa', 'paise', 'rupee', 'rupaye', 'lakh', 'crore', 'investment', 'invest', 'deposit', 'savings', 'loan', 'udhaar', 'interest', 'vyaj', 'bank', 'credit card', 'debit card', 'upi', 'crypto', 'gambling', 'satta', 'matka', 'loot', 'forged', 'signature', 'documents', 'registry', 'property', 'recovery agent', 'returns']
-    },
-
-    vaitarani: {
-      name: 'VAITARANI',
-      category: 'negligence',
-      epithet: { en: 'The River of Filth and Fire', hi: 'Gande aur Aag ki Nadi' },
-      sentence: {
-        en: 'Drowned in a river of filth and fire for endangering innocent lives',
-        hi: 'Nirdosh logon ki jaan khatre mein daalne ke liye gande aur aag ki nadi mein doobna hoga'
-      },
-      monologue: {
-        en: [
-          'You saw the warning and chose to look away. The road you left broken, the signal you ignored, the bus you overloaded: every name is written on the water. Vaitarani will carry you across.',
-          'Safety was not your expense. It was your duty. You saved a few coins and spent other people\'s lives. Now the river of filth and fire wants its toll.',
-          'The light was red for a reason. You were the reason it was red. Cross the Vaitarani, and learn how it feels to stand on the other side of the barrier.'
-        ],
-        hi: [
-          'Tumne chetavani dekhi aur aankh pher li. Toota rasta, laal batti, over-loaded bus: har naam paani par likha hai. Vaitarani tumhe us paar le jayegi.',
-          'Safety tumhara kharcha nahi, tumhara farz tha. Tumne kuch sikke bachaye aur doosron ki jaan kharch ki. Ab gande aur aag ki nadi apna toll maang rahi hai.',
-          'Laal batti kisi kaam ke liye thi. Woh laal tumhari wajah se thi. Vaitarani paar karo, aur seekho doosri taraf khade hone ka dard.'
-        ]
-      },
-      strong: ['traffic', 'signal', 'red light', 'rash driving', 'drunk driving', 'accident', 'crash', 'hit and run', 'overload*', 'overspeed*', 'helmet', 'seat belt', 'negligen*', 'reckless', 'live wire', 'short circuit', 'pothole', 'manhole', 'stampede', 'collapse'],
-      keywords: ['road', 'sadak', 'driving', 'driver', 'vehicle', 'bus', 'truck', 'lorry', 'tempo', 'auto', 'bike', 'car', 'zebra', 'footpath', 'parking', 'challan', 'safety', 'danger', 'hazard', 'warning', 'fire', 'electric', 'construction', 'crane', 'scaffold', 'bridge', 'railway', 'train', 'factory', 'blast', 'gas cylinder', 'lift', 'elevator', 'schoolchildren', 'brake']
-    },
-
     asipatravanam: {
       name: 'ASIPATRAVANAM',
+      deva: 'असिपत्रवनम्',
       category: 'betrayal',
       epithet: { en: 'The Forest of Sword-Leaved Trees', hi: 'Talwar-Patte wala Van' },
       sentence: {
-        en: 'Slashed by sword-leafed trees for betraying trust and duty',
-        hi: 'Bharosa aur farz ko thukrane ke liye talwar-patton wale pedon se kaata jayega'
+        en: 'Slashed by sword-leafed trees for betraying trust, duty and the voters\u2019 promise',
+        hi: 'Bharosa, farz aur mata-vota ka vaada thukrane ke liye talwar-patton wale pedon se kaata jayega'
       },
       monologue: {
         en: [
@@ -151,22 +70,273 @@
           'Jab sabse zyada zaroorat thi, tab tum chal diye. Jinhe tumne chhoda, woh aaj bhi andhere mein tumhara intezaar kar rahe hain. Talwar-patte wale ped dhairya rakhte hain, aur kabhi nahi bhoolte.'
         ]
       },
-      strong: ['betray*', 'bharosa', 'vishwasghaat', 'backstab', 'disloyal', 'abandon*', 'walked away', 'left behind', 'neglect of duty', 'cheated on', 'extra marital', 'affair', 'orphan', 'old parents', 'confidential', 'leak'],
-      keywords: ['trust', 'duty', 'farz', 'promise', 'vaada', 'oath', 'responsibility', 'guardian', 'teacher', 'doctor', 'nurse', 'police', 'watchman', 'guard', 'parent', 'father', 'mother', 'friend', 'dost', 'partner', 'spouse', 'husband', 'wife', 'refused', 'ignored', 'asylum', 'shelter', 'ngo', 'volunteer', 'secret']
+      /* Betrayal, ghosting, plan-canceling, lies — and fake election promises. */
+      strong: ['dhok*', 'vishwasghaat', 'betray*', 'jhoot*', 'lie', 'lying', 'lied', 'ghost*', 'chunav', 'chunaav', 'election*', 'vote*', 'vaad*', 'wada*', 'promise*', 'manifesto', 'bhashan', 'विश्वासघात', 'झूठ*', 'चुनाव', 'वाद*', 'धोख*', 'बेवफा'],
+      keywords: ['cheat', 'cheated', 'cheating', 'ghosting', 'ignor*', 'cancel*', 'reply', 'block*', 'unfollow', 'left', 'chhod*', 'todo', 'farzi', 'fake', 'promised', 'thokra', 'बेवादा']
+    },
+
+    andhakupam: {
+      name: 'ANDHAKUPAM',
+      deva: 'अन्धकूपम्',
+      category: 'corruption',
+      epithet: { en: 'The Pit of Darkness', hi: 'Andhere ka Kuan' },
+      sentence: {
+        en: 'Crushed in darkness for blinding justice with greed and swallowing the people\u2019s money',
+        hi: 'Nyaay ko lalach se andha karke aur praja ka dhan nigal kar andhere mein kuchal diya jayega'
+      },
+      monologue: {
+        en: [
+          'You took the price of a blind man\u2019s eyes and called it paperwork. When the law sleeps, the Garuda Puranam wakes. In Andhakupam your gold will not shine. It will only weigh you down.',
+          'Every file you "sped up" was someone\u2019s prayer. You sold the scales of justice and kept the change. Now the pit of darkness asks for its due, and it does not take cheques.',
+          'You ask me why I do this to you. I have only one question: was it you? The chair of trust became your counting table. Andhakupam is ready to count with you.'
+        ],
+        hi: [
+          'Tumne andhe ki aankh ka daam liya aur use "file work" keh diya. Jab kanoon sota hai, Garuda Puranam jaagta hai. Andhakupam mein tumhara sona chamkega nahi, sirf tumhe neeche kheenchega.',
+          'Har wo file jo tumne "jaldi" ki, woh kisi ki dua thi. Tumne nyaay ka taraju becha aur baki paise jeb mein rakhe. Ab andhere ka kuan apna hisab maang raha hai, aur woh cheque nahi leta.',
+          'Tum poochhte ho main aisa kyun kar raha hoon. Mera sirf ek sawaal hai: kya woh tum the? Bharose ki kursi tumhari ginti ki mez ban gayi. Andhakupam ab tumhare saath ginti karega.'
+        ]
+      },
+      /* Bribery, corruption, unpaid loans, scams, public fund / tax / tender loot. */
+      strong: ['rishwat', 'bribe*', 'ghotal*', 'corrupt*', 'chor*', 'scam*', 'fraud*', 'ponzi', 'hafta', 'commission*', 'ghoos', 'bhrashtachar', 'extort*', 'blackmail', 'dhakki', 'unpaid', 'default*', 'रिश्वत', 'घोटाल*', 'कमीशन', 'चोर*', 'भ्रष्टाचार'],
+      keywords: ['pais*', 'rupay*', 'lakh', 'crore', 'udhaar', 'udhar', 'karz', 'debt', 'loan*', 'tax*', 'budget', 'tender*', 'contract*', 'fund*', 'envelope', 'lifafa', 'money', 'speed money', 'under the table', 'chai pani', 'illegal']
+    },
+
+    kumbhipakam: {
+      name: 'KUMBHIPAKAM',
+      deva: 'कुम्भीपाकम्',
+      category: 'health',
+      epithet: { en: 'The Cauldron of Scorching Oil', hi: 'Khaule Tel ka Kunda' },
+      sentence: {
+        en: 'Boiled in scorching oil for poisoning innocent lives',
+        hi: 'Nirdosh logon ki zindagi mein zehar gholne ke liye khaule tel mein khaulaya jayega'
+      },
+      monologue: {
+        en: [
+          'You mixed poison into a stranger\u2019s plate and called it business. The same oil that thickened your profit now remembers your name. Kumbhipakam has been waiting for you.',
+          'A child drank the medicine you watered down. A family ate the grain you stained. The cauldron of scorching oil is heated for those who feed on the trust of the helpless.',
+          'The label said "pure". The lab said otherwise. You traded the health of a thousand homes for one fat margin. Now the fire will collect its bill.'
+        ],
+        hi: [
+          'Tumne ajnabi ki thali mein zehar milaya aur use "vyapaar" keh diya. Jis tel se tumne apna munafa gaadha kiya, wahi tel ab tumhara naam yaad karega. Kumbhipakam tumhara intezaar kar raha hai.',
+          'Ek bacche ne tumhari patli dawa pi. Ek parivaar ne tumhara dagi anaaj khaya. Khaule tel ka kunda unhi ke liye hai jo bekasoor ka bharosa khate hain.',
+          'Label par likha tha "shuddh". Lab ne kuch aur kaha. Tumne hazar ghar ki sehat ek mote munafe ke badle bech di. Ab aag apna bill vasool karegi.'
+        ]
+      },
+      /* Food / medicine adulteration, expired goods, health negligence. */
+      strong: ['milawat*', 'nakli*', 'adulterat*', 'spurious', 'substandard', 'expir*', 'poison*', 'zeher', 'zehar', 'contaminat*', 'toxic', 'fake medicine', 'fake drug', 'मिलावट*', 'नकली*', 'ज़हरीला'],
+      keywords: ['khana', 'khaana', 'khane', 'food', 'dawai', 'dawa*', 'medicine', 'medical', 'syrup', 'tablet', 'goli', 'doodh', 'milk', 'tel', 'oil', 'ghee', 'chawal', 'rice', 'anaaj', 'ration', 'dhaba', 'restaurant', 'hotel', 'canteen', 'nashta', 'tiffin', 'bimaari', 'bimari', 'disease', 'health', 'sehat', 'swasthya', 'pet', 'stomach', 'pait', 'kerosene', 'chemical', 'urea']
+    },
+
+    vaitarani: {
+      name: 'VAITARANI',
+      deva: 'वैतरणी',
+      category: 'civic',
+      epithet: { en: 'The River of Filth and Fire', hi: 'Gande aur Aag ki Nadi' },
+      sentence: {
+        en: 'Drowned in a river of filth and fire for endangering innocent lives',
+        hi: 'Nirdosh logon ki jaan khatre mein daalne ke liye gande aur aag ki nadi mein doobna hoga'
+      },
+      monologue: {
+        en: [
+          'You saw the warning and chose to look away. The road you left broken, the signal you ignored, the bus you overloaded: every name is written on the water. Vaitarani will carry you across.',
+          'Safety was not your expense. It was your duty. You saved a few coins and spent other people\u2019s lives. Now the river of filth and fire wants its toll.',
+          'The light was red for a reason. You were the reason it was red. Cross the Vaitarani, and learn how it feels to stand on the other side of the barrier.'
+        ],
+        hi: [
+          'Tumne chetavani dekhi aur aankh pher li. Toota rasta, laal batti, over-loaded bus: har naam paani par likha hai. Vaitarani tumhe us paar le jayegi.',
+          'Safety tumhara kharcha nahi, tumhara farz tha. Tumne kuch sikke bachaye aur doosron ki jaan kharch ki. Ab gande aur aag ki nadi apna toll maang rahi hai.',
+          'Laal batti kisi kaam ke liye thi. Woh laal tumhari wajah se thi. Vaitarani paar karo, aur seekho doosri taraf khade hone ka dard.'
+        ]
+      },
+      /* Laziness, procrastination, traffic violations, civic neglect:
+         broken roads, potholes, water, electricity, broken hospitals/schools. */
+      strong: ['alas*', 'aals*', 'lazy', 'laziness', 'procrastin*', 'traffic', 'signal', 'red light', 'rash driving', 'drunk driving', 'accident', 'crash', 'hit and run', 'overload*', 'overspeed*', 'helmet', 'seat belt', 'live wire', 'short circuit', 'pothole*', 'gaddh*', 'gaadh*', 'manhole', 'stampede', 'collapse', 'kachra', 'bijli', 'सड़क', 'गड्ढ*', 'बिजली', 'आलस*'],
+      keywords: ['padhai', 'exam', 'exams', 'late', 'timepass', 'sust', 'tapri', 'delay*', 'road*', 'sadak*', 'rasta', 'raasta', 'paani', 'pani', 'water', 'school*', 'hospital*', 'college', 'naali', 'drain', 'sewer', 'gutter', 'street light', 'streetlight', 'light', 'lights', 'power cut', 'load shedding', 'safai', 'cleanliness', 'broken', 'toota', 'tuta', 'jam', 'footpath', 'parking', 'challan', 'safety', 'danger', 'hazard', 'driving', 'driver', 'vehicle', 'bus', 'truck', 'lorry', 'tempo', 'auto', 'brake', 'construction', 'bridge', 'railway', 'train', 'factory', 'lift', 'elevator', 'पानी', 'कचरा', 'सड़क*', 'रास्ता', 'अस्पताल', 'स्कूल', 'सफाई']
+    },
+
+    krimibhojanam: {
+      name: 'KRIMIBHOJANAM',
+      deva: 'कृमिभोजनम्',
+      category: 'harassment',
+      epithet: { en: 'The Feast of Worms', hi: 'Keedon ki Dawat' },
+      sentence: {
+        en: 'Devoured by worms for feasting on the weak with words and threats',
+        hi: 'Kamzor par shabdon aur dhamkiyon se daawat karne ke liye keedon ka bhojan banoge'
+      },
+      monologue: {
+        en: [
+          'You thought the weak would vanish like morning fog. They did not. Krimibhojanam keeps its feasts for those who dined on the defenceless, and the worms always arrive on time.',
+          'Insults in public, threats in private — you collected fear like rent. Now the worms collect you, rupee by rupee, word by word.',
+          'The tongue is a small member with a large hell. You fed it the weak, and now it will feed the worms with you.'
+        ],
+        hi: [
+          'Tumne socha kamzor subah ki kohre ki tarah udd jayenge. Woh nahi uddhe. Krimibhojanam apni dawat unke liye rakhta hai jinhone bekasoor par daawat ki — aur keede hamesha time par aate hain.',
+          'Public mein beizzati, private mein dhamki — tum dar ka kiraya vasool karte the. Ab keede tumse vasool lenge, shabd-dar-shabd.',
+          'Jeebh ek chhota ang hai, uska narak bada hai. Tumne use kamzor khilaya, ab woh keedon ko tumhare saath khilayega.'
+        ]
+      },
+      /* Bullying, verbal abuse, threats, harassing the weak. */
+      strong: ['gaali*', 'gaalian', 'bully*', 'pareshan', 'pereshan', 'insult*', 'beizzati', 'threat*', 'dhamki*', 'harass*', 'taana*', 'taunt*', 'tease*', 'mock*', 'dominat*', 'torture*', 'intimidat*', 'धमकी*', 'गाली*', 'गालीं', 'परेशान', 'अपमान*'],
+      keywords: ['gali', 'abuse', 'abusive', 'weak', 'kamzor', 'kamzori', 'baccha', 'bacchon', 'bacche', 'child', 'children', 'ragging', 'fear', 'scare*', 'darr', 'dar', 'sharam*', 'apman*', 'badnaami', 'badtameez', 'तंग', 'कमज़ोर']
     }
   };
 
-  var PUNISHMENT_IDS = ['andhakupam', 'kumbhipakam', 'krimibhojanam', 'vaitarani', 'asipatravanam'];
+  var PUNISHMENT_IDS = ['asipatravanam', 'andhakupam', 'kumbhipakam', 'vaitarani', 'krimibhojanam'];
 
-  var CATEGORY_TO_PUNISHMENT = {
-    corruption: 'andhakupam',
-    adulteration: 'kumbhipakam',
-    fraud: 'krimibhojanam',
-    negligence: 'vaitarani',
-    betrayal: 'asipatravanam'
+  /* Direct addresses for the verdict decree line. Political satires stay
+     strictly inside the mythological register — karma, conscience, the
+     Puranam\u2019s realms — never real-world harm. */
+  var POL_ADDR_HI = ['Satta ke nashe mein doobe', 'Janta ka haq maarne wale', 'Gaddi ke nashe mein doobe'];
+  var POL_ADDR_EN = ['You, drunk on the wine of satta', 'You, who sold the people\u2019s trust for a handful of votes', 'You, fat with public money'];
+
+  /* Everyday roles and political / public roles the court can name.
+     "words" feed detection (Hinglish + Devanagari), "display" labels the
+     Target row, "voc" is the direct address used inside monologues. */
+  var ROLE_DEFS = [
+    { key: 'neta', political: true, display: { en: 'Neta ji', hi: 'Neta ji' }, voc: { en: 'Neta ji', hi: 'Neta ji' },
+      words: ['neta', 'neeta', 'netaji', 'नेता', 'नेताजी'] },
+    { key: 'politician', political: true, display: { en: 'Neta ji', hi: 'Neta ji' }, voc: { en: 'Neta ji', hi: 'Neta ji' },
+      words: ['politician', 'rajneeta', 'rajneta', 'राजनेता'] },
+    { key: 'minister', political: true, display: { en: 'Mantri ji', hi: 'Mantri ji' }, voc: { en: 'Mantri ji', hi: 'Mantri ji' },
+      words: ['minister', 'mantri', 'मंत्री'] },
+    { key: 'mla', political: true, display: { en: 'MLA ji', hi: 'MLA ji' }, voc: { en: 'MLA ji', hi: 'MLA ji' },
+      words: ['mla', 'vidhayak', 'विधायक'] },
+    { key: 'mp', political: true, display: { en: 'MP ji', hi: 'MP ji' }, voc: { en: 'MP ji', hi: 'MP ji' },
+      words: ['mp', 'sansad', 'saansad', 'सांसद'] },
+    { key: 'sarkar', political: true, display: { en: 'The Sarkar', hi: 'Sarkar' }, voc: { en: 'Sarkar', hi: 'Sarkar' },
+      words: ['sarkar', 'government', 'सरकार'] },
+    { key: 'pradhan', political: true, display: { en: 'Pradhan ji', hi: 'Pradhan ji' }, voc: { en: 'Pradhan ji', hi: 'Pradhan ji' },
+      words: ['pradhan', 'sarpanch', 'pramukh', 'adhyaksh', 'प्रधान', 'सर्वपंच', 'अध्यक्ष'] },
+    { key: 'parishad', political: true, display: { en: 'The Parishad', hi: 'Parishad' }, voc: { en: 'Parishad', hi: 'Parishad' },
+      words: ['parishad', 'parshad', 'corporator', 'परिषद'] },
+    { key: 'dost', display: { en: 'Your Friend', hi: 'Tera Dost' }, voc: { en: 'Friend', hi: 'Dost' },
+      words: ['dost', 'dosto', 'friend', 'friends', 'yaar', 'yaaron', 'sakha', 'दोस्त', 'दोस्तों'] },
+    { key: 'boss', display: { en: 'Your Boss', hi: 'Tera Boss' }, voc: { en: 'Boss', hi: 'Boss' },
+      words: ['boss', 'malik', 'manager'] },
+    { key: 'officer', display: { en: 'The Officer', hi: 'Officer Sahab' }, voc: { en: 'Officer', hi: 'Officer Sahab' },
+      words: ['officer', 'afsar', 'clerk', 'inspector', 'अफसर', 'नोकर'] },
+    { key: 'dukandar', display: { en: 'The Shopkeeper', hi: 'Dukandar ji' }, voc: { en: 'Shopkeeper', hi: 'Dukandar ji' },
+      words: ['dukandar', 'shopkeeper', 'vendor', 'seller', 'theledar', 'दुकानदार'] },
+    { key: 'ex', display: { en: 'Your Ex', hi: 'Teri Ex' }, voc: { en: 'Ex', hi: 'Ex' },
+      words: ['ex', 'exbf', 'exgf'] },
+    { key: 'neighbor', display: { en: 'The Neighbour', hi: 'Padosi' }, voc: { en: 'Neighbour', hi: 'Padosi' },
+      words: ['neighbor', 'neighbour', 'padosi', 'parosi', 'paros', 'पड़ोसी'] },
+    { key: 'chowkidar', display: { en: 'The Watchman', hi: 'Chowkidar' }, voc: { en: 'Watchman', hi: 'Chowkidar' },
+      words: ['chowkidar', 'watchman', 'guard', 'चौकीदार'] },
+    { key: 'doctor', display: { en: 'The Doctor', hi: 'Doctor Sahab' }, voc: { en: 'Doctor', hi: 'Doctor Sahab' },
+      words: ['doctor', 'daktar', 'vaidya', 'डॉक्टर'] },
+    { key: 'landlord', display: { en: 'The Landlord', hi: 'Makan Malik' }, voc: { en: 'Landlord', hi: 'Makan Malik' },
+      words: ['landlord', 'makanmalik', 'gharmalik', 'मकानमालिक'] }
+  ];
+
+  var ROLE_BY_KEY = {};
+  ROLE_DEFS.forEach(function (role) { ROLE_BY_KEY[role.key] = role; });
+
+  /* Custom verdict sentence builders: one dramatic monologue per hell, per
+     language, each woven from the detected target (c.t), the quoted offence
+     (c.o) and whether the sinner sits on a political gaddi (c.pol). */
+  var MONOLOGUES = {
+    asipatravanam: {
+      en: [
+        function (c) { return c.o + ' — those are your own words, ' + c.t + ', and Chitragupta has already inked them. In Asipatravanam every leaf is a blade, and blades remember promises far better than people remember them.'; },
+        function (c) {
+          return c.pol
+            ? 'You mounted the stage, scattered free promises like flower petals, and rode home on the votes you collected. The voters slept, ' + c.t + ', but the Garuda Puranam does not sleep: ' + c.o + ' — your own words, read aloud in a forest of sword-leaves that is growing impatient.'
+            : c.o + ' — that is how you filed a human heart under "irrelevant". Trust is not a receipt you can tear up, ' + c.t + '. In Asipatravanam the leaves fall in only one direction: towards the one who broke the oath.';
+        },
+        function (c) { return 'Yama\u2019s messengers read your file twice — first for ' + c.o + ', and then for the silence that followed it. ' + c.t + ', the canopy of sword-leaves has opened for a grievance written this clearly. Walk carefully.'; },
+        function (c) { return 'A promise is a seed. You planted yours in salt and called the failure a joke, ' + c.t + '. ' + c.o + ' — the court heard it, and now the forest of sword-leaves will grow its only crop: the truth, cut clean, again and again.'; }
+      ],
+      hi: [
+        function (c) { return c.o + ' — yeh tumhare hi shabd the, ' + c.t + ', aur Chitrugupta ne inhe sunehre aksharon mein likh liya. Asipatravanam mein har patta ek talwar hai, aur talwarein tute waadon ko insaan se kai guna behtar yaad rakhti hain.'; },
+        function (c) {
+          return c.pol
+            ? c.t + ', stage par khade hokar muft ke vaade baante, aur vote lekar ghar ko pahunche. Janata soyi, lekin Garuda Puranam nahi sota — ' + c.o + ' tumhara apna hi kiya hua hisab tha, aur talwar-patton ka van ne use do baar padh liya.'
+            : c.o + ' — yahi tumhara apradh hai. Tumne kisi ke bharose ka kagaz phaadkar jeb mein rakh liya. Bharosa receipt nahi hota ki phaadke fenka jaye, ' + c.t + '. Asipatravanam mein patte ek hi disha mein gorte hain — us par jisne kasam toda.';
+        },
+        function (c) { return 'Yamadoot ne tumhari file do baar padhi — pehli baar ' + c.o + ', aur dusri baar us khamoshi ke liye jo us ke baad aayi. ' + c.t + ', talwar-patton ka van apni chhaon mein bula raha hai. Savdhan chalna.'; },
+        function (c) { return 'Vaada ek beej hota hai. Tumne use namak ki zameen mein boyaa aur sookhe ped ko kismat keh diya, ' + c.t + '. ' + c.o + ' — adalat ne use sun liya, aur ab talwar-patton ka van ek hi fasal dega: sacchai, saaf kati hui, baar-baar.'; }
+      ]
+    },
+
+    andhakupam: {
+      en: [
+        function (c) { return c.o + ' — the ledger of the Puranam has no column for "adjustments", ' + c.t + '. What you swallowed will now choke the hand that swallowed it. Andhakupam counts, ' + c.t + ', and it always counts double.'; },
+        function (c) {
+          return c.pol
+            ? 'The public fund was someone\u2019s harvest, someone\u2019s surgery, someone\u2019s school bag — and you turned it into a weekend villa, ' + c.t + '. ' + c.o + ' — in the Pit of Darkness even your gold will beg to be spent on torchlight for you.'
+            : 'You priced a file, a signature, a queue — you sold justice in the dark, ' + c.t + '. ' + c.o + ' — Andhakupam is patient: it will return every coin with interest, and it pays only in darkness.';
+        },
+        function (c) { return 'Chitragupta did not need an auditor; your own envelope confessed. ' + c.t + ', ' + c.o + ' — the Pit of Darkness is deep, and the rope you threw down is braided from receipts.'; },
+        function (c) { return 'Money taken in daylight comes back in darkness. You lent, you looted, you kept it "for processing", ' + c.t + '. ' + c.o + ' — and now the pit wants a repayment plan denominated in centuries.'; }
+      ],
+      hi: [
+        function (c) { return c.o + ' — Puranam ki bahi mein "adjustment" ka koi column nahi hota, ' + c.t + '. Jo tumne nigla, ab wahi nigalne wala haath ghutega. Andhakupam ginti karta hai — aur woh hamesha dugni ginti karta hai.'; },
+        function (c) {
+          return c.pol
+            ? 'Lok paisa kisi ki fasal thi, kisi ka operation thi, kisi ka school bag tha — aur tumne use weekend ka bungalow bana diya, ' + c.t + '. ' + c.o + ' — andhere ke kuan mein tumhara sona bhi ab chhirak maangega.'
+            : 'Tumne file ki keemat ki, signature ki, line ki — nyaay ko andhere mein bech diya, ' + c.t + '. ' + c.o + ' — Andhakupam dhairya rakhta hai: har sikka byaj ke saath wapas aayega, aur uska bhugtan sirf andhere mein hoga.';
+        },
+        function (c) { return 'Chitrugupta ko auditor ki zaroorat nahi padi; tumhara apna lifafa iqrar kar gaya. ' + c.t + ', ' + c.o + ' — andhere ka kuan gehra hai, aur usse niche phenki rassi rasidon se bunee gayi hai.'; },
+        function (c) { return 'Din mein liya gaya paisa raat mein chukata hai. Tum ne udhaar diya, loot liya, "processing ke liye rakh liya", ' + c.t + '. ' + c.o + ' — aur ab kuan sadiyon mein utarne wale repayment plan ki maang kar raha hai.'; }
+      ]
+    },
+
+    kumbhipakam: {
+      en: [
+        function (c) { return c.o + ' — you served that to the hungry and called it profit, ' + c.t + '. The cauldron of scorching oil remembers every plate you watered down. Kumbhipakam is already at boiling point.'; },
+        function (c) { return 'The label said pure. The lab said poison. The family said nothing, because by then it was too late. ' + c.t + ', ' + c.o + ' — health was never your product; it was your duty.'; },
+        function (c) { return 'A child\u2019s stomach is not your margin. An old woman\u2019s plate is not your ledger. ' + c.t + ', you cooked with the wrong fire: ' + c.o + ' — the oil you saved in the pot will now cook you.'; },
+        function (c) { return 'Adulteration is a slow poison with a shop address. ' + c.t + ', the cauldron does not check invoices — it checks souls. ' + c.o + ' — step in; the oil has been waiting.'; }
+      ],
+      hi: [
+        function (c) { return c.o + ' — bhookhon ko yahi pakashaya bana kar tumne munafa kaha, ' + c.t + '. Khaule tel ka kunda har us thali ko yaad karta hai jisme tumne paani milaya. Kumbhipakam pehle hi ubal raha hai.'; },
+        function (c) { return 'Label par likha tha shuddh. Lab ne kaha zeher. Parivaar ne kuch kaha nahi, kyunki tab tak bahut der ho chuki thi. ' + c.t + ', ' + c.o + ' — sehat tumhara product nahi thi, tumhara farz thi.'; },
+        function (c) { return 'Bachche ka pet tumhara margin nahi hota. Budhiya ki thali tumhari bahi nahi hoti. ' + c.t + ', tumne galat aag se pakaya: ' + c.o + ' — jo tel tumne kande mein bachaya, ab wahi tel tumhe pakega.'; },
+        function (c) { return 'Milawat ek dhima zeher hai jiska dukan par pata hota hai. ' + c.t + ', kunda invoice nahi dekhta — sirf aatma dekhta hai. ' + c.o + ' — andar aao; tel intezaar kar raha hai.'; }
+      ]
+    },
+
+    vaitarani: {
+      en: [
+        function (c) { return c.o + ' — the river does not argue, ' + c.t + '. It only carries. Every broken road, every ignored tap, every lazily kept promise of service flows into Vaitarani, and now the river has your name written in it.'; },
+        function (c) {
+          return c.pol
+            ? 'The budget line said development. The ground said dust. The ward said wait, ' + c.t + ', and you billed their patience as empty air. ' + c.o + ' — Vaitarani\u2019s water is rising, and it does not accept excuses as toll.'
+            : 'You were the duty, and you became the delay. ' + c.t + ', the citizens stood in the queue of your laziness, and the queue grew into a river. ' + c.o + ' — cross it, barefoot, in the dark.';
+        },
+        function (c) { return 'Civic sense is not a decoration. It is plumbing, it is tar, it is street lights and clean water, ' + c.t + '. You skipped all of it, and ' + c.o + ' — now the river of filth and fire will give you a guided tour, with no exit.'; },
+        function (c) { return 'Every gaddha you walked past is a mouth opening in the dark. ' + c.t + ', Vaitarani collects all of them at once — ' + c.o + ' — and on the other bank no one accepts complaints.'; }
+      ],
+      hi: [
+        function (c) { return c.o + ' — nadi bahas nahi karti, ' + c.t + '. Woh sirf le jaati hai. Toota rasta, ignore kiya gaya nal, aalsi mein taanga gayi har zimmedari — sab Vaitarani mein beha, aur ab us nadi mein tumhara naam likha hai.'; },
+        function (c) {
+          return c.pol
+            ? 'Budget line mein vikas likha tha. Zameen par dhool likhi thi. Ward ne "baad mein" likha tha, ' + c.t + ', aur tumne unki raahein hawa mein udane ka bill bheja. ' + c.o + ' — Vaitarani ka paani badh raha hai, aur woh bahane toll nahi leta.'
+            : 'Tum zimmedari the aur deri ban gaye. ' + c.t + ', nagrik tumhari aalsi ki line mein khade the, aur woh line ab nadi ban gayi. ' + c.o + ' — usse paar karo, nange paon, andhere mein.';
+        },
+        function (c) { return 'Saudaryya ek sajawat nahi hai. Woh nal hai, taar hai, street light hai, safai hai, ' + c.t + '. Tumne sab chhoda, aur ' + c.o + ' — ab gande aur aag ki nadi guided tour degi, bina exit.'; },
+        function (c) { return 'Har woh gaddha jisse tum nikal gaye, andhere mein ek khula muh hai. ' + c.t + ', Vaitarani sab ek saath vasool karegi — ' + c.o + ' — aur us paar koi shikayat nahi sunta.'; }
+      ]
+    },
+
+    krimibhojanam: {
+      en: [
+        function (c) { return c.o + ' — strength was never a license to hunt, ' + c.t + '. Krimibhojanam serves its feast to those who feasted on the feeble: the worms arrive on schedule, and they begin with the loudest heart.'; },
+        function (c) { return 'Words were cheaper than swords, so you chose words: insults in public, threats in private, ' + c.t + '. ' + c.o + ' — the Puranam agrees; the tongue deserves its own hell. Krimibhojanam is booked, and the worms have reserved their table.'; },
+        function (c) { return 'You bullied the ones who could not bully back. That is not power, ' + c.t + ', that is appetite. ' + c.o + ' — in the Feast of Worms, appetite is the first course.'; },
+        function (c) { return 'Every gaali you threw was a stone aimed at a shadow — and the shadow was a person. ' + c.t + ', Chitragupta\u2019s ledger writes stones as stones. ' + c.o + ' — the worms will read it aloud at dinner.'; }
+      ],
+      hi: [
+        function (c) { return c.o + ' — tumne socha kamzor cheeni ki tarah pighal jayenge? ' + c.t + ', taakat shikar karne ki ijajat nahi hoti. Krimibhojanam par unhi ke liye dawat lagti hai jinhone kamzor par daawat ki: keede time par aate hain, aur shuruaat hoti hai sabse shor wale dil se.'; },
+        function (c) { return 'Shabd talwar se saste the, isliye tumne shabd chune: public mein beizzati, private mein dhamki, ' + c.t + '. ' + c.o + ' — Puranam ko yahi pasand; jeebh ka apna narak banta hai. Krimibhojanam book ho chuka, keedon ne apni table reserve kar li hai.'; },
+        function (c) { return 'Tumne un par tang padi jo tang nahi kar sakte the. Woh taakat nahi, ' + c.t + ', woh bhookh hai. ' + c.o + ' — keedon ki dawat mein bhookh sabse pehle apna hi khud ko khati hai.'; },
+        function (c) { return 'Har gaali ek patthar thi jo tumne chhaon par phenka — aur woh chhaon ek insaan thi. ' + c.t + ', Chitrugupta ki bahi pattharon ko patthar hi likhti hai. ' + c.o + ' — keede usse dinner par zor se padhenge.'; }
+      ]
+    }
   };
 
-  /* Fictional cases for the ticker and the "load a sample" button. */
+  /* Fictional cases for the ticker and the seed register. */
   var SEED_CASES = [
     { id: 'GP-2026-0107', offender: 'The Toll Booth Ghost', punishment: 'andhakupam',
       en: 'collected a toll for a road that was never built',
@@ -174,9 +344,9 @@
     { id: 'GP-2026-0219', offender: 'Ration Shop No. 13', punishment: 'kumbhipakam',
       en: 'mixed husk into the village grain quota',
       hi: 'gaon ke anaaj mein bhoosa milaya' },
-    { id: 'GP-2026-0342', offender: 'The Double-Your-Money Yogi', punishment: 'krimibhojanam',
-      en: 'promised to double the savings, then vanished',
-      hi: 'jamapoonji dugni karne ka vaada karke gayab ho gaya' },
+    { id: 'GP-2026-0342', offender: 'The Election Promise Merchant', punishment: 'asipatravanam',
+      en: 'sold the same road on every stage and delivered none',
+      hi: 'har stage par wahi sadak bechi, ek bhi poori nahi ki' },
     { id: 'GP-2026-0488', offender: 'The Midnight Signal Jumper', punishment: 'vaitarani',
       en: 'ran three red lights with a bus full of schoolchildren',
       hi: 'school bacchon se bhari bus lekar teen laal battiyan paar ki' },
@@ -189,7 +359,7 @@
     { id: 'GP-2026-0704', offender: 'The Syrup Baron', punishment: 'kumbhipakam',
       en: 'sold expired cough syrup under a fresh label',
       hi: 'naya label lagakar expired cough syrup becha' },
-    { id: 'GP-2026-0812', offender: 'The Loan App Sahib', punishment: 'krimibhojanam',
+    { id: 'GP-2026-0812', offender: 'The Loan App Sahib', punishment: 'andhakupam',
       en: 'trapped students in a loan that never ended',
       hi: 'vidyarthiyon ko kabhi na khatam hone wale loan mein phansaya' },
     { id: 'GP-2026-0937', offender: 'The Overloaded Tempo', punishment: 'vaitarani',
@@ -197,28 +367,35 @@
       hi: 'barah ki jagah chaalis logon ko tempo mein bithaya' },
     { id: 'GP-2026-1046', offender: 'The Two-Faced Partner', punishment: 'asipatravanam',
       en: 'sold the shop his friend had trusted him with',
-      hi: 'dost ke bharose wali dukaan hi bech di' }
+      hi: 'dost ke bharose wali dukaan hi bech di' },
+    { id: 'GP-2026-1155', offender: 'The Gali-Gaali Overlord', punishment: 'krimibhojanam',
+      en: 'lived to insult the weak and threaten the quiet',
+      hi: 'kamzor ki beizzati aur khamosh ki dhamki mein raha' },
+    { id: 'GP-2026-1266', offender: 'The Pothole King', punishment: 'vaitarani',
+      en: 'billed the city for roads and left the gaddhas as his gift',
+      hi: 'shehar se raaston ka bill liya aur toote gaddhe tohfe mein diye' }
   ];
 
+  /* Free-form sample complaints — no dropdowns, no rigid fields. */
   var SAMPLES = [
-    { offender: 'The Toll Booth Ghost', category: 'corruption',
-      en: 'He waved every overloaded truck through the toll for an envelope under the table, and pocketed the road repair fund.',
-      hi: 'Usne har overloaded truck ko toll se bina roke nikalne ke liye table ke neeche lifafa liya, aur sadak marammat ka paisa jeb mein rakha.' },
-    { offender: 'Ration Shop No. 13', category: 'adulteration',
-      en: 'They mixed husk and sand into the village grain quota and sold the real grain in the city.',
-      hi: 'Unhone gaon ke anaaj mein bhoosa aur ret milaya, aur asli anaaj shehar mein bech diya.' },
-    { offender: 'The Double-Your-Money Yogi', category: 'fraud',
-      en: 'He promised to double the savings of students and widows, then vanished with every deposit.',
-      hi: 'Usne vidyarthiyon aur vidhwaon ki jamapoonji dugni karne ka vaada kiya, aur saara deposit lekar gayab ho gaya.' },
-    { offender: 'The Midnight Signal Jumper', category: 'negligence',
-      en: 'He drove a bus full of schoolchildren through three red lights without touching the brakes.',
-      hi: 'Usne school bacchon se bhari bus teen laal battiyan paar karayi, bina brake chhue.' },
-    { offender: 'The Absent Watchman', category: 'betrayal',
-      en: 'He locked the hospital gate and went home while the ward was under his care.',
-      hi: 'Ward uske bharose tha, phir bhi usne hospital ka gate taala lagakar ghar chala gaya.' },
-    { offender: 'The Friendly Broker', category: 'auto',
-      en: 'He sold the same flat to three families and quietly took a cut from each of them.',
-      hi: 'Usne ek hi flat teen parivaaron ko becha aur har ek se chupchaap commission liya.' }
+    { text: 'Mera dost Rohan har baar last moment par plan cancel kar deta hai, aur uske baad reply tak nahi karta.' },
+    { text: 'Neta ji ne election mein sadak banwane aur paani dilwane ka vaada kiya, vote liya, aur manifesto bhi jhootha nikla — aaj bhi kuch nahi hua.' },
+    { text: 'Sarkari officer ne file clear karne ke liye rishwat maangi. Mana karne par usne mera kaam jaan-boojh kar mahino tak roak diya.' },
+    { text: 'Dhaba ke khane mein lagataar milawat milti hai. Kal subah doodh kharab nikla aur poore parivaar ki tabiyat kharab ho gayi.' },
+    { text: 'Hamari sadak par mahino se gaddhe bhare pade hain, school jaane wale bacche roz kharab raste se guzarte hain, aur naala bhi soch gaya hai.' },
+    { text: 'Mera padosi roz chhote bacchon aur budhon ko gaaliyan deta hai, dhamki dekar pareshan karta hai. Koi usse kuch nahi kehta.' },
+    { text: 'Mantri ji ne hospital ke budget mein se paisa hata kar apne bungalow banwane mein udda diya, fund ka ghotala saaf dikh raha hai.' },
+    { text: 'Mera dil ek toota hua pul hai jispar se koi guzarta nahi, aur main akela tab bhi mehsoos karta hoon jab bheed mein hota hoon.' }
+  ];
+
+  /* Optional quick suggestions: they fill the box, they never restrict it. */
+  var SUGGESTIONS = [
+    'Mera dost har baar plan cancel karta hai',
+    'Neta ji ke jhoothe vaade',
+    'Officer ne rishwat maangi',
+    'Dhaba ke khane mein milawat',
+    'Sadak par gaddhe aur paani ki kami',
+    'Koi kamzor logon ko pareshan karta hai'
   ];
 
   var I18N = {
@@ -235,47 +412,43 @@
       heroKicker: 'A fan-made tribute to Aparichit / Anniyan (2005)',
       heroSub: 'The court that wakes when the law sleeps',
       heroLead: 'The courts are closed. The files are gathering dust. But the ancient code still keeps a register, and tonight it is open.',
+      warningBand: 'THE VESSEL OF SIN IS FULL — WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.',
       heroCta: 'Register a Sin',
       heroSecondary: 'The Five Hells',
-      step1: 'Name the offender and describe the fictional incident.',
-      step2: 'The Garuda Puranam reads the sin and finds its hell.',
-      step3: 'Receive a verdict card. Copy it, share it, or keep it in the local register.',
+      step1: 'Write your complaint freely — Hindi, Hinglish or English.',
+      step2: 'The Garuda Puranam reads your words and finds the sinner, the role and their hell.',
+      step3: 'Receive a tailored verdict card. Copy it, share it, or keep it in the local register.',
       formKicker: 'The Register',
       formTitle: 'Register a Sin',
-      formLead: 'File a fictional case. The Garuda Puranam will read the incident and pronounce its verdict.',
-      labelOffender: 'Offender Name or Alias',
-      phOffender: 'e.g. The Toll Booth Ghost',
-      labelCategory: 'Sin Category',
-      catAuto: 'Let Garuda Puranam decide (auto-detect)',
-      catCorruption: 'Corruption / Bribery',
-      catAdulteration: 'Food / Medicine Adulteration',
-      catFraud: 'Cheating / Financial Fraud',
-      catNegligence: 'Traffic / Public Safety Negligence',
-      catBetrayal: 'Betrayal / Neglect of Duty',
-      labelIncident: 'Incident Description',
-      phIncident: 'Describe the fictional incident…',
-      hintIncident: 'Fictional cases only. Everything you type stays in this browser.',
+      formLead: 'File a fictional case in your own words. The Garuda Puranam will read it and pronounce a verdict made for you alone.',
+      labelIncident: 'Your Complaint — Write Freely',
+      phIncident: 'अपनी समस्या लिखो / Describe the sin in your own words…',
+      hintIncident: 'Hindi, Hinglish or English — write everything. Fictional cases only; it stays in this browser.',
+      errIncident: 'Write at least 10 characters — the court needs words to read.',
+      suggestLabel: 'Quick suggestions — tap to add, or write your own',
+      labelOffender: 'Offender Name or Alias (optional)',
+      phOffender: 'Empty is fine — the court will find them in your words',
+      hintOffender: 'Leave it empty and the court will read the name or role out of your own words.',
       submit: 'Summon the Verdict',
       sample: 'Load a sample case',
-      errOffender: 'Name the offender (at least 2 characters).',
-      errIncident: 'Describe the incident (at least 10 characters).',
       scanning: 'CONSULTING GARUDA PURANAM...',
-      scanVerse1: 'Reading the incident against the ancient code…',
+      scanVerse1: 'Reading the complaint against the ancient code…',
       scanVerse2: 'Weighing the sin on the scales of the Puranam…',
       scanVerse3: 'The judge with a thousand eyes has seen enough.',
       verdictKicker: 'Judgment · Garuda Puranam Court',
       verdictStamp: 'Pronounced',
       caseId: 'Case ID',
       timestamp: 'Timestamp',
-      offender: 'Offender',
+      target: 'Target',
       sin: 'Sin',
-      incident: 'Incident',
+      offense: 'Offense',
+      incident: 'Complaint',
       punishment: 'Punishment',
       signals: 'Signals',
       signalsLabel: 'Signals read by the court:',
-      noteAuto: 'The court read the incident and classified it under {cat}.',
-      noteCategory: 'Filed under: {cat}.',
-      noteDefault: 'No specific sign found in the incident, so it was judged under the general canon of betrayal and neglect of duty.',
+      noteAuto: 'The court read your complaint and classified it under {cat}.',
+      noteFallback: 'Unusual words, no old keyword matched — the Puranam quotes your grievance verbatim and judges the heart behind it, under the general canon of broken trust.',
+      unknownSinner: 'An Unnamed Sinner',
       copy: 'Copy Verdict Card',
       copied: 'Copied to clipboard',
       newCase: 'Register another sin',
@@ -292,7 +465,7 @@
       codexKicker: 'The Canon',
       codexTitle: 'The Five Hells of the Garuda Puranam',
       codexLead: 'The code this court draws from: five sins, five punishments.',
-      codexUse: 'Use this category',
+      codexUse: 'Try an example',
       tickerLabel: 'Live',
       footerNote: 'Built with vanilla HTML, CSS and JavaScript. No tracking, no backend, no external audio.',
       entryKicker: 'Warning · Court in session',
@@ -300,7 +473,12 @@
       entryMuted: 'Sound is off. Tap the speaker in the top bar to hear the court.',
       skip: 'Skip',
       liveVerdict: 'Verdict for {name}: {punishment}.',
-      copyFooter: 'Fan-made tribute to Aparichit/Anniyan (2005). Fictional verdict for entertainment only.'
+      copyFooter: 'Fan-made tribute to Aparichit/Anniyan (2005). Fictional verdict for entertainment only.',
+      catBetrayal: 'Betrayal & Broken Promises',
+      catCorruption: 'Bribery, Scams & Public Loot',
+      catHealth: 'Food, Medicine & Health Negligence',
+      catCivic: 'Laziness, Traffic & Civic Neglect',
+      catHarassment: 'Bullying, Abuse & Threats'
     },
 
     hi: {
@@ -316,47 +494,43 @@
       heroKicker: 'Aparichit / Anniyan (2005) ko ek fan-made tribute',
       heroSub: 'Jab kanoon sota hai, tab jaagti hai yeh adalat',
       heroLead: 'Adalatein band hain. Files par dhool jam rahi hai. Lekin prachin Garuda Puranam ka register aaj bhi khula hai, aur aaj raat usme tumhara naam likha jayega.',
+      warningBand: 'कलयुग अपने अंतिम चरण पर पहुँच चुका है... पाप का घड़ा भर चुका है...',
       heroCta: 'Paap Register Karein',
       heroSecondary: 'Paanch Narak',
-      step1: 'Apradhi ka naam aur kalpanik ghatna likhein.',
-      step2: 'Garuda Puranam paap padhkar uska narak tay karega.',
-      step3: 'Verdict card paayein. Copy karein, share karein, ya local register mein rakhein.',
+      step1: 'Apni shikayat freely likho — Hindi, Hinglish ya English.',
+      step2: 'Garuda Puranam tumhare shabd padhega, paapi, uska role aur uska narak tay karega.',
+      step3: 'Tailor-made verdict card paao. Copy karo, share karo, ya local register mein rakho.',
       formKicker: 'Register',
       formTitle: 'Paap Register Karein',
-      formLead: 'Ek kalpanik case darj karein. Garuda Puranam ghatna padhkar apna faisla sunayega.',
-      labelOffender: 'Apradhi ka Naam ya Upnaam',
-      phOffender: 'jaise: The Toll Booth Ghost',
-      labelCategory: 'Paap ki Category',
-      catAuto: 'Garuda Puranam khud tay kare (auto-detect)',
-      catCorruption: 'Bhrashtachar / Ghoos',
-      catAdulteration: 'Khaana / Dawa mein Milawat',
-      catFraud: 'Dhokha / Aarthik Fraud',
-      catNegligence: 'Traffic / Public Safety ki Laparwahi',
-      catBetrayal: 'Vishwasghaat / Farz se Mukh Modna',
-      labelIncident: 'Ghatna ka Vivaran',
-      phIncident: 'Kalpanik ghatna batayein…',
-      hintIncident: 'Sirf kalpanik cases. Jo bhi likhenge woh isi browser mein rahega.',
+      formLead: 'Apne shabdon mein kalpanik case darj karo. Garuda Puranam use padhkar sirf tumhare liye bana faisla sunayega.',
+      labelIncident: 'Apni Samasya Likho',
+      phIncident: 'अपनी समस्या लिखो / Describe the sin in your own words…',
+      hintIncident: 'Hindi, Hinglish ya English — jo bhi mann mein hai likho. Sirf kalpanik cases; sab isi browser mein rahega.',
+      errIncident: 'Kam se kam 10 akshar likho — adalat ko shabd padhne hain.',
+      suggestLabel: 'Quick suggestions — dabao aur jodo, ya apne shabdon mein likho',
+      labelOffender: 'Apradhi ka Naam ya Upnaam (optional)',
+      phOffender: 'Khaali rehne do — adalat tumhare shabdon mein dhoondh legi',
+      hintOffender: 'Ise khaali chhodo aur adalat naam ya role tumhare hi shabdon se padh legi.',
       submit: 'Faisla Bulayein',
       sample: 'Sample case bharein',
-      errOffender: 'Apradhi ka naam likhein (kam se kam 2 akshar).',
-      errIncident: 'Ghatna batayein (kam se kam 10 akshar).',
-      scanning: 'PAAP KA HISAB HO RAHA HAI...',
-      scanVerse1: 'Ghatna ko prachin granth se mila kar dekha ja raha hai…',
-      scanVerse2: 'Paap ka taraju tola ja raha hai…',
-      scanVerse3: 'Hazaar aankhon wale nyayadhipati ne faisla suna diya hai.',
+      scanning: 'गरुड़ पुराण के पन्ने पलटे जा रहे हैं...',
+      scanVerse1: 'ताम्रपत्र पर तुम्हारी शिकायत पढ़ी जा रही है…',
+      scanVerse2: 'यमधर्मराज तुम्हारे कर्मों को तौल रहे हैं…',
+      scanVerse3: 'चित्रगुप्त ने सारा हिसाब दर्ज कर लिया है।',
       verdictKicker: 'Garuda Puranam Adalat ka Faisla',
       verdictStamp: 'Faisla Suna',
       caseId: 'Case ID',
       timestamp: 'Samay',
-      offender: 'Apradhi',
+      target: 'Muqaddam',
       sin: 'Paap',
-      incident: 'Ghatna',
+      offense: 'Apradh',
+      incident: 'Shikayat',
       punishment: 'Saza',
       signals: 'Nishaan',
       signalsLabel: 'Adalat ne padhe nishaan:',
-      noteAuto: 'Adalat ne ghatna padhkar ise {cat} mein daala.',
-      noteCategory: 'Darj kiya gaya: {cat}.',
-      noteDefault: 'Ghatna mein koi khaas nishaan nahi mila, isliye vishwasghaat aur farz se mukh modne ke aam niyam ke tahat faisla hua.',
+      noteAuto: 'Adalat ne tumhari shikayat padhkar ise {cat} ke dhara mein daala.',
+      noteFallback: 'Anokhe shabd, koi purana keyword match nahi hua — Puranam ne tumhari shikayat yathavat uchhaari aur tute bharose ke aam niyam ke tahat faisla kiya.',
+      unknownSinner: 'Agyaat Paapi',
       copy: 'Verdict Card Copy Karein',
       copied: 'Clipboard par copy ho gaya',
       newCase: 'Doosra paap register karein',
@@ -373,15 +547,20 @@
       codexKicker: 'Granth',
       codexTitle: 'Garuda Puranam ke Paanch Narak',
       codexLead: 'Is adalat ka granth: paanch paap, paanch saza.',
-      codexUse: 'Yeh category chunein',
+      codexUse: 'Yeh example bharein',
       tickerLabel: 'Live',
       footerNote: 'Vanilla HTML, CSS aur JavaScript se bana. Koi tracking nahi, koi backend nahi, koi external audio nahi.',
-      entryKicker: 'Chetavani · Adalat shuru ho chuki hai',
+      entryKicker: 'चेतावनी · अदालत का सत्र जारी है',
       entryHint: 'Kalpanik fan-made adalat · Kalpanik naam likhein · Sound on',
       entryMuted: 'Sound band hai. Adalat ki awaaz sunne ke liye upar speaker dabayein.',
       skip: 'Skip',
       liveVerdict: '{name} ke liye faisla: {punishment}.',
-      copyFooter: 'Aparichit/Anniyan (2005) ka fan-made tribute. Kalpanik faisla, sirf manoranjan ke liye.'
+      copyFooter: 'Aparichit/Anniyan (2005) ka fan-made tribute. Kalpanik faisla, sirf manoranjan ke liye.',
+      catBetrayal: 'Vishwasghaat aur Tute Vaade',
+      catCorruption: 'Rishwat, Scam aur Lok Dhan',
+      catHealth: 'Khaana, Dawa aur Sehat ki Laparwahi',
+      catCivic: 'Aalsi, Traffic aur Shahri Laparwahi',
+      catHarassment: 'Pareshan Karna, Galiyan aur Dhamkiyan'
     }
   };
 
@@ -447,6 +626,10 @@
   function scrollToEl(el) {
     if (!el || !el.scrollIntoView) return;
     el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function currentEntryLines() {
+    return ENTRY_LINES[state.lang] || ENTRY_LINES.en;
   }
 
   /* ========================================================================
@@ -711,22 +894,28 @@
   })();
 
   /* ========================================================================
-     4. Judgment engine
+     4. Judgment engine — target detection + multilingual intent mapping
      ======================================================================== */
 
-  /* Lower-case, strip accents and punctuation, collapse spaces. */
+  /* Lower-case, strip Latin accents and punctuation, collapse spaces.
+     Devanagari (U+0900–U+097F) is preserved so pure-Hindi keywords work;
+     the Devanagari danda/full-stop are treated as sentence separators. */
   function normalizeText(str) {
     var text = String(str).toLowerCase();
     if (text.normalize) text = text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-    return text.replace(/[^a-z0-9]+/g, ' ').trim();
+    text = text.replace(/[\u0964\u0965]/g, ' ');
+    return text.replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
   }
 
   function keywordPattern(keyword, weight) {
     var stem = keyword.charAt(keyword.length - 1) === '*';
     var body = escapeRegExp(stem ? keyword.slice(0, -1) : keyword);
     var isPhrase = keyword.indexOf(' ') !== -1;
+    /* Stems and multi-word phrases need no trailing guard; plain words must
+       not match inside a longer word (Latin or Devanagari continuation). */
+    var guard = (stem || isPhrase) ? '' : '(?![a-z0-9\\u0900-\\u097f])';
     return {
-      re: new RegExp('(^|\\s)' + body + (stem ? '' : '(?!\\s)')),
+      re: new RegExp('(^|\\s)' + body + guard),
       weight: weight + (isPhrase ? 1 : 0),
       label: keyword.replace('*', '')
     };
@@ -738,14 +927,14 @@
       .concat(p.keywords.map(function (k) { return keywordPattern(k, 1); }));
   });
 
-  /* An explicit category always wins. Otherwise the incident text decides:
-     the punishment with the highest keyword score, or the catch-all canon
-     of betrayal and neglect of duty when nothing matches. */
-  function analyze(description, categoryKey) {
+  /* Score every hell against the complaint; the highest score wins. When no
+     keyword of any hell matches, the court falls back to the general canon
+     of broken trust — and quotes the visitor\u2019s exact words verbatim. */
+  function analyze(description) {
     var text = normalizeText(description);
-    var hits = {};
     var bestId = null;
     var bestScore = 0;
+    var hits = {};
 
     PUNISHMENT_IDS.forEach(function (id) {
       var score = 0;
@@ -763,14 +952,123 @@
       }
     });
 
-    if (CATEGORY_TO_PUNISHMENT[categoryKey]) {
-      var chosen = CATEGORY_TO_PUNISHMENT[categoryKey];
-      return { punishment: chosen, mode: 'category', signals: hits[chosen].slice(0, 5) };
-    }
-    if (bestId) {
+    if (bestId && bestScore > 0) {
       return { punishment: bestId, mode: 'auto', signals: hits[bestId].slice(0, 5) };
     }
-    return { punishment: 'asipatravanam', mode: 'default', signals: [] };
+    return { punishment: 'asipatravanam', mode: 'fallback', signals: [] };
+  }
+
+  /* ---------- Target & role detection ---------- */
+
+  /* Words that must never be mistaken for a person's name when they sit at
+     the start of a sentence or ride along in capital letters. */
+  var NAME_STOPWORDS = [
+    'i', 'a', 'an', 'the', 'and', 'but', 'so', 'then', 'because', 'when', 'if', 'my', 'your', 'his', 'her', 'it', 'its', 'this', 'that', 'these', 'those', 'there', 'here', 'please', 'sorry', 'no', 'yes', 'ok', 'okay', 'well', 'now', 'next', 'last', 'good', 'bad', 'very', 'just', 'also', 'only',
+    'mera', 'meri', 'mere', 'mujhe', 'muje', 'mai', 'main', 'maine', 'hum', 'ham', 'hamara', 'hamari', 'use', 'usko', 'us', 'yeh', 'ye', 'voh', 'woh', 'wo', 'kya', 'kyu', 'kyun', 'kyon', 'kaise', 'kab', 'kahan', 'nahi', 'nahin', 'haan', 'bas', 'ek', 'do', 'teen', 'char', 'par', 'pe', 'se', 'ka', 'ke', 'ki', 'ko', 'ne', 'mein', 'me', 'aur', 'ya', 'lekin', 'parantu', 'agar', 'tab', 'tak', 'sab', 'koi', 'kuch', 'kuchh', 'bahut', 'thoda', 'aaj', 'kal', 'parso', 'hamesha', 'kabhi', 'tera', 'teri', 'tum', 'tumhara', 'tumhari', 'aap', 'aapka', 'apna', 'apni',
+    'sir', 'ji', 'bhai', 'bhaiya', 'behen', 'didi', 'sahab', 'sahib', 'babu', 'seth', 'bro', 'sis', 'mr', 'mrs', 'ms', 'miss', 'shri', 'sri', 'smt', 'dr',
+    'garuda', 'puranam', 'yam', 'yama', 'yamraj', 'yamadoot', 'kalki', 'kali', 'kaliyug', 'kaliyuga', 'dharma', 'karma', 'paap', 'pap', 'punya', 'dev', 'devta', 'bhagwan',
+    'hindi', 'english', 'google', 'whatsapp', 'message', 'reply', 'plan', 'phone', 'mobile', 'school', 'college', 'office', 'police', 'ward', 'area', 'colony', 'society', 'bus', 'train', 'auto', 'hospital', 'bank', 'sarkari', 'gp'
+  ];
+
+  var NAME_SKIP = {};
+  (function () {
+    NAME_STOPWORDS.forEach(function (w) { NAME_SKIP[w] = true; });
+    ROLE_DEFS.forEach(function (role) {
+      role.words.forEach(function (w) { NAME_SKIP[w.toLowerCase()] = true; });
+    });
+  })();
+
+  /* Pull a proper name out of free text: explicit markers first ("mera dost
+     Rohan", "named Sameet", "Rohan bhai", "Mr. Verma"), then capitalised
+     runs that are not known stopwords or role words. */
+  function extractName(text) {
+    var m;
+
+    m = String(text).match(/(?:naam|Naam|name|Name)\s+(?:hai|is|bhi)?\s*([A-Z][a-zA-Z]{1,19})/);
+    if (m && !NAME_SKIP[m[1].toLowerCase()]) return m[1];
+
+    m = String(text).match(/(?:[Nn]amed)\s+([A-Z][a-zA-Z]{1,19})/);
+    if (m && !NAME_SKIP[m[1].toLowerCase()]) return m[1];
+
+    m = String(text).match(/(?:Mr|Mrs|Ms|Miss|Shri|Sri|Smt|Dr)\.?\s+([A-Z][a-zA-Z]{1,19})/);
+    if (m && !NAME_SKIP[m[1].toLowerCase()]) return m[1];
+
+    m = String(text).match(/([A-Z][a-zA-Z]{1,19})\s+(bhai|Bhai|bhaiya|Bhaiya|behen|Behen|didi|Didi|sir|Sir|ji|Ji|sahab|Sahab|sahib|babu|Babu|seth|Seth)\b/);
+    if (m && !NAME_SKIP[m[1].toLowerCase()]) return m[1] + ' ' + m[2].toLowerCase();
+
+    m = String(text).match(/(?:mera|meri|Mera|Meri|my|My|our|Our|hamara|Hamara|hamari|Hamari)\s+(?:dost|dosto|Dost|friend|friends|Friend|boss|Boss|ex|Ex|saheb|sahab|Sahab|bhai|Bhai|padosi|parosi|Padosi|neighbor|neighbour|Neighbor|yaar|Yaar|sir|Sir|ji|Ji)?\s*([A-Z][a-zA-Z]{1,19})/);
+    if (m && !NAME_SKIP[m[1].toLowerCase()]) return m[1];
+
+    var tokens = String(text).split(/\s+/);
+    var run = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var w = tokens[i].replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+      var isName = /^[A-Z][a-zA-Z]{1,19}$/.test(w) && /[a-z]/.test(w) && !NAME_SKIP[w.toLowerCase()];
+      if (isName) {
+        run.push(w);
+      } else if (run.length) {
+        return run.join(' ');
+      }
+    }
+    if (run.length) return run.join(' ');
+    return null;
+  }
+
+  /* Find the everyday or political role mentioned first in the complaint. */
+  function detectRole(raw) {
+    var text = normalizeText(raw);
+    var best = null;
+    var bestIndex = Infinity;
+    ROLE_DEFS.forEach(function (role) {
+      if (!role._re) {
+        role._re = new RegExp('(^|\\s)(' + role.words.map(escapeRegExp).join('|') + ')(?![a-z0-9\\u0900-\\u097f])');
+      }
+      var m = role._re.exec(text);
+      if (m && m.index < bestIndex) {
+        bestIndex = m.index;
+        best = role;
+      }
+    });
+    return best;
+  }
+
+  function detectTarget(raw, offenderInput) {
+    var role = detectRole(raw);
+    var name = null;
+    var typed = String(offenderInput || '').trim();
+    if (typed.length >= 2) name = truncate(typed, 60);
+    else name = extractName(raw);
+    return { name: name || null, role: role ? role.key : null, political: !!(role && role.political) };
+  }
+
+  /* ---------- Offense clause extraction ---------- */
+
+  /* Split the complaint into clauses, keep the one carrying the strongest
+     keyword for the chosen hell, and clean its leading conjunction. */
+  function cleanClause(clause) {
+    var s = String(clause).replace(/\s+/g, ' ').trim();
+    s = s.replace(/^(?:ki|that|ke|kyunki|because|jo|jab|aur|and|par|but|lekin|toh|to)\s+/i, '');
+    return truncate(s, 160);
+  }
+
+  function pickOffense(raw, punishmentId) {
+    var parts = String(raw).split(/[,.!;\n?।]+/);
+    var best = '';
+    var bestScore = 0;
+    parts.forEach(function (part) {
+      var clause = part.replace(/\s+/g, ' ').trim();
+      if (!clause) return;
+      var text = normalizeText(clause);
+      var score = 0;
+      PUNISHMENTS[punishmentId].patterns.forEach(function (pattern) {
+        if (pattern.re.test(text)) score += pattern.weight;
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        best = clause;
+      }
+    });
+    return best ? cleanClause(best) : '';
   }
 
   /* ========================================================================
@@ -825,6 +1123,14 @@
         typeof c.description === 'string' && typeof c.ts === 'number' &&
         typeof c.punishment === 'string' && PUNISHMENTS[c.punishment];
     }).slice(0, MAX_CASES).map(function (c) {
+      var target = null;
+      if (c.target && typeof c.target === 'object') {
+        target = {
+          name: typeof c.target.name === 'string' ? c.target.name : null,
+          role: typeof c.target.role === 'string' && ROLE_BY_KEY[c.target.role] ? c.target.role : null,
+          political: c.target.political === true
+        };
+      }
       return {
         id: c.id,
         ts: c.ts,
@@ -832,9 +1138,12 @@
         description: c.description,
         filed: c.filed,
         punishment: c.punishment,
-        mode: c.mode === 'category' || c.mode === 'auto' ? c.mode : 'default',
+        mode: c.mode === 'category' || c.mode === 'auto' ? c.mode : (c.mode === 'fallback' ? 'fallback' : 'default'),
         signals: Array.isArray(c.signals) ? c.signals.slice(0, 5) : [],
-        variant: typeof c.variant === 'number' ? c.variant : 0
+        variant: typeof c.variant === 'number' ? c.variant : 0,
+        target: target,
+        offense: typeof c.offense === 'string' ? c.offense : '',
+        custom: c.custom === true
       };
     });
   }
@@ -849,8 +1158,12 @@
     persistCases();
   }
 
-  function buildCase(offender, description, categoryKey) {
-    var verdict = analyze(description, categoryKey);
+  function buildCase(description, offenderInput) {
+    var verdict = analyze(description);
+    var target = detectTarget(description, offenderInput);
+    var offense = pickOffense(description, verdict.punishment);
+    if (!offense) offense = truncate(String(description).replace(/\s+/g, ' ').trim(), 150);
+
     var year = new Date().getFullYear();
     var id;
     do {
@@ -860,40 +1173,112 @@
     return {
       id: id,
       ts: Date.now(),
-      offender: offender,
+      offender: String(offenderInput || '').trim().slice(0, 60),
       description: description,
-      filed: categoryKey,
+      filed: 'auto',
       punishment: verdict.punishment,
       mode: verdict.mode,
       signals: verdict.signals,
-      variant: Math.floor(Math.random() * PUNISHMENTS[verdict.punishment].monologue.en.length)
+      variant: Math.floor(Math.random() * 4),
+      target: target,
+      offense: offense,
+      custom: true
     };
   }
 
+  /* ---------- Custom verdict sentence builder ---------- */
+
+  /* Resolve the target for display and address: name, role label, or the
+     catch-all "unnamed sinner". Legacy records fall back to their alias. */
+  function targetInfo(record) {
+    var tgt = record.target;
+    var role = tgt && tgt.role ? ROLE_BY_KEY[tgt.role] : null;
+    var name = tgt && tgt.name ? tgt.name : '';
+    var political = !!(tgt && tgt.political);
+    var voc = role ? pick(role.voc) : '';
+    var display = role ? pick(role.display) : '';
+    var unknown = t('unknownSinner');
+
+    var short = name || voc || unknown;
+    var label;
+    if (name && role) label = name + ' · ' + display;
+    else if (name) label = name;
+    else if (role) label = display;
+    else label = unknown;
+
+    if (!record.custom) {
+      if (record.offender) { short = record.offender; label = record.offender; }
+      political = false;
+    }
+
+    return { short: short, label: label, political: political, role: role, name: name, unknown: unknown };
+  }
+
+  /* The decree line above the monologue — the court addressing the accused
+     directly, e.g. "Satta ke nashe mein doobe Neta ji — …". */
+  function buildAddress(info, record) {
+    var idx = (record.variant || 0) % 3;
+    if (info.political) {
+      if (state.lang === 'hi') {
+        return info.name
+          ? POL_ADDR_HI[idx] + ' ' + info.name + ' ji — yeh raha Garuda Puranam ka hisab.'
+          : POL_ADDR_HI[idx] + ' ' + info.short + ' — yeh raha Garuda Puranam ka faisla.';
+      }
+      return info.name
+        ? POL_ADDR_EN[idx] + ' — ' + info.name + ', this is your reckoning.'
+        : POL_ADDR_EN[idx] + ' — ' + info.short + ', this is your reckoning.';
+    }
+    if (state.lang === 'hi') {
+      return info.short + ' ke naam par — Garuda Puranam ka yeh faisla.';
+    }
+    if (info.short === info.unknown) return 'Against an unnamed sinner — the Puranam knows the name.';
+    return 'Against ' + info.short + ' — the Puranam remembers every detail.';
+  }
+
+  /* The monologue for a record: a custom-built sentence when the analyzer
+     has structured data, otherwise the generic canon lines (legacy records). */
   function monologueFor(record) {
+    if (record.custom) {
+      var builders = MONOLOGUES[record.punishment];
+      var fns = builders ? builders[state.lang] : null;
+      if (fns && fns.length) {
+        var info = targetInfo(record);
+        var ctx = {
+          t: info.short,
+          o: record.offense ? '\u201C' + record.offense + '\u201D' : '',
+          pol: info.political
+        };
+        var idx = (record.variant || 0) % fns.length;
+        return fns[idx](ctx);
+      }
+    }
     var lines = pick(PUNISHMENTS[record.punishment].monologue);
-    return lines[record.variant % lines.length];
+    return lines[(record.variant || 0) % lines.length];
   }
 
   /* The plain-text card that the copy button puts on the clipboard. */
   function formatVerdict(record) {
     var p = PUNISHMENTS[record.punishment];
+    var info = targetInfo(record);
     var lines = [
       'GARUDA PURANAM COURT — VERDICT CARD',
       '==============================',
       t('caseId') + ': ' + record.id,
       t('timestamp') + ': ' + formatTimestamp(record.ts),
-      t('offender') + ': ' + record.offender,
+      t('target') + ': ' + info.label,
       t('sin') + ': ' + categoryLabel(p.category),
       t('incident') + ': "' + record.description + '"'
     ];
+    if (record.offense) lines.push(t('offense') + ': "' + record.offense + '"');
     if (record.signals && record.signals.length) {
       lines.push(t('signals') + ': ' + record.signals.join(', '));
     }
     lines.push(
       '------------------------------',
-      t('punishment').toUpperCase() + ': ' + p.name,
+      t('punishment').toUpperCase() + ': ' + p.name + ' (' + p.deva + ')',
       pick(p.sentence),
+      '',
+      buildAddress(info, record),
       '',
       '"' + monologueFor(record) + '"',
       '------------------------------',
@@ -924,11 +1309,18 @@
     el.langToggle.setAttribute('aria-label', t('langSwitch'));
     el.langToggle.setAttribute('title', t('langSwitch'));
 
+    /* Bilingual atmospheric typography: the entry headlines, the warning
+       decree and the scan title switch between English and Devanagari. */
+    var deva = state.lang === 'hi';
+    el.heroWarning.setAttribute('lang', deva ? 'hi' : 'en');
+    el.scanTitle.setAttribute('lang', deva ? 'hi' : 'en');
+    el.entryKicker.setAttribute('lang', deva ? 'hi' : 'en');
+    refreshEntryLines();
+
+    el.scanTitle.textContent = t('scanning');
     updateSoundUI();
     updateEntryHint();
     disarmClear();
-
-    el.scanTitle.textContent = t('scanning');
     renderCodex();
     renderRecent();
     renderTicker();
@@ -971,7 +1363,8 @@
 
   function stepTyping() {
     if (!typing) return;
-    var line = ENTRY_LINES[typing.line];
+    var lines = currentEntryLines();
+    var line = lines[typing.line];
     var live = el.entryLives[typing.line];
 
     if (typing.index < line.length) {
@@ -985,7 +1378,7 @@
 
     typing.line += 1;
     typing.index = 0;
-    if (typing.line < ENTRY_LINES.length) {
+    if (typing.line < lines.length) {
       typing.timer = setTimeout(stepTyping, 420);
     } else {
       finishEntry();
@@ -1003,9 +1396,27 @@
 
   function finishEntry() {
     stopTyping();
-    el.entryLives.forEach(function (live, i) { live.textContent = ENTRY_LINES[i]; });
+    var lines = currentEntryLines();
+    el.entryLives.forEach(function (live, i) { live.textContent = lines[i]; });
     el.entry.classList.add('is-ready');
     el.enterBtn.focus({ preventScroll: true });
+  }
+
+  /* Re-skin the entry headlines when the language toggles: Devanagari on the
+     HINGLISH voice, English on the EN voice. */
+  function refreshEntryLines() {
+    if (!el.entryGhosts || !el.entryGhosts.length) return;
+    var lines = currentEntryLines();
+    el.entryGhosts[0].textContent = lines[0];
+    el.entryGhosts[1].textContent = lines[1];
+    el.entrySr.textContent = state.lang === 'hi' ? ENTRY_SR.hi : ENTRY_SR.en;
+    el.entryText.setAttribute('lang', state.lang === 'hi' ? 'hi' : 'en');
+    if (typing) {
+      stopTyping();
+      typeEntry();
+    } else if (el.entry.classList.contains('is-ready')) {
+      el.entryLives.forEach(function (live, i) { live.textContent = lines[i]; });
+    }
   }
 
   function enterCourt() {
@@ -1052,34 +1463,56 @@
     el.charCount.textContent = el.incident.value.length + '/' + el.incident.maxLength;
   }
 
-  function loadSample() {
-    var sample = SAMPLES[state.sampleIndex % SAMPLES.length];
-    state.sampleIndex += 1;
-    el.offender.value = sample.offender;
-    el.category.value = sample.category;
-    el.incident.value = pick(sample);
-    setFieldError(el.offender, el.errOffender, '');
+  /* Samples are pure free text — the court still has to detect the target. */
+  function loadSample(index) {
+    var hasIndex = typeof index === 'number';
+    var sample = SAMPLES[(hasIndex ? index : state.sampleIndex) % SAMPLES.length];
+    if (!hasIndex) state.sampleIndex += 1;
+    el.incident.value = sample.text;
+    el.offender.value = '';
     setFieldError(el.incident, el.errIncident, '');
     updateCharCount();
+    scrollToEl(el.register);
     el.submitBtn.focus({ preventScroll: true });
+  }
+
+  function renderSuggest() {
+    el.suggestChips.textContent = '';
+    SUGGESTIONS.forEach(function (text) {
+      el.suggestChips.appendChild(h('button', {
+        type: 'button',
+        class: 'suggest__chip',
+        'data-suggest': text,
+        text: text
+      }));
+    });
+  }
+
+  function handleSuggestClick(event) {
+    var chip = event.target.closest ? event.target.closest('button[data-suggest]') : null;
+    if (!chip) return;
+    var text = chip.getAttribute('data-suggest');
+    var current = el.incident.value.trim();
+    el.incident.value = current ? current.replace(/\s+$/, '') + ' ' + text : text;
+    el.incident.focus();
+    updateCharCount();
+    if (!el.errIncident.hidden && el.incident.value.trim().length >= 10) {
+      setFieldError(el.incident, el.errIncident, '');
+    }
   }
 
   function handleSubmit(event) {
     event.preventDefault();
     if (state.scanning) return;
 
-    var offender = el.offender.value.trim().slice(0, 60);
     var description = el.incident.value.trim().slice(0, 500);
-    var nameError = offender.length < 2 ? t('errOffender') : '';
+    var offender = el.offender.value.trim().slice(0, 60);
     var incidentError = description.length < 10 ? t('errIncident') : '';
 
-    setFieldError(el.offender, el.errOffender, nameError);
     setFieldError(el.incident, el.errIncident, incidentError);
-
-    if (nameError) { el.offender.focus(); return; }
     if (incidentError) { el.incident.focus(); return; }
 
-    startScan(buildCase(offender, description, el.category.value));
+    startScan(buildCase(description, offender));
   }
 
   /* ---------- Scan, then verdict ---------- */
@@ -1135,8 +1568,9 @@
     renderRecent();
     renderTicker();
 
+    var info = targetInfo(record);
     el.liveStatus.textContent = t('liveVerdict')
-      .replace('{name}', record.offender)
+      .replace('{name}', info.short)
       .replace('{punishment}', PUNISHMENTS[record.punishment].name);
 
     el.vName.focus({ preventScroll: true });
@@ -1152,28 +1586,39 @@
 
   function renderVerdict(record) {
     var p = PUNISHMENTS[record.punishment];
+    var info = targetInfo(record);
     el.vId.textContent = record.id;
     el.vTime.textContent = formatTimestamp(record.ts);
-    el.vOffender.textContent = record.offender;
+    el.vOffender.textContent = info.label;
     el.vSin.textContent = categoryLabel(p.category);
     el.vIncident.textContent = record.description;
     el.vName.textContent = p.name;
+    el.vDeva.textContent = p.deva;
     el.vEpithet.textContent = pick(p.epithet);
     el.vSentence.textContent = pick(p.sentence);
+    el.vAddress.textContent = buildAddress(info, record);
     el.vMono.textContent = monologueFor(record);
+
+    if (record.offense) {
+      el.vOffense.textContent = '\u201C' + record.offense + '\u201D';
+      el.vOffenseRow.hidden = false;
+    } else {
+      el.vOffenseRow.hidden = true;
+    }
 
     el.vSignals.textContent = '';
     if (record.signals && record.signals.length) {
       el.vSignals.appendChild(document.createTextNode(t('signalsLabel') + ' '));
       record.signals.forEach(function (signal) {
-        el.vSignals.appendChild(h('span', { class: 'chip', text: signal }));
+        var isDeva = /[\u0900-\u097F]/.test(signal);
+        el.vSignals.appendChild(h('span', { class: 'chip', lang: isDeva ? 'hi' : null, text: signal }));
       });
       el.vSignals.hidden = false;
     } else {
       el.vSignals.hidden = true;
     }
 
-    var noteKey = record.mode === 'category' ? 'noteCategory' : (record.mode === 'auto' ? 'noteAuto' : 'noteDefault');
+    var noteKey = (record.mode === 'fallback' || record.mode === 'default') ? 'noteFallback' : 'noteAuto';
     el.vNote.textContent = t(noteKey).replace('{cat}', categoryLabel(p.category));
 
     fitName();
@@ -1199,13 +1644,12 @@
   function resetForm() {
     el.form.reset();
     updateCharCount();
-    setFieldError(el.offender, el.errOffender, '');
     setFieldError(el.incident, el.errIncident, '');
     el.verdict.hidden = true;
     el.verdict.classList.remove('is-revealed');
     state.current = null;
     scrollToEl(el.register);
-    el.offender.focus({ preventScroll: true });
+    el.incident.focus({ preventScroll: true });
   }
 
   /* ---------- Clipboard ---------- */
@@ -1282,12 +1726,13 @@
     el.clearBtn.hidden = false;
     state.cases.forEach(function (record) {
       var p = PUNISHMENTS[record.punishment];
+      var info = targetInfo(record);
       el.recentList.appendChild(h('li', { class: 'case' }, [
         h('div', { class: 'case__top' }, [
           h('span', { class: 'case__id', text: record.id }),
           h('time', { datetime: new Date(record.ts).toISOString(), text: formatTimestamp(record.ts) })
         ]),
-        h('div', { class: 'case__offender', text: record.offender }),
+        h('div', { class: 'case__offender', text: info.label }),
         h('div', { class: 'case__verdict', text: p.name }),
         h('div', { class: 'case__cat', text: categoryLabel(p.category) }),
         h('p', { class: 'case__desc', text: record.description }),
@@ -1347,26 +1792,25 @@
       el.codexList.appendChild(h('li', { class: 'codex__item' }, [
         h('span', { class: 'codex__n', text: '0' + (index + 1) }),
         h('h3', { class: 'codex__name', text: p.name }),
+        h('p', { class: 'codex__deva', lang: 'hi', text: p.deva }),
         h('span', { class: 'codex__cat', text: categoryLabel(p.category) }),
         h('p', { class: 'codex__sentence', text: pick(p.sentence) }),
-        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', 'data-category': p.category, text: t('codexUse') })
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', 'data-sample': index, text: t('codexUse') })
       ]));
     });
   }
 
   function handleCodexClick(event) {
-    var button = event.target.closest ? event.target.closest('button[data-category]') : null;
+    var button = event.target.closest ? event.target.closest('button[data-sample]') : null;
     if (!button) return;
-    el.category.value = button.getAttribute('data-category');
-    scrollToEl(el.register);
-    el.category.focus({ preventScroll: true });
+    loadSample(parseInt(button.getAttribute('data-sample'), 10));
   }
 
   /* ---------- Live ticker ---------- */
 
   function renderTicker() {
     var items = state.cases.slice(0, TICKER_USER_CASES).map(function (record) {
-      return { id: record.id, offender: record.offender, text: truncate(record.description, 70), punishment: record.punishment, mine: true };
+      return { id: record.id, offender: targetInfo(record).label, text: truncate(record.description, 70), punishment: record.punishment, mine: true };
     });
     SEED_CASES.forEach(function (seed) {
       items.push({ id: seed.id, offender: seed.offender, text: pick(seed), punishment: seed.punishment, mine: false });
@@ -1449,14 +1893,13 @@
     });
 
     el.form.addEventListener('submit', handleSubmit);
-    el.sampleBtn.addEventListener('click', loadSample);
+    el.sampleBtn.addEventListener('click', function () { loadSample(); });
     el.incident.addEventListener('input', function () {
       updateCharCount();
       if (!el.errIncident.hidden && el.incident.value.trim().length >= 10) setFieldError(el.incident, el.errIncident, '');
     });
-    el.offender.addEventListener('input', function () {
-      if (!el.errOffender.hidden && el.offender.value.trim().length >= 2) setFieldError(el.offender, el.errOffender, '');
-    });
+
+    el.suggestChips.addEventListener('click', handleSuggestClick);
 
     el.copyBtn.addEventListener('click', function () {
       if (state.current) handleCopy(el.copyBtn, state.current);
@@ -1487,14 +1930,14 @@
       soundToggle: $('#soundToggle'),
       soundText: $('#soundText'),
       heroTitle: $('#heroTitle'),
+      heroWarning: $('#heroWarning'),
       register: $('#register'),
       form: $('#sinForm'),
       offender: $('#offender'),
-      category: $('#category'),
       incident: $('#incident'),
       charCount: $('#charCount'),
-      errOffender: $('#errOffender'),
       errIncident: $('#errIncident'),
+      suggestChips: $('#suggestChips'),
       submitBtn: $('#submitBtn'),
       sampleBtn: $('#sampleBtn'),
       stage: $('#stage'),
@@ -1506,10 +1949,14 @@
       vTime: $('#vTime'),
       vOffender: $('#vOffender'),
       vSin: $('#vSin'),
+      vOffense: $('#vOffense'),
+      vOffenseRow: $('#vOffenseRow'),
       vIncident: $('#vIncident'),
       vName: $('#vName'),
+      vDeva: $('#vDeva'),
       vEpithet: $('#vEpithet'),
       vSentence: $('#vSentence'),
+      vAddress: $('#vAddress'),
       vMono: $('#vMono'),
       vSignals: $('#vSignals'),
       vNote: $('#vNote'),
@@ -1521,7 +1968,11 @@
       codexList: $('#codexList'),
       tickerTrack: $('#tickerTrack'),
       entry: $('#entry'),
+      entryText: $('#entryText'),
+      entryKicker: $('.entry__kicker'),
+      entryGhosts: [$('#entryGhost1'), $('#entryGhost2')],
       entryLives: [$('#entryLine1'), $('#entryLine2')],
+      entrySr: $('#entrySr'),
       entryHint: $('#entryHint'),
       enterBtn: $('#enterBtn'),
       skipBtn: $('#skipBtn'),
@@ -1538,6 +1989,7 @@
     el.caret = h('span', { class: 'type__caret' });
 
     bindEvents();
+    renderSuggest();
     applyLanguage();
     updateCharCount();
 
