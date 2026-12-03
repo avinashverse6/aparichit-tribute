@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Garuda Puranam Court · Aparichit / Anniyan Fan Tribute</title>
+  <meta name="description" content="A lightweight fan-made tribute to the 2005 film Aparichit / Anniyan. Register a fictional sin and receive a Garuda Puranam verdict card. Vanilla HTML, CSS and JavaScript, no backend.">
+  <meta name="theme-color" content="#070707">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Garuda Puranam Court · Aparichit / Anniyan Fan Tribute">
+  <meta property="og:description" content="When the law sleeps, Garuda Puranam awakens. A fictional fan-made court.">
+  <meta property="og:type" content="website">
+
+  <script>document.documentElement.className = 'js';</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Cpath d='M32 6c9 14 20 22 15 38-3 9-9 14-15 14s-12-5-15-14C12 28 23 20 32 6z' fill='%23ff4500'/%3E%3Cpath d='M32 28c4 8 8 12 6 20-1 4-4 6-6 6s-5-2-6-6c-2-8 2-12 6-20z' fill='%23d4af37'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#register">Skip to the form</a>
+
+  <!-- Top bar: language + sound toggles stay reachable on the entry screen too -->
+  <header class="topbar">
+    <a class="brand" href="#top" data-i18n-label="brandHome" aria-label="Garuda Puranam Court — home">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 10c8 12 17 19 13 32-2 8-8 12-13 12s-11-4-13-12c-4-13 5-20 13-32z" fill="#ff4500"/>
+        <path d="M32 28c4 8 8 12 6 20-1 4-4 6-6 6s-5-2-6-6c-2-8 2-12 6-20z" fill="currentColor"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name" data-i18n="brand">GARUDA PURANAM</span>
+        <span class="brand__sub" data-i18n="brandSub">Aparichit Tribute Court</span>
+      </span>
+    </a>
+
+    <div class="topbar__controls">
+      <button type="button" id="langToggle" class="toggle toggle--lang">
+        <span class="toggle__opt" data-lang="en">EN</span>
+        <span class="toggle__sep" aria-hidden="true">/</span>
+        <span class="toggle__opt" data-lang="hi">HINGLISH</span>
+      </button>
+
+      <button type="button" id="soundToggle" class="toggle toggle--sound" aria-pressed="true">
+        <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+          <path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+          <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="toggle__text" id="soundText">Sound on</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#b80000" stroke-width="1.5" stroke-dasharray="3 6"/>
+        <path d="M60 18c10 15 22 24 17 41-3 10-10 15-17 15s-14-5-17-15c-5-17 7-26 17-41z" fill="none" stroke="#ff4500" stroke-width="2.5"/>
+        <path d="M60 50c5 9 9 14 7 23-1 5-4 7-7 7s-6-2-7-7c-2-9 2-14 7-23z" fill="currentColor"/>
+      </svg>
+
+      <p class="hero__kicker" data-i18n="heroKicker">A fan-made tribute to Aparichit / Anniyan (2005)</p>
+      <h1 class="hero__title" id="heroTitle" tabindex="-1">
+        <span class="hero__title-main">GARUDA PURANAM</span>
+        <span class="hero__title-sub" data-i18n="heroSub">The court that wakes when the law sleeps</span>
+      </h1>
+      <p class="hero__lead" data-i18n="heroLead">The courts are closed. The files are gathering dust. But the ancient code still keeps a register, and tonight it is open.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--blood" href="#register" data-i18n="heroCta">Register a Sin</a>
+        <a class="btn btn--ghost" href="#codex" data-i18n="heroSecondary">The Five Hells</a>
+      </div>
+
+      <ol class="steps">
+        <li><span class="steps__n">I</span><span data-i18n="step1">Name the offender and describe the fictional incident.</span></li>
+        <li><span class="steps__n">II</span><span data-i18n="step2">The Garuda Puranam reads the sin and finds its hell.</span></li>
+        <li><span class="steps__n">III</span><span data-i18n="step3">Receive a verdict card. Copy it, share it, or keep it in the local register.</span></li>
+      </ol>
+    </section>
+
+    <!-- Register a Sin -->
+    <section id="register" class="section" aria-labelledby="formTitle">
+      <header class="section__head">
+        <p class="section__kicker" data-i18n="formKicker">The Register</p>
+        <h2 id="formTitle" class="section__title" data-i18n="formTitle">Register a Sin</h2>
+        <p class="section__lead" data-i18n="formLead">File a fictional case. The Garuda Puranam will read the incident and pronounce its verdict.</p>
+      </header>
+
+      <form id="sinForm" class="panel form" novalidate>
+        <div class="field">
+          <label for="offender" data-i18n="labelOffender">Offender Name or Alias</label>
+          <input id="offender" name="offender" type="text" maxlength="60" autocomplete="off" required data-i18n-placeholder="phOffender" aria-describedby="errOffender">
+          <p id="errOffender" class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="category" data-i18n="labelCategory">Sin Category</label>
+          <select id="category" name="category">
+            <option value="auto" data-i18n="catAuto">Let Garuda Puranam decide (auto-detect)</option>
+            <option value="corruption" data-i18n="catCorruption">Corruption / Bribery</option>
+            <option value="adulteration" data-i18n="catAdulteration">Food / Medicine Adulteration</option>
+            <option value="fraud" data-i18n="catFraud">Cheating / Financial Fraud</option>
+            <option value="negligence" data-i18n="catNegligence">Traffic / Public Safety Negligence</option>
+            <option value="betrayal" data-i18n="catBetrayal">Betrayal / Neglect of Duty</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field__labelrow">
+            <label for="incident" data-i18n="labelIncident">Incident Description</label>
+            <span id="charCount" class="field__count" aria-hidden="true">0/500</span>
+          </div>
+          <textarea id="incident" name="incident" rows="4" maxlength="500" required data-i18n-placeholder="phIncident" aria-describedby="incidentHint errIncident"></textarea>
+          <p id="incidentHint" class="field__hint" data-i18n="hintIncident">Fictional cases only. Everything you type stays in this browser.</p>
+          <p id="errIncident" class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" id="submitBtn" class="btn btn--blood" data-i18n="submit">Summon the Verdict</button>
+          <button type="button" id="sampleBtn" class="btn btn--ghost" data-i18n="sample">Load a sample case</button>
+        </div>
+      </form>
+
+      <!-- Scanning animation, then the Judgment Card -->
+      <div id="stage" class="stage">
+        <div id="scan" class="scan" role="status" hidden>
+          <div class="scan__eye" aria-hidden="true"><span class="scan__bar"></span></div>
+          <p id="scanTitle" class="scan__title">CONSULTING GARUDA PURANAM...</p>
+          <p id="scanVerse" class="scan__sub"></p>
+          <div class="scan__meter" aria-hidden="true"><span></span></div>
+        </div>
+
+        <article id="verdict" class="verdict" hidden>
+          <header class="verdict__head">
+            <p class="verdict__kicker" data-i18n="verdictKicker">Judgment · Garuda Puranam Court</p>
+            <p class="verdict__id"><span data-i18n="caseId">Case ID</span>: <strong id="vId"></strong></p>
+            <span class="verdict__stamp" data-i18n="verdictStamp">Pronounced</span>
+          </header>
+
+          <dl class="verdict__meta">
+            <div><dt data-i18n="timestamp">Timestamp</dt><dd id="vTime"></dd></div>
+            <div><dt data-i18n="offender">Offender</dt><dd id="vOffender"></dd></div>
+            <div><dt data-i18n="sin">Sin</dt><dd id="vSin"></dd></div>
+          </dl>
+
+          <blockquote id="vIncident" class="verdict__incident"></blockquote>
+
+          <div class="verdict__punish">
+            <p class="verdict__label" data-i18n="punishment">Punishment</p>
+            <h3 id="vName" class="verdict__name" tabindex="-1">—</h3>
+            <p id="vEpithet" class="verdict__epithet"></p>
+            <p id="vSentence" class="verdict__sentence"></p>
+          </div>
+
+          <blockquote id="vMono" class="verdict__mono"></blockquote>
+
+          <p id="vSignals" class="verdict__signals"></p>
+
+          <div class="verdict__actions">
+            <button type="button" id="copyBtn" class="btn btn--gold" data-i18n="copy">Copy Verdict Card</button>
+            <button type="button" id="againBtn" class="btn btn--ghost" data-i18n="newCase">Register another sin</button>
+          </div>
+          <p id="vNote" class="verdict__note"></p>
+        </article>
+      </div>
+      <p id="liveStatus" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Recent Court Judgments (localStorage only) -->
+    <section id="recent" class="section" aria-labelledby="recentTitle">
+      <header class="section__head">
+        <p class="section__kicker" data-i18n="recentKicker">The Local Register</p>
+        <h2 id="recentTitle" class="section__title" data-i18n="recentTitle">Recent Court Judgments</h2>
+        <p class="section__lead" data-i18n="recentLead">Your cases are saved only in this browser (localStorage). No server, no database.</p>
+      </header>
+
+      <ul id="recentList" class="cases"></ul>
+
+      <div class="recent__foot">
+        <button type="button" id="clearBtn" class="btn btn--ghost btn--sm" data-i18n="clear" hidden>Clear my case log</button>
+      </div>
+    </section>
+
+    <!-- The five punishments -->
+    <section id="codex" class="section" aria-labelledby="codexTitle">
+      <header class="section__head">
+        <p class="section__kicker" data-i18n="codexKicker">The Canon</p>
+        <h2 id="codexTitle" class="section__title" data-i18n="codexTitle">The Five Hells of the Garuda Puranam</h2>
+        <p class="section__lead" data-i18n="codexLead">The code this court draws from: five sins, five punishments.</p>
+      </header>
+
+      <ol id="codexList" class="codex"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__disclaimer">FAN-MADE TRIBUTE PROJECT FOR CREATIVE &amp; ENTERTAINMENT PURPOSES ONLY. Inspired by the 2005 film Aparichit/Anniyan. This site does not promote vigilante justice or real-world harm.</p>
+    <p class="footer__note" data-i18n="footerNote">Built with vanilla HTML, CSS and JavaScript. No tracking, no backend, no external audio.</p>
+    <noscript><p class="footer__note">JavaScript is switched off, so the typewriter, sound and verdict engine are unavailable.</p></noscript>
+  </footer>
+
+  <!-- Live ticker of fictional cases -->
+  <aside class="ticker" aria-labelledby="tickerLabel">
+    <span class="ticker__label" id="tickerLabel"><span class="ticker__dot" aria-hidden="true"></span><span data-i18n="tickerLabel">Live</span></span>
+    <div class="ticker__viewport">
+      <div id="tickerTrack" class="ticker__track"></div>
+    </div>
+  </aside>
+
+  <!-- Dramatic entry screen -->
+  <div id="entry" class="entry" role="dialog" aria-modal="true" aria-labelledby="entryText">
+    <div class="entry__inner">
+      <p class="entry__kicker" data-i18n="entryKicker">Warning · Court in session</p>
+      <p id="entryText" class="entry__text">
+        <span class="sr-only">Paap ka ghada bhar chuka hai... When the law sleeps, Garuda Puranam awakens.</span>
+        <span class="entry__line entry__line--1" aria-hidden="true"><span class="type"><span class="type__ghost">PAAP KA GHADA BHAR CHUKA HAI...</span><span class="type__live" id="entryLine1"></span></span></span>
+        <span class="entry__line entry__line--2" aria-hidden="true"><span class="type"><span class="type__ghost">WHEN THE LAW SLEEPS, GARUDA PURANAM AWAKENS.</span><span class="type__live" id="entryLine2"></span></span></span>
+      </p>
+      <div class="entry__actions">
+        <button type="button" id="enterBtn" class="btn btn--gold entry__enter">ENTER THE COURT</button>
+        <button type="button" id="skipBtn" class="btn btn--ghost btn--sm entry__skip" data-i18n="skip">Skip</button>
+      </div>
+      <p id="entryHint" class="entry__hint"></p>
+    </div>
+  </div>
+
+  <!-- Fallback when the clipboard API is blocked -->
+  <div id="copyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle" hidden>
+    <div class="modal__box">
+      <h2 id="copyModalTitle" class="modal__title" data-i18n="copyManualTitle">Copy the verdict manually</h2>
+      <textarea id="copyTextarea" rows="10" readonly></textarea>
+      <button type="button" id="copyClose" class="btn btn--sm" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Ambient effects: pure CSS, transform/opacity only -->
+  <div class="embers" aria-hidden="true">
+    <span class="ember" style="--x:4%;--s:3px;--d:11s;--delay:-2s;--dx:26px"></span>
+    <span class="ember" style="--x:11%;--s:5px;--d:15s;--delay:-9s;--dx:-34px"></span>
+    <span class="ember" style="--x:18%;--s:3px;--d:9s;--delay:-5s;--dx:18px"></span>
+    <span class="ember" style="--x:24%;--s:4px;--d:13s;--delay:-11s;--dx:40px"></span>
+    <span class="ember" style="--x:31%;--s:2px;--d:8s;--delay:-1s;--dx:-22px"></span>
+    <span class="ember" style="--x:37%;--s:5px;--d:17s;--delay:-7s;--dx:30px"></span>
+    <span class="ember" style="--x:44%;--s:3px;--d:10s;--delay:-4s;--dx:-28px"></span>
+    <span class="ember" style="--x:50%;--s:4px;--d:14s;--delay:-12s;--dx:20px"></span>
+    <span class="ember" style="--x:57%;--s:2px;--d:9s;--delay:-6s;--dx:-18px"></span>
+    <span class="ember" style="--x:63%;--s:5px;--d:16s;--delay:-3s;--dx:36px"></span>
+    <span class="ember" style="--x:70%;--s:3px;--d:12s;--delay:-8s;--dx:-30px"></span>
+    <span class="ember" style="--x:76%;--s:4px;--d:10s;--delay:-13s;--dx:24px"></span>
+    <span class="ember" style="--x:82%;--s:2px;--d:8s;--delay:-2.5s;--dx:-16px"></span>
+    <span class="ember" style="--x:88%;--s:5px;--d:18s;--delay:-10s;--dx:32px"></span>
+    <span class="ember" style="--x:93%;--s:3px;--d:11s;--delay:-6.5s;--dx:-26px"></span>
+    <span class="ember" style="--x:97%;--s:4px;--d:15s;--delay:-14s;--dx:22px"></span>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="flicker" aria-hidden="true"></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
